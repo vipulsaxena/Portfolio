@@ -56,7 +56,168 @@
       --present-split-stack-gap-before-supporting: clamp(0.65rem, 1.2vh, 1rem);
       --present-metric-value-size: clamp(1.25rem, 2.2vw, 1.7rem);
       --present-metric-label-size: clamp(0.8rem, 1.22vw, 0.96rem);
-      --present-card-title-size: clamp(0.98rem, 1.58vw, 1.18rem);
+      --present-card-title-size: clamp(1.02rem, 1.72vw, 1.28rem);
+      --present-exec-title-size: clamp(1.85rem, 3.35vw, 2.55rem);
+      --present-exec-display-size: clamp(2.05rem, 3.75vw, 2.75rem);
+      --present-exec-gap-title-size: clamp(1.18rem, 2.35vh, 1.42rem);
+      --present-exec-gap-statement-size: clamp(1.55rem, 3.1vw, 2.15rem);
+      --present-hmw-sticky-size: clamp(1.12rem, 2vh, 1.38rem);
+      --present-enablement-title-size: clamp(1.2rem, 2.1vw, 1.55rem);
+      --present-exec-label-size: clamp(0.95rem, 1.55vh, 1.12rem);
+    }
+    /* Executive deck — title carries the story; no support lines */
+    .present-slide .beat__support,
+    .present-slide .ideate-step-caption,
+    .present-slide .device-story__eyebrow,
+    .present-slide .beat__eyebrow {
+      display: none !important;
+    }
+    .present-slide .beat__title,
+    .present-slide .device-story__title {
+      font-size: var(--present-exec-title-size);
+      line-height: 1.16;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+    .present-slide .ideate-phase-stack .beat__title--phase-step {
+      font-size: var(--present-exec-title-size);
+      line-height: 1.16;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+    .present-slide .period__title {
+      font-size: var(--present-exec-display-size);
+      line-height: 1.1;
+      font-weight: 600;
+      letter-spacing: -0.025em;
+    }
+    .present-slide .present-split__copy,
+    .present-slide .wealth-hub-story__copy.present-split__copy {
+      gap: clamp(0.85rem, 1.65vh, 1.25rem);
+    }
+    .present-slide .wealth-hub-impact__value,
+    .present-slide .metric-banner__value {
+      font-size: clamp(1.5rem, 2.65vw, 2rem);
+    }
+    .present-slide .wealth-hub-impact__desc,
+    .present-slide .metric-banner__label {
+      font-size: var(--present-exec-label-size);
+      line-height: 1.32;
+    }
+    .present-slide .chip-row .chip {
+      font-size: clamp(0.9rem, 1.5vh, 1.05rem);
+      padding: 0.35rem 0.7rem;
+    }
+    .present-slide .journey-north-star__quote {
+      font-size: clamp(1.12rem, 2vw, 1.45rem);
+      line-height: 1.35;
+    }
+    .present-slide--p1-tradeoff-01 .present-block-label {
+      font-size: var(--present-exec-label-size);
+    }
+    .present-slide .enablement-surface__text,
+    .present-slide .enablement-surface__stat {
+      display: none !important;
+    }
+    .present-slide .enablement-surface__title {
+      margin: 0.35rem 0 0;
+      font-size: var(--present-card-title-size);
+      font-weight: 600;
+      line-height: 1.28;
+    }
+    /* Present copy — wrap whole words; avoid mid-word breaks and auto-hyphens in card blocks */
+    .present-slide .hero__sub,
+    .present-slide .beat__title,
+    .present-slide .beat__support,
+    .present-slide .beat__text,
+    .present-slide .device-story__title,
+    .present-slide .device-story__text,
+    .present-slide .period__title,
+    .present-slide .period__thesis,
+    .present-slide .present-split__copy,
+    .present-slide .present-left-content-frame,
+    .present-slide .validation-copy,
+    .present-slide .ideate-phase-stack,
+    .present-slide .trade-off__option,
+    .present-slide .trade-off__option-label,
+    .present-slide .trade-off__option-text,
+    .present-slide .trade-off__label,
+    .present-slide .validation-card,
+    .present-slide .validation-card__pair,
+    .present-slide .validation-card__opt,
+    .present-slide .validation-finding,
+    .present-slide .ideate-product-chip,
+    .present-slide .ideate-product-chip__name,
+    .present-slide .research-sticky p,
+    .present-slide .hmw-prior-strip,
+    .present-slide .why-proof__title,
+    .present-slide .why-proof__text,
+    .present-slide .post-mvp-card__label,
+    .present-slide .ai-toolkit-card__index,
+    .present-slide .wealth-hub-principle-card__text,
+    .present-slide .enablement-surface__title,
+    .present-slide .enablement-surface__text,
+    .present-slide .ideate-conflict-card__pair,
+    .present-slide .ideate-conflict-card__detail,
+    .present-slide .journey-north-star__quote,
+    .present-slide .why-hero__statement,
+    .present-slide .ideate-step-blocks .trade-off__options.ideate-card-rail .trade-off__option-label,
+    .present-slide .ideate-step-blocks .trade-off__options.ideate-card-rail .trade-off__option-text {
+      overflow-wrap: break-word;
+      word-break: normal;
+      hyphens: none;
+      -webkit-hyphens: none;
+    }
+    /* Executive deck — in-slide UI cards: title only (body via PRESENT_CARD_BODY_TRIM + below) */
+    .present-slide .ideate-conflict-tradeoff .trade-off__option:has(> .trade-off__option-label) > .trade-off__option-text,
+    .present-slide .ideate-product-chip__risk,
+    .present-slide .ideate-conflict-card__detail,
+    .present-slide .post-mvp-card__text,
+    .present-slide .ai-toolkit-card__text,
+    .present-slide .validation-detail {
+      display: none !important;
+    }
+    .present-slide .ideate-conflict-tradeoff .trade-off__option-label,
+    .present-slide .ideate-module-card .ideate-conflict-card__pair,
+    .present-slide .ideate-module-card .trade-off__option-text,
+    .present-slide .post-mvp-card__label,
+    .present-slide--p4-toolkit .ai-toolkit-card__index {
+      font-size: var(--present-card-title-size);
+      line-height: 1.28;
+    }
+    .present-slide .ideate-product-buckets .ideate-product-chip__name {
+      font-size: var(--present-card-title-size);
+    }
+    .present-slide .research-stickies--hmw-row .research-sticky p {
+      font-size: var(--present-hmw-sticky-size);
+      font-weight: 600;
+      line-height: 1.28;
+    }
+    .present-slide .hmw-prior-strip__label,
+    .present-slide .present-block-label {
+      font-size: var(--present-exec-label-size);
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+    .present-slide .proof-intro__title {
+      font-size: var(--present-exec-display-size);
+      line-height: 1.1;
+    }
+    .present-slide .proof-intro__lede--present {
+      font-size: var(--present-exec-title-size);
+      line-height: 1.18;
+      font-weight: 600;
+    }
+    .present-slide--p1-tradeoff-01 .validation-card {
+      font-size: clamp(0.92rem, 1.45vh, 1.05rem);
+      padding: 0.65rem 0.75rem;
+    }
+    .present-slide--p1-tradeoff-01 .validation-card__pair {
+      font-size: clamp(1rem, 1.65vh, 1.15rem);
+    }
+    .present-slide .present-split__copy {
+      justify-content: center;
     }
     body.summary-v2 {
       --page-inset: var(--present-inset);
@@ -102,7 +263,7 @@
       z-index: 1;
     }
     /* Unified horizontal inset — slides that don't manage their own padding */
-    body.summary-v2 .present-slide.container:not(.present-slide--p4-cura):not(.present-slide--p4-toolkit):not(.present-slide--p4-one-data):not(.present-slide--p4-coaching):not(.present-slide--proof):not(.present-beat-proof):not(.present-beat-coaching):not(.period__head--split):not(.present-slide--p1-outcomes):not(.present-slide--p1-visual-system):not(.present-slide--p3-visual-system):not(.present-slide--hero):not(.present-thanks) {
+    body.summary-v2 .present-slide.container:not(.present-slide--p4-cura):not(.present-slide--p4-toolkit):not(.present-slide--p4-one-data):not(.present-slide--p4-coaching):not(.present-slide--proof):not(.present-beat-proof):not(.present-beat-coaching):not(.period__head--split):not(.present-slide--p1-outcomes):not(.present-slide--p1-visual-system):not(.present-slide--p3-visual-system):not(.present-slide--hero):not(.present-slide--gaps):not(.present-thanks) {
       width: 100%;
       max-width: 100%;
       margin-inline: auto;
@@ -294,10 +455,10 @@
     .present-slide .device-story__title,
     .present-slide .beat__title {
       margin: 0;
-      font-size: var(--present-title-size);
+      font-size: var(--present-exec-title-size);
       font-weight: 600;
-      line-height: 1.18;
-      letter-spacing: -0.01em;
+      line-height: 1.16;
+      letter-spacing: -0.02em;
       max-width: none;
     }
     .present-slide .beat__stat {
@@ -388,9 +549,6 @@
     .present-slide--p1-exploration .ideate-step-copy .beat__text--present.beat__text--phase-step {
       display: block;
       overflow: visible;
-      font-size: var(--present-lede-size);
-      line-height: 1.45;
-      color: var(--ink-soft);
     }
     .present-slide--p1-exploration .ideate-step-copy .beat__text--phase-step[hidden],
     .present-slide--p1-exploration .ideate-step-blocks [data-step-context][hidden],
@@ -445,9 +603,6 @@
     .present-slide--p1-visual-system .ideate-step-copy .beat__text--present.beat__text--phase-step {
       display: block;
       overflow: visible;
-      font-size: var(--present-lede-size);
-      line-height: 1.45;
-      color: var(--ink-soft);
     }
     .present-slide--p1-visual-system .ideate-step-blocks [data-step-context] {
       width: 100%;
@@ -554,18 +709,12 @@
       display: block;
       line-height: 1.22;
       max-width: 100%;
-      overflow-wrap: anywhere;
-      word-break: break-word;
-      hyphens: auto;
     }
     .present-slide--p1-exploration .ideate-step-blocks [data-step-context] .trade-off__options.ideate-card-rail .trade-off__option-text {
       flex: 1 1 auto;
       line-height: 1.32;
       margin-top: 0.3rem;
       max-width: 100%;
-      overflow-wrap: anywhere;
-      word-break: break-word;
-      hyphens: auto;
     }
     .present-slide--p1-exploration .trade-off-switcher__left.present-split__copy .ideate-phase-stack,
     .present-slide--p1-exploration .trade-off-switcher__left.present-split__copy .ideate-step-blocks,
@@ -856,6 +1005,20 @@
     .present-slide--p1-tradeoff-01 .validation-copy > .beat__text {
       margin: 0;
     }
+    .present-slide--p1-tradeoff-01 .validation-copy > .beat__title {
+      font-size: var(--present-exec-title-size);
+      line-height: 1.16;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+    .present-slide--p1-tradeoff-01 .validation-copy > .beat__text.beat__text--present,
+    .present-slide--p1-exploration .ideate-step-copy .beat__text--present.beat__text--phase-step,
+    .present-slide--p1-visual-system .ideate-step-copy .beat__text--present.beat__text--phase-step {
+      font-size: var(--present-lede-size);
+      line-height: 1.45;
+      font-weight: 400;
+      color: var(--ink-soft);
+    }
     .present-slide--p1-tradeoff-01 .validation-copy > .beat__text strong {
       font-weight: 600;
       color: var(--ink);
@@ -864,6 +1027,23 @@
       margin: calc(var(--present-split-stack-gap-tight) - var(--present-split-stack-gap)) 0 0;
     }
     .present-slide--p1-tradeoff-01 .trade-off-switcher__left.present-split__copy > .workflow-strip + .validation-copy {
+      margin-top: var(--present-split-stack-gap);
+    }
+    /* Present — bordered copy frame (mobile launch copy only) */
+    .present-slide--p3-shipped .present-left-content-frame {
+      display: flex;
+      flex-direction: column;
+      gap: var(--present-split-stack-gap);
+      width: 100%;
+      min-width: 0;
+      margin: 0;
+      padding: clamp(0.85rem, 1.35vh, 1.05rem) clamp(0.85rem, 1.35vw, 1.05rem);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm, 0.35rem);
+      background: var(--paper);
+      box-sizing: border-box;
+    }
+    .present-slide--p3-shipped .device-story__copy.present-split__copy > .workflow-strip + .present-left-content-frame {
       margin-top: var(--present-split-stack-gap);
     }
     .present-slide--p1-tradeoff-01 .validation-results-panel[hidden],
@@ -960,7 +1140,6 @@
       font-weight: 600;
       line-height: 1.5;
       color: var(--ink);
-      overflow-wrap: anywhere;
     }
     .present-slide--p1-tradeoff-01 .validation-card--settled .validation-card__pair {
       color: var(--ink-soft);
@@ -1059,24 +1238,17 @@
       flex-direction: column;
       gap: clamp(0.25rem, 0.45vh, 0.35rem);
       margin-top: 0;
-      overflow-wrap: normal;
-      word-break: normal;
-      hyphens: manual;
     }
     .present-slide--p1-exploration .ideate-step-blocks [data-step-context="3"] .ideate-conflict-card__pair {
       font-weight: 600;
       color: var(--ink);
       line-height: 1.28;
-      overflow-wrap: anywhere;
-      word-break: normal;
     }
     .present-slide--p1-exploration .ideate-step-blocks [data-step-context="3"] .ideate-conflict-card__detail {
       font-weight: 500;
       font-size: clamp(0.82rem, 1.45vh, 0.94rem);
       line-height: 1.32;
       color: var(--ink-soft);
-      overflow-wrap: anywhere;
-      word-break: normal;
     }
     .present-slide--p1-exploration .ideate-step-blocks [data-step-context="3"] .ideate-module-card--debate .ideate-module-card__tag {
       color: var(--accent-ink);
@@ -1149,7 +1321,7 @@
       letter-spacing: normal;
       text-transform: none;
     }
-    .present-slide--p1-co-creation .hmw-prior-strip--present,
+    .present-slide--p1-listen-synthesize .hmw-prior-strip--present,
     .present-slide--p1-exploration .ideate-conflict-tradeoff,
     .present-slide--p3-ideation .ideate-conflict-tradeoff,
     .present-slide--p1-tradeoff-01 .ideate-conflict-tradeoff,
@@ -1406,7 +1578,6 @@
     .present-slide .present-org-decision,
     .present-slide .device-story__text--present-risk,
     .present-slide .beat__text--present,
-    .present-slide .beat__support--present,
     .present-slide .period__thesis--present,
     .present-slide .hmw-prior-strip--present {
       display: block;
@@ -1848,7 +2019,8 @@
     }
     .present-slide--hero .hero__sub {
       margin: 0;
-      max-width: 36ch;
+      max-width: none;
+      width: 100%;
     }
     @media (min-width: 901px) {
       .present-slide--hero .hero-split--stage {
@@ -2356,8 +2528,8 @@
     .present-slide--p3-maze .trade-off-switcher__left .beat__title,
     .present-slide--p1-tradeoff-02 .trade-off-switcher__left .beat__title {
       max-width: none;
-      line-height: 1.18;
-      font-size: var(--present-title-size);
+      line-height: 1.16;
+      font-size: var(--present-exec-title-size);
     }
     .present-slide--p1-tradeoff-01 .trade-off-switcher__right .trade-off-switcher__tabs,
     .present-slide--p3-maze .trade-off-switcher__right .trade-off-switcher__tabs,
@@ -2548,8 +2720,7 @@
     }
 
     /* Wealth Hub — journey pills (match trade-off / wizard tab styling) */
-    .present-slide--p1-baseline,
-    .present-slide--p1-co-creation,
+    .present-slide--p1-listen-synthesize,
     .present-slide--p1-exploration,
     .present-slide--p3-ideation,
     .present-slide--p1-tradeoff-01,
@@ -2573,8 +2744,7 @@
       margin: 0;
       max-width: none;
     }
-    .present-slide--p1-baseline .wealth-hub-journey,
-    .present-slide--p1-co-creation .wealth-hub-journey,
+    .present-slide--p1-listen-synthesize .wealth-hub-journey,
     .present-slide--p1-exploration .wealth-hub-journey,
     .present-slide--p1-tradeoff-01 .wealth-hub-journey,
     .present-slide--p1-visual-system .wealth-hub-journey,
@@ -2637,7 +2807,7 @@
     .present-split__copy > .hmw-prior-strip--present {
       margin-top: var(--present-split-stack-gap-before-supporting, clamp(0.65rem, 1.2vh, 1rem));
     }
-    .present-slide--p1-co-creation .present-split__copy > .hmw-prior-strip--present,
+    .present-slide--p1-listen-synthesize .present-split__copy > .hmw-prior-strip--present,
     .present-slide--p1-exploration .trade-off-switcher__left.present-split__copy > .ideate-phase-stack,
     .present-slide--p1-visual-system .trade-off-switcher__left.present-split__copy > .ideate-phase-stack,
     .present-slide--p1-exploration .trade-off-switcher__left.present-split__copy > .ideate-step-blocks,
@@ -2891,8 +3061,8 @@
     .present-slide--p1-tradeoff-01 .trade-off-switcher__left .beat__title,
     .present-slide--p3-maze .trade-off-switcher__left .beat__title {
       max-width: none;
-      line-height: 1.18;
-      font-size: var(--present-title-size);
+      line-height: 1.16;
+      font-size: var(--present-exec-title-size);
     }
     .present-slide--p1-exploration .trade-off-switcher__left .beat__subtitle,
     .present-slide--p3-ideation .trade-off-switcher__left .beat__subtitle,
@@ -4117,18 +4287,17 @@
       }
     }
 
-    .present-slide--p1-baseline .period-split__main.present-split__copy,
-    .present-slide--p1-co-creation .period-split__main.present-split__copy,
+    .present-slide--p1-listen-synthesize .period-split__main.present-split__copy,
     .present-slide--p1-outcomes .period-split__main.present-split__copy {
       gap: var(--present-split-stack-gap);
     }
     .present-slide--p1-outcomes .period-split__main.present-split__copy > .beat__title + .beat__support {
       margin-top: calc(var(--present-split-stack-gap-tight) - var(--present-split-stack-gap));
     }
-    .present-slide--p1-baseline .period-split__main > * {
+    .present-slide--p1-listen-synthesize .period-split__main > * {
       margin: 0;
     }
-    .present-slide--p1-baseline .beat__subtitle,
+    .present-slide--p1-listen-synthesize .beat__subtitle,
     .present-slide--p3-desk-research .beat__subtitle {
       margin-top: clamp(0.45rem, 1vh, 0.75rem);
       margin-bottom: calc(-1 * clamp(0.1rem, 0.22vh, 0.18rem));
@@ -4140,14 +4309,14 @@
       line-height: 1.25;
       max-width: none;
     }
-    .present-slide--p1-baseline .beat__problem,
+    .present-slide--p1-listen-synthesize .beat__problem,
     .present-slide--p3-desk-research .beat__problem {
       margin: 0;
       padding: clamp(0.75rem, 1.5vh, 1rem) clamp(1rem, 2vw, 1.25rem);
       border-left: 3px solid var(--line-strong);
       background: color-mix(in srgb, var(--ink) 4%, transparent);
     }
-    .present-slide--p1-baseline .beat__text--problem,
+    .present-slide--p1-listen-synthesize .beat__text--problem,
     .present-slide--p3-desk-research .beat__text--problem {
       display: block;
       -webkit-line-clamp: unset;
@@ -4158,28 +4327,28 @@
       color: var(--ink);
       line-height: 1.35;
     }
-    .present-slide--p1-baseline .chip-row {
+    .present-slide--p1-listen-synthesize .chip-row {
       margin: 0;
       overflow: visible;
     }
-    .present-slide--p1-baseline .chip-row[data-fm-widget="raisin-personas"] {
+    .present-slide--p1-listen-synthesize .chip-row[data-fm-widget="raisin-personas"] {
       margin-top: clamp(0.55rem, 1.15vh, 0.85rem);
       gap: clamp(0.38rem, 0.72vh, 0.52rem);
       row-gap: clamp(0.42rem, 0.8vh, 0.58rem);
     }
-    .present-slide--p1-baseline .period-split__main {
+    .present-slide--p1-listen-synthesize .period-split__main {
       overflow: visible;
     }
     /* Persona pill tooltips — left-aligned to pill to avoid slide-edge overflow */
-    .present-slide--p1-baseline .chip-row[data-fm-widget="raisin-personas"] .chip-tip,
+    .present-slide--p1-listen-synthesize .chip-row[data-fm-widget="raisin-personas"] .chip-tip,
     .present-slide--p1-tradeoff-01 .chip-row[data-fm-widget="raisin-tradeoff-personas"] .chip-tip,
     .present-slide--p3-maze .chip-row[data-fm-widget="raisin-tradeoff-personas"] .chip-tip {
       left: 0;
       transform: translateY(0.25rem);
     }
-    .present-slide--p1-baseline .chip-row[data-fm-widget="raisin-personas"] .chip--tip:hover .chip-tip,
-    .present-slide--p1-baseline .chip-row[data-fm-widget="raisin-personas"] .chip--tip:focus-visible .chip-tip,
-    .present-slide--p1-baseline .chip-row[data-fm-widget="raisin-personas"] .chip--tip.is-remote-hover .chip-tip,
+    .present-slide--p1-listen-synthesize .chip-row[data-fm-widget="raisin-personas"] .chip--tip:hover .chip-tip,
+    .present-slide--p1-listen-synthesize .chip-row[data-fm-widget="raisin-personas"] .chip--tip:focus-visible .chip-tip,
+    .present-slide--p1-listen-synthesize .chip-row[data-fm-widget="raisin-personas"] .chip--tip.is-remote-hover .chip-tip,
     .present-slide--p1-tradeoff-01 .chip-row[data-fm-widget="raisin-tradeoff-personas"] .chip--tip:hover .chip-tip,
     .present-slide--p3-maze .chip-row[data-fm-widget="raisin-tradeoff-personas"] .chip--tip:hover .chip-tip,
     .present-slide--p1-tradeoff-01 .chip-row[data-fm-widget="raisin-tradeoff-personas"] .chip--tip:focus-visible .chip-tip,
@@ -4188,7 +4357,7 @@
     .present-slide--p3-maze .chip-row[data-fm-widget="raisin-tradeoff-personas"] .chip--tip.is-remote-hover .chip-tip {
       transform: translateY(0);
     }
-    .present-slide--p1-baseline .chip-row[data-fm-widget="raisin-personas"] .chip-tip::after,
+    .present-slide--p1-listen-synthesize .chip-row[data-fm-widget="raisin-personas"] .chip-tip::after,
     .present-slide--p1-tradeoff-01 .chip-row[data-fm-widget="raisin-tradeoff-personas"] .chip-tip::after,
     .present-slide--p3-maze .chip-row[data-fm-widget="raisin-tradeoff-personas"] .chip-tip::after {
       left: 1.25rem;
@@ -4202,29 +4371,21 @@
     .present-slide--p3-maze .chip-row[data-fm-widget="raisin-tradeoff-personas"] {
       overflow: visible;
     }
-    .present-slide--p1-baseline .period-split__visual {
+    .present-slide--p1-listen-synthesize .period-split__visual {
       display: flex;
       align-items: center;
       justify-content: center;
     }
-    .present-slide--p1-baseline .period-split__visual img {
-      width: 100%;
-      max-height: min(58vh, 32rem);
-      object-fit: contain;
-      transform: scale(1.2);
-      transform-origin: center center;
-    }
-
-    /* Co-creation — synthesis stickies */
-    .present-slide--p1-co-creation .period-split__main {
+    /* Listen & synthesize — synthesis visual + stickies */
+    .present-slide--p1-listen-synthesize .period-split__main {
       align-self: center;
       max-height: calc(var(--present-vh) - var(--present-bottom) - var(--present-top));
       overflow: hidden;
     }
-    .present-slide--p1-co-creation .period-split__visual {
+    .present-slide--p1-listen-synthesize .period-split__visual {
       align-self: center;
     }
-    .present-slide--p1-co-creation .beat__subtitle {
+    .present-slide--p1-listen-synthesize .beat__subtitle {
       margin-top: clamp(0.25rem, 0.45vh, 0.4rem);
       margin-bottom: 0;
       font-size: var(--present-eyebrow-size);
@@ -4234,7 +4395,7 @@
       color: var(--muted);
       line-height: 1.25;
     }
-    .present-slide--p1-co-creation .beat__needs--jtbd {
+    .present-slide--p1-listen-synthesize .beat__needs--jtbd {
       margin: 0;
       font-size: clamp(0.78rem, 1.15vw, 0.88rem);
       line-height: 1.4;
@@ -4274,42 +4435,42 @@
       line-height: 1.35;
       color: var(--ink-soft);
     }
-    .present-slide--p1-co-creation .period-split__visual {
+    .present-slide--p1-listen-synthesize .period-split__visual {
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
     }
-    .present-slide--p1-co-creation .period-split__visual img {
+    .present-slide--p1-listen-synthesize .period-split__visual img {
       width: 100%;
       max-height: min(58vh, 32rem);
       object-fit: contain;
     }
-    .present-slide--p1-co-creation .research-stickies {
+    .present-slide--p1-listen-synthesize .research-stickies {
       margin: 0;
       gap: clamp(0.4rem, 0.75vw, 0.55rem);
     }
-    .present-slide--p1-co-creation .research-sticky {
+    .present-slide--p1-listen-synthesize .research-sticky {
       padding: clamp(0.4rem, 0.75vw, 0.55rem);
     }
-    .present-slide--p1-co-creation .research-sticky p {
+    .present-slide--p1-listen-synthesize .research-sticky p {
       font-size: clamp(0.65rem, 0.98vw, 0.76rem);
       line-height: 1.32;
     }
 
     /* Co-creation — prioritised HMW row (present) */
-    .present-slide--p1-co-creation .research-stickies--hmw-row {
+    .present-slide--p1-listen-synthesize .research-stickies--hmw-row {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: clamp(0.55rem, 1vw, 0.75rem);
       margin: 0;
       align-items: stretch;
     }
-    .present-slide--p1-co-creation .research-stickies--hmw-row .research-sticky {
+    .present-slide--p1-listen-synthesize .research-stickies--hmw-row .research-sticky {
       height: 100%;
       padding: clamp(0.65rem, 1.1vh, 0.85rem) clamp(0.55rem, 0.9vw, 0.7rem);
     }
-    .present-slide--p1-co-creation .research-stickies--hmw-row .research-sticky p {
+    .present-slide--p1-listen-synthesize .research-stickies--hmw-row .research-sticky p {
       font-size: clamp(0.62rem, 0.88vw, 0.74rem);
       line-height: 1.34;
       font-weight: 500;
@@ -4522,21 +4683,6 @@
       max-height: calc(var(--present-vh) - var(--present-bottom) - var(--present-top));
       overflow: visible;
     }
-    .present-slide--p1-tradeoff-01 .validation-research-enablement .enablement-surface__text {
-      display: block !important;
-    }
-    .present-slide--p1-visual-system .beat__enablement .enablement-surface__text,
-    .present-slide--p3-visual-system .beat__enablement .enablement-surface__text {
-      display: -webkit-box !important;
-      -webkit-box-orient: vertical;
-      -webkit-line-clamp: 2;
-      line-clamp: 2;
-      overflow: hidden;
-      margin: clamp(0.45rem, 0.75vh, 0.6rem) 0 0;
-      font-size: clamp(0.82rem, 1.45vh, 0.94rem);
-      line-height: 1.45;
-      color: var(--ink-soft);
-    }
     .present-slide--p1-visual-system .beat__enablement,
     .present-slide--p3-visual-system .beat__enablement,
     .present-slide--p3-visual-system .beat__discovery {
@@ -4644,8 +4790,7 @@
     }
     .present-slide--gaps .present-gaps__card {
       display: grid;
-      grid-template-columns: auto minmax(0, 1fr);
-      column-gap: clamp(0.65rem, 1.5vw, 1rem);
+      grid-template-columns: minmax(0, 1fr);
       row-gap: clamp(0.65rem, 1.5vh, 1rem);
       min-width: 0;
       border: none;
@@ -4656,21 +4801,10 @@
       display: contents;
     }
     .present-slide--gaps .present-gaps__num {
-      grid-column: 1;
-      grid-row: 1;
-      font-family: var(--font-display);
-      font-size: clamp(2.75rem, 6.5vh, 4.25rem);
-      font-weight: 600;
-      line-height: 0.92;
-      letter-spacing: -0.03em;
-      color: var(--line-strong);
-      display: flex;
-      align-items: flex-start;
-      align-self: start;
-      margin: 0;
+      display: none !important;
     }
     .present-slide--gaps .why-proof__content {
-      grid-column: 2;
+      grid-column: 1;
       grid-row: 1;
       display: flex;
       flex-direction: column;
@@ -4696,7 +4830,7 @@
       -webkit-line-clamp: unset;
     }
     .present-slide--gaps .why-proof__media {
-      grid-column: 2;
+      grid-column: 1;
       grid-row: 2;
       margin-top: clamp(0.35rem, 0.9vh, 0.65rem);
       min-width: 0;
@@ -5880,10 +6014,10 @@
     .present-slide--p4-one-data .device-story__copy .device-story__title,
     .present-slide--p4-toolkit .ai-toolkit-copy .device-story__title,
     .present-slide--p4-coaching .device-story__copy .device-story__title {
-      font-size: var(--present-title-size);
+      font-size: var(--present-exec-title-size);
       font-weight: 600;
-      line-height: 1.18;
-      letter-spacing: -0.01em;
+      line-height: 1.16;
+      letter-spacing: -0.02em;
       max-width: none;
     }
     /* Mobile journey + Enablement beats — eyebrow · title · support · body */
@@ -6139,9 +6273,10 @@
       color: var(--on-dark);
     }
     .present-slide--p4-cura .beat__title {
-      font-size: var(--present-filmstrip-title-size);
-      line-height: 1.15;
-      margin: 0 0 0.5rem;
+      font-size: var(--present-exec-display-size);
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      margin: 0;
       max-width: none;
       color: var(--on-dark);
     }
@@ -6342,6 +6477,7 @@
       display: flex;
       justify-content: center;
       align-items: center;
+      overflow: visible;
     }
     .present-slide--p4-toolkit .ai-toolkit-visual img {
       width: 70%;
@@ -6349,6 +6485,8 @@
       max-height: min(calc(58vh * 0.7), calc(32rem * 0.7));
       object-fit: contain;
       object-position: center;
+      transform: scale(1.3);
+      transform-origin: center center;
     }
     .present-slide--p4-toolkit .ai-toolkit-right {
       grid-column: 2;
@@ -7342,7 +7480,7 @@
         <div class="hero__brand-lockup">
           <img class="hero__title-logo" src="raisin-assets/assets/img/branding/raisin-logo-white.svg" alt="Raisin" width="908" height="211">
           <h1 class="hero__title">Brand evolution at Raisin</h1>
-          <p class="hero__sub hero__sub--thesis">Europe's savings and investment marketplace (~€85bn AuM) needed a home for customers' wealth, not a product catalogue. I led that shift across web, mobile, and 12 markets.</p>
+          <p class="hero__sub hero__sub--thesis">A transformational journey from Weltsparen to €85bn AuM platform, Raisin serving over 1 million active customers globally across 12 countries.</p>
         </div>
       </div>
       <div class="hero-bento" aria-hidden="true" data-fm-widget="raisin-hero" data-fm-kind="hero">
@@ -7367,7 +7505,6 @@
     <div class="present-gaps__grid present-gaps__grid--three why-proofs" data-fm-widget="raisin-why" data-fm-kind="why" data-fm-value="none">
       <article class="why-proof why-proof--gap-card why-proof--gap-brand present-gaps__card">
         <div class="present-gaps__card-head">
-          <span class="present-gaps__num" aria-hidden="true">01</span>
         <div class="why-proof__content">
           <h4 class="why-proof__title">A brand handed over, not built out</h4>
             <p class="why-proof__text why-proof__text--present">Koto handed off our unique visual identity but not a redesigned product experience.</p>
@@ -7381,7 +7518,6 @@
       </article>
       <article class="why-proof why-proof--zoom why-proof--crop-top why-proof--gap-card present-gaps__card">
         <div class="present-gaps__card-head">
-          <span class="present-gaps__num" aria-hidden="true">02</span>
         <div class="why-proof__content">
             <h4 class="why-proof__title">A fragmented product experience</h4>
             <p class="why-proof__text why-proof__text--present">Web experience felt like a catalogue with outdated UI and hard sell and mobile app with the same job met a different product.</p>
@@ -7394,7 +7530,6 @@
       </article>
       <article class="why-proof why-proof--gap-card present-gaps__card">
         <div class="present-gaps__card-head">
-          <span class="present-gaps__num" aria-hidden="true">03</span>
           <div class="why-proof__content">
           <h4 class="why-proof__title">A design practice without shared conventions</h4>
             <p class="why-proof__text why-proof__text--present">Design team had loosely shared craft conventions, and siloed workflows so every initiative paid a tax.</p>
@@ -7427,7 +7562,7 @@
     <div class="section-head reveal">
       <p class="eyebrow">Journey</p>
       <h2 class="h-display h-2">How I structured the work</h2>
-      <p class="lede lede--remit">My remit: close the three gaps — <strong>brand evolution</strong> into live product (absorb the agency handoff and carry it into the surfaces customers use; redesign web, mobile, and communication into one home for their wealth), and <strong>enablement</strong> in parallel (ways of working, research and critique rituals, craft standards, and the AI programme) so the team could sustain it. I co-created the north star with our VP Design and sequenced practice (dashboard before mobile) because mobile sat in a separate squad, the mobile tribe was already under tech constraints, and a full redesign demanded we establish the system on web before inheriting it on mobile. <strong>Practice</strong> = customer outcomes. <strong>Enablement</strong> = team capability. <strong>I</strong> where I owned it; <strong>we</strong> at tribe scale.</p>
+      <p class="lede lede--remit">My remit: close the three gaps — <strong>brand evolution</strong> into live product (absorb the agency handoff and carry it into the surfaces customers use; redesign web, mobile, and communication into one home for their wealth), and <strong>enablement</strong> in parallel (ways of working, research and critique rituals, craft standards, and the AI programme) so the team could sustain it. I co-created the north star with our VP Design and sequenced practice (dashboard before mobile) because mobile sat in a separate squad, the mobile squad was already under tech constraints, and a full redesign demanded we establish the system on web before inheriting it on mobile. <strong>Practice</strong> = customer outcomes. <strong>Enablement</strong> = team capability. <strong>I</strong> where I owned it; <strong>we</strong> at programme scale.</p>
     </div>
     <blockquote class="present-pullquote journey-north-star reveal" aria-label="North star">
       <p class="journey-north-star__label">North star</p>
@@ -7491,12 +7626,11 @@
         <div class="period__meta">
           <span class="period__num">01</span>
           <div class="chip-row">
-            <span class="chip">B2C · Growth tribe</span>
             <span class="chip">Web Dashboard</span>
             <span class="chip">7 months</span>
           </div>
         </div>
-        <h2 class="h-display h-2 period__title">A home for their wealth</h2>
+        <h2 class="h-display h-2 period__title">Wealth Hub — end-to-end design lead across 12 B2C markets.</h2>
         <p class="lede period__thesis period__thesis--present">One target state across design, product, and stakeholders — qual research, vision work, brand on the same trajectory. Customer outcome: financial peace of mind after login.</p>
         <p class="lede period__thesis">This chapter turns the web dashboard into a single home for wealth across savings, investments, and retirement, and carries the new brand into a live, multi-market product.</p>
         <p class="period__role"><strong>I planned</strong> the research and ran interviews with the design team, <strong>I facilitated</strong> co-creation workshops, and validated the hypotheses. <strong>I synthesised</strong> findings and designed solutions — then <strong>We shipped</strong> the MVP with product and engineering across 12 markets.</p>
@@ -7534,18 +7668,20 @@
         <article class="beat beat--wealth-hub reveal">
           <div class="wealth-hub-story" aria-label="Wealth Hub — presentation narrative">
 
-            <div class="wealth-hub-beat period-split period-split--50-50 period-split--visual-left reveal" aria-label="Baseline research">
+            <div class="wealth-hub-beat period-split period-split--50-50 period-split--visual-left reveal" aria-label="Listen and synthesize">
               <figure class="period-split__visual">
-                <img src="raisin-assets/assets/img/dashboard-web/quote.webp?v=1" alt="Baseline research — customer quotes from qualitative interviews" loading="lazy" data-lightbox>
+                <img src="raisin-assets/assets/img/dashboard-web/round1-synthesis.webp" alt="Listen and synthesize — qualitative interviews through co-creation wall with How-Might-We themes" loading="lazy" data-lightbox>
+                <figcaption class="period-split__caption">Synthesis wall — shared qual themes; dashboard HMWs prioritised; insights routed to partner teams</figcaption>
               </figure>
               <div class="period-split__main wealth-hub-story__copy present-split__copy">
                 <nav class="workflow-strip wealth-hub-journey" aria-label="Wealth Hub journey" data-journey-step="1"></nav>
-                <h3 class="beat__title">Qualitative baseline: Weltsparen through customers&apos; eyes.</h3>
-                <p class="beat__support beat__support--present"><strong>12 customers</strong> across segments · 2 weeks · 3× product designers</p>
-                <p class="beat__eyebrow">Baseline research · 🇩🇪 · One week · 4× designers</p>
-                <p class="beat__text beat__text--present">Sat with B2C customers and asked them what Weltsparen felt like after login: what they needed, what was missing, and how they experienced the dashboard overall.</p>
+                <h3 class="beat__title">12 customers · one week — qual evidence to prioritised HMW themes.</h3>
+                <p class="beat__support beat__support--present"><strong>12 customers</strong> across segments · qual sprint · cross-functional synthesis · prioritised HMWs</p>
+                <p class="beat__eyebrow">Baseline research · co-creation · 🇩🇪 · one week</p>
+                <p class="beat__text beat__text--present">Sat with B2C customers on post-login needs, then cross-functional synthesis on the same qual — themes on a shared wall, evidence not opinion — yielding prioritised How-Might-We prompts for the dashboard and insight themes for partner teams.</p>
                 <p class="beat__text">A collaborative qualitative sprint — four designers, one week, traditional research methods. We sat with B2C customers in Germany and asked what Weltsparen felt like after login: what they needed, what was missing, and whether a redesign was justified.</p>
                 <p class="beat__text">We ran paired interviews, synthesis sessions, and archetype mapping together — not a handoff from research to design, but one team building the evidence base.</p>
+                <p class="beat__text">Head of Design, PM, Director, and designers from other squads worked from the same synthesis wall — shared insights and data points, not opinion.</p>
                 <p class="beat__stat">Sample set · <strong>12 customers</strong> · Raisin’s existing B2C archetypes</p>
                 <div class="chip-row" data-fm-widget="raisin-personas" data-fm-kind="chips" aria-label="Sample set — Raisin B2C archetypes">
                   <span class="chip chip--muted chip--tip" tabindex="0" data-fm-tip="affluent-core" aria-describedby="persona-tip-affluent-core">
@@ -7573,51 +7709,36 @@
                     </span>
                   </span>
                 </div>
-              </div>
-            </div>
-
-            <div class="wealth-hub-beat period-split period-split--50-50 period-split--visual-left reveal" aria-label="Co-creation sprint">
-              <figure class="period-split__visual">
-                <img src="raisin-assets/assets/img/dashboard-web/round1-synthesis.webp" alt="Co-creation synthesis — sticky notes on glass clustering research themes into How-Might-We statements" loading="lazy" data-lightbox>
-                <figcaption class="period-split__caption">Synthesis wall — shared qual themes; dashboard HMWs prioritised; insights routed to partner tribes</figcaption>
-              </figure>
-              <div class="period-split__main wealth-hub-story__copy present-split__copy">
-                <nav class="workflow-strip wealth-hub-journey" aria-label="Wealth Hub journey" data-journey-step="2"></nav>
-                <h3 class="beat__title">Group synthesis — B2C dashboard focus, org-wide insight output.</h3>
-                <p class="beat__support beat__support--present">Qual themes · Dashboard HMWs · Insight routing · 1 week</p>
-                <p class="beat__eyebrow">Co-creation · synthesis · two-week sprint</p>
-                <p class="beat__text beat__text--present">Cross-functional synthesis on baseline qual — themes on a shared wall, evidence not opinion. Outputs: prioritised How-Might-We prompts for the B2C web dashboard; insight themes packaged for partner tribes to act on locally.</p>
-                <p class="beat__text">Head of Design, PM, Director, and designers from other tribes worked from the same synthesis wall — shared insights and data points, not opinion.</p>
                 <div class="hmw-prior-strip hmw-prior-strip--present" aria-label="Prioritised How-Might-We statements">
-                  <p class="hmw-prior-strip__label present-block-label">Dashboard · prioritised for ideation</p>
+                  <p class="hmw-prior-strip__label present-block-label">How might we themes</p>
                   <div class="research-stickies research-stickies--hmw-row">
                     <blockquote class="research-sticky">
-                      <p>How might we show what needs action (KYC, funding) and let users fix it on the dashboard?</p>
+                      <p>Fix KYC & funding on login</p>
                     </blockquote>
                     <blockquote class="research-sticky">
-                      <p>How might we switch profiles and manage active or past products in context?</p>
+                      <p>Profiles & products in context</p>
                     </blockquote>
                     <blockquote class="research-sticky">
-                      <p>How might we show holdings, growth, and invested vs cash in one view?</p>
+                      <p>Holdings & cash in one view</p>
                     </blockquote>
                     <blockquote class="research-sticky">
-                      <p>How might we suggest the right next product (e.g. deposit ending) without feeling like an ad?</p>
+                      <p>Next product — not an ad</p>
                     </blockquote>
                 </div>
                 </div>
                 <p class="beat__subtitle">Prioritised for ideation</p>
                 <div class="research-stickies" aria-label="How-Might-We statements from the sprint">
                   <blockquote class="research-sticky">
-                    <p>“How might we show what needs action (KYC, funding) and let users fix it on the dashboard?”</p>
+                    <p>“Fix KYC & funding on login”</p>
                   </blockquote>
                   <blockquote class="research-sticky">
-                    <p>“How might we switch profiles and manage active or past products in context?”</p>
+                    <p>“Profiles & products in context”</p>
                   </blockquote>
                   <blockquote class="research-sticky">
-                    <p>“How might we show holdings, growth, and invested vs cash in one view?”</p>
+                    <p>“Holdings & cash in one view”</p>
                   </blockquote>
                   <blockquote class="research-sticky">
-                    <p>“How might we suggest the right next product (e.g. deposit ending) without feeling like an ad?”</p>
+                    <p>“Next product — not an ad”</p>
                   </blockquote>
                 </div>
               </div>
@@ -7678,13 +7799,13 @@
                   </div>
                 </div>
                 <div class="trade-off-switcher__left wealth-hub-story__copy present-split__copy">
-                  <nav class="workflow-strip wealth-hub-journey" aria-label="Wealth Hub journey" data-journey-step="3"></nav>
+                  <nav class="workflow-strip wealth-hub-journey" aria-label="Wealth Hub journey" data-journey-step="2"></nav>
                   <div class="ideate-phase-stack" aria-live="polite">
                   <div class="ideate-step-headlines">
-                    <h3 class="beat__title beat__title--phase-step" data-step-headline="1">Stakeholder workshop — evidence artifacts to key customer jobs.</h3>
-                    <h3 class="beat__title beat__title--phase-step" data-step-headline="2" hidden>Exploration guardrails — first dashboard block model covering the key JTBD.</h3>
-                    <h3 class="beat__title beat__title--phase-step" data-step-headline="3" hidden>Design & Critique — narrowing options to the conflicts worth testing.</h3>
-                    <h3 class="beat__title beat__title--phase-step" data-step-headline="4" hidden>Conflicts to validate: structured hierarchy across products.</h3>
+                    <h3 class="beat__title beat__title--phase-step" data-step-headline="1">Stakeholder workshop — leadership aligned on post-login jobs from qual & usage.</h3>
+                    <h3 class="beat__title beat__title--phase-step" data-step-headline="2" hidden>Guardrails — block model, principles, and first dashboard sketch.</h3>
+                    <h3 class="beat__title beat__title--phase-step" data-step-headline="3" hidden>Design critique — most modules locked; three conflicts for validation.</h3>
+                    <h3 class="beat__title beat__title--phase-step" data-step-headline="4" hidden>Gate 4 — savings · investment · retirement · product-first vs portfolio-first.</h3>
                   </div>
                   <div class="ideate-step-captions">
                     <p class="beat__support beat__support--present ideate-step-caption" data-step-caption="1">HoD · Product Director · Country heads · Domain heads · VP Design · Marketing Lead</p>
@@ -7702,40 +7823,40 @@
                     <div class="trade-off trade-off--compact ideate-conflict-tradeoff ideate-product-buckets" data-step-context="1" aria-label="Stakeholder workshop — product category buckets">
                       <p class="trade-off__label present-block-label">Workshop key output — Product categorization</p>
                       <div class="ideate-product-buckets__rail" role="list">
-                        <span class="ideate-product-chip" role="listitem" title="Capital preservation, deposits"><span class="ideate-product-chip__name">Savings</span><span class="ideate-product-chip__risk">Low risk</span></span>
-                        <span class="ideate-product-chip" role="listitem" title="Market-linked growth"><span class="ideate-product-chip__name">Investment</span><span class="ideate-product-chip__risk">Medium risk</span></span>
-                        <span class="ideate-product-chip" role="listitem" title="Pension goals"><span class="ideate-product-chip__name">Retirement</span><span class="ideate-product-chip__risk">Long horizon</span></span>
+                        <span class="ideate-product-chip" role="listitem" title="Capital preservation, deposits"><span class="ideate-product-chip__name">Savings · low risk</span><span class="ideate-product-chip__risk">Low risk</span></span>
+                        <span class="ideate-product-chip" role="listitem" title="Market-linked growth"><span class="ideate-product-chip__name">Investment · medium risk</span><span class="ideate-product-chip__risk">Medium risk</span></span>
+                        <span class="ideate-product-chip" role="listitem" title="Pension goals"><span class="ideate-product-chip__name">Retirement · long horizon</span><span class="ideate-product-chip__risk">Long horizon</span></span>
                       </div>
                     </div>
                     <div class="trade-off trade-off--compact ideate-conflict-tradeoff ideate-workshop-key-jobs" data-step-context="1" aria-label="Stakeholder workshop — post-login key jobs">
                       <p class="trade-off__label present-block-label">Workshop key output — customer key jobs</p>
                       <div class="trade-off__options ideate-card-rail" role="list">
                         <div class="trade-off__option" role="listitem">
-                          <p class="trade-off__option-label">Monitor wealth</p>
+                          <p class="trade-off__option-label">Monitor wealth at login</p>
                           <p class="trade-off__option-text">See overall wealth at login</p>
                         </div>
                         <div class="trade-off__option" role="listitem">
-                          <p class="trade-off__option-label">Track growth</p>
+                          <p class="trade-off__option-label">Track performance over time</p>
                           <p class="trade-off__option-text">Watch performance over time</p>
                         </div>
                         <div class="trade-off__option" role="listitem">
-                          <p class="trade-off__option-label">Actions</p>
+                          <p class="trade-off__option-label">Clear tasks needing attention</p>
                           <p class="trade-off__option-text">Clear tasks needing attention</p>
                         </div>
                         <div class="trade-off__option" role="listitem">
-                          <p class="trade-off__option-label">Portfolio</p>
+                          <p class="trade-off__option-label">Manage holdings in one place</p>
                           <p class="trade-off__option-text">Manage holdings in one place</p>
                         </div>
                         <div class="trade-off__option" role="listitem">
-                          <p class="trade-off__option-label">Discover</p>
+                          <p class="trade-off__option-label">Discover new opportunities</p>
                           <p class="trade-off__option-text">Find new opportunities</p>
                         </div>
                         <div class="trade-off__option" role="listitem">
-                          <p class="trade-off__option-label">Funds</p>
+                          <p class="trade-off__option-label">Move money ready to invest</p>
                           <p class="trade-off__option-text">Move money ready to invest</p>
                         </div>
                         <div class="trade-off__option" role="listitem">
-                          <p class="trade-off__option-label">Profile</p>
+                          <p class="trade-off__option-label">Update account settings</p>
                           <p class="trade-off__option-text">Update account settings</p>
                         </div>
                       </div>
@@ -7744,43 +7865,43 @@
                       <p class="trade-off__label present-block-label">First dashboard block model</p>
                       <div class="trade-off__options ideate-card-rail" role="list">
                         <div class="trade-off__option" role="listitem">
-                          <p class="trade-off__option-label">Action centre</p>
+                          <p class="trade-off__option-label">Action centre — KYC &amp; tasks at login</p>
                           <p class="trade-off__option-text">KYC and tasks needing attention</p>
                         </div>
                         <div class="trade-off__option" role="listitem">
-                          <p class="trade-off__option-label">Balance</p>
+                          <p class="trade-off__option-label">Balance — accounts &amp; cash on login</p>
                           <p class="trade-off__option-text">All accounts and cash on login</p>
                         </div>
                         <div class="trade-off__option" role="listitem">
-                          <p class="trade-off__option-label">Allocation</p>
+                          <p class="trade-off__option-label">Allocation — portfolio distribution</p>
                           <p class="trade-off__option-text">Portfolio distribution overview</p>
                         </div>
                         <div class="trade-off__option" role="listitem">
-                          <p class="trade-off__option-label">Recommendations</p>
+                          <p class="trade-off__option-label">Recommendations on landing</p>
                           <p class="trade-off__option-text">Recommended for me on landing</p>
                         </div>
                         <div class="trade-off__option" role="listitem">
-                          <p class="trade-off__option-label">Top offers</p>
+                          <p class="trade-off__option-label">Top offers in view</p>
                           <p class="trade-off__option-text">Rate top offers in view</p>
                         </div>
                         <div class="trade-off__option" role="listitem">
-                          <p class="trade-off__option-label">Product discovery</p>
+                          <p class="trade-off__option-label">Product discovery — popular now</p>
                           <p class="trade-off__option-text">Popular products right now</p>
                         </div>
                         <div class="trade-off__option" role="listitem">
-                          <p class="trade-off__option-label">Quick actions</p>
+                          <p class="trade-off__option-label">Quick actions — transfer, pay in, out</p>
                           <p class="trade-off__option-text">Transfer, pay in, money out</p>
                         </div>
                         <div class="trade-off__option" role="listitem">
-                          <p class="trade-off__option-label">Market pulse</p>
+                          <p class="trade-off__option-label">Market pulse — trending for you</p>
                           <p class="trade-off__option-text">Trending topics for you</p>
                         </div>
                         <div class="trade-off__option" role="listitem">
-                          <p class="trade-off__option-label">Editorial</p>
+                          <p class="trade-off__option-label">Editorial — wealth blog &amp; news</p>
                           <p class="trade-off__option-text">Wealth blog and news feed</p>
                         </div>
                         <div class="trade-off__option" role="listitem">
-                          <p class="trade-off__option-label">Holdings</p>
+                          <p class="trade-off__option-label">Holdings — portfolio &amp; invested assets</p>
                           <p class="trade-off__option-text">Portfolio and invested assets</p>
                         </div>
                       </div>
@@ -7791,49 +7912,49 @@
                         <div class="trade-off__option ideate-module-card ideate-module-card--debate" role="listitem">
                           <span class="ideate-module-card__tag">In Conflict</span>
                           <p class="trade-off__option-text">
-                            <span class="ideate-conflict-card__pair">Treemap vs Donut</span>
+                            <span class="ideate-conflict-card__pair">Treemap vs Donut — allocation at a glance</span>
                             <span class="ideate-conflict-card__detail">allocation at a glance</span>
                           </p>
                 </div>
                         <div class="trade-off__option ideate-module-card ideate-module-card--debate" role="listitem">
                           <span class="ideate-module-card__tag">In Conflict</span>
                           <p class="trade-off__option-text">
-                            <span class="ideate-conflict-card__pair">Flat vs Structured hierarchy</span>
+                            <span class="ideate-conflict-card__pair">Flat vs structured hierarchy — landing scan</span>
                             <span class="ideate-conflict-card__detail">landing scan path</span>
                           </p>
                   </div>
                         <div class="trade-off__option ideate-module-card ideate-module-card--debate" role="listitem">
                           <span class="ideate-module-card__tag">In Conflict</span>
                           <p class="trade-off__option-text">
-                            <span class="ideate-conflict-card__pair">Actions & Pending split vs Unified needs attention</span>
+                            <span class="ideate-conflict-card__pair">Actions split vs unified attention — login</span>
                             <span class="ideate-conflict-card__detail">attention at login</span>
                           </p>
                     </div>
                         <div class="trade-off__option ideate-module-card ideate-module-card--settled" role="listitem">
                           <span class="ideate-module-card__tag">Critique shortlists</span>
                           <p class="trade-off__option-text">
-                            <span class="ideate-conflict-card__pair">Product recommendation</span>
+                            <span class="ideate-conflict-card__pair">Product recommendation — recommended picks</span>
                             <span class="ideate-conflict-card__detail">recommended picks</span>
                           </p>
                   </div>
                         <div class="trade-off__option ideate-module-card ideate-module-card--settled" role="listitem">
                           <span class="ideate-module-card__tag">Critique shortlists</span>
                           <p class="trade-off__option-text">
-                            <span class="ideate-conflict-card__pair">Promotions</span>
+                            <span class="ideate-conflict-card__pair">Promotions — featured rates</span>
                             <span class="ideate-conflict-card__detail">featured rates</span>
                           </p>
                     </div>
                         <div class="trade-off__option ideate-module-card ideate-module-card--settled" role="listitem">
                           <span class="ideate-module-card__tag">Critique shortlists</span>
                           <p class="trade-off__option-text">
-                            <span class="ideate-conflict-card__pair">Earnings</span>
+                            <span class="ideate-conflict-card__pair">Earnings — growth summary</span>
                             <span class="ideate-conflict-card__detail">growth summary</span>
                           </p>
                   </div>
                         <div class="trade-off__option ideate-module-card ideate-module-card--settled" role="listitem">
                           <span class="ideate-module-card__tag">Critique shortlists</span>
                           <p class="trade-off__option-text">
-                            <span class="ideate-conflict-card__pair">Raisin Account module</span>
+                            <span class="ideate-conflict-card__pair">Raisin Account — cash overview</span>
                             <span class="ideate-conflict-card__detail">cash overview</span>
                           </p>
                     </div>
@@ -7843,11 +7964,11 @@
                       <p class="trade-off__label present-block-label">Landing architecture · concept compare</p>
                       <div class="trade-off__options ideate-concept-compare">
                         <div class="trade-off__option trade-off__option--active" data-tradeoff-variant="a" role="button" tabindex="0" aria-pressed="true">
-                          <p class="trade-off__option-label">A · Product-first landing</p>
+                          <p class="trade-off__option-label">A · Product-first — faster action, clearer tasks</p>
                           <p class="trade-off__option-text">Trade one portfolio moment for faster action and clearer task paths.</p>
                         </div>
                         <div class="trade-off__option" data-tradeoff-variant="b" role="button" tabindex="0" aria-pressed="false">
-                          <p class="trade-off__option-label">B · Portfolio-first landing</p>
+                          <p class="trade-off__option-label">B · Portfolio-first — holdings glance, one attention zone</p>
                           <p class="trade-off__option-text">Trade catalogue familiarity for holdings at a glance and one attention zone.</p>
                         </div>
                       </div>
@@ -7904,9 +8025,9 @@
                   </figure>
                       </div>
                 <div class="trade-off-switcher__left wealth-hub-story__copy present-split__copy">
-                  <nav class="workflow-strip wealth-hub-journey" aria-label="Wealth Hub journey" data-journey-step="4"></nav>
+                  <nav class="workflow-strip wealth-hub-journey" aria-label="Wealth Hub journey" data-journey-step="3"></nav>
                   <div class="validation-copy">
-                    <h3 class="beat__title">Validation — customer evidence picks a direction for each conflict.</h3>
+                    <h3 class="beat__title">Concept test · 12 participants · five markets · AI synthesis — Hypothesis B won every conflict.</h3>
                     <p class="beat__support beat__support--present">Concept test · 12 participants · 🇩🇪 🇳🇱 🇪🇸 🇬🇧 🇫🇷 · AI-assisted synthesis</p>
                     <p class="beat__text beat__text--present"><strong>Hypothesis B:</strong> holdings at a glance, one attention zone. <strong>Validated:</strong> B won all three conflicts.</p>
                     <div class="validation-conflicts" data-validation-conflicts>
@@ -7971,7 +8092,7 @@
                       <svg class="enablement-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
                       Enablement
                     </p>
-                        <p class="enablement-surface__title">I documented the global research practice.</p>
+                        <p class="enablement-surface__title">Global research playbook — 12 markets, synthesis ritual, adopted by design.</p>
                         <p class="enablement-surface__text">Recruitment across locales, synthesis workflow and a clear path from evidence to direction — now design’s default ritual.</p>
                         <p class="enablement-surface__stat">12 markets · Confluence playbook · adopted by design</p>
                   </aside>
@@ -8032,12 +8153,12 @@
                   </div>
                 </div>
                 <div class="trade-off-switcher__left wealth-hub-story__copy present-split__copy">
-                  <nav class="workflow-strip wealth-hub-journey" aria-label="Wealth Hub journey" data-journey-step="5"></nav>
+                  <nav class="workflow-strip wealth-hub-journey" aria-label="Wealth Hub journey" data-journey-step="4"></nav>
                   <div class="ideate-phase-stack" aria-live="polite">
                   <div class="ideate-step-headlines">
-                    <h3 class="beat__title beat__title--phase-step" data-step-headline="1">Design huddle: visual options became decisions.</h3>
-                    <h3 class="beat__title beat__title--phase-step" data-step-headline="2" hidden>I designed and documented core component and tokens.</h3>
-                    <h3 class="beat__title beat__title--phase-step" data-step-headline="3" hidden>The final Wealth Hub interface.</h3>
+                    <h3 class="beat__title beat__title--phase-step" data-step-headline="1">Design huddle — radius, spacing, type & grid locked for library.</h3>
+                    <h3 class="beat__title beat__title--phase-step" data-step-headline="2" hidden>Tokens &amp; components — colour map, anatomy, Storybook handoff.</h3>
+                    <h3 class="beat__title beat__title--phase-step" data-step-headline="3" hidden>Final interface — dynamic states, 12-market baseline.</h3>
                   </div>
                   <div class="ideate-step-captions">
                     <p class="beat__support beat__support--present ideate-step-caption" data-step-caption="1">Foundations · Radius · Spacing · Type · Grid</p>
@@ -8055,7 +8176,7 @@
                     <svg class="enablement-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
                     Enablement
                   </p>
-                      <p class="enablement-surface__title">I stood up the Design huddle — a standing ritual.</p>
+                      <p class="enablement-surface__title">Design huddle — templates, cadence, team-led critique topics.</p>
                       <p class="enablement-surface__text">Case templates and a recurring slot gave every huddle a clear brief; the team brought the topics.</p>
                       <p class="enablement-surface__stat">Templates · cadence · team-led topics · collaboration</p>
                 </aside>
@@ -8084,9 +8205,9 @@
                 </div>
               </figure>
               <div class="period-split__main wealth-hub-story__copy present-split__copy">
-                <nav class="workflow-strip wealth-hub-journey" aria-label="Wealth Hub journey" data-journey-step="6"></nav>
-                <h3 class="beat__title">Launch proof: adoption held, customers felt the structure.</h3>
-                <p class="beat__support beat__support--present">After MVP launch · against targets declared before design</p>
+                <nav class="workflow-strip wealth-hub-journey" aria-label="Wealth Hub journey" data-journey-step="5"></nav>
+                <h3 class="beat__title">Launch proof — 80% adoption met, engagement up, customers felt the structure.</h3>
+                <p class="beat__support beat__support--present"></p>
                 <p class="beat__text beat__text--present">Customers used Wealth Hub as a home for their wealth, not a product catalogue.</p>
                 <ul class="wealth-hub-constraints" aria-label="Constraints declared before design">
                   <li>Fixed API surface — design within existing endpoints, not a new data model</li>
@@ -8151,7 +8272,6 @@
           <span class="period__num">02</span>
           <div class="chip-row">
             <span class="chip">B2C</span>
-            <span class="chip">Growth tribe</span>
           </div>
         </div>
         <h2 class="h-display h-2 period__title">Better product, Better process</h2>
@@ -8208,7 +8328,7 @@
           <div class="post-mvp-grid post-mvp-grid--releases reveal-stagger" aria-label="Post-MVP feature releases">
             <article class="post-mvp-card">
               <div class="post-mvp-card__copy">
-              <p class="post-mvp-card__label">Release 01 Filtering</p>
+              <p class="post-mvp-card__label">Release 01 · Filtering — category, deposit, country lenses</p>
               <p class="post-mvp-card__text">Category, deposit, and country lenses with availability.</p>
               <p class="post-mvp-card__impact"><strong>Impact:</strong> All-deposits view led adoption.</p>
               </div>
@@ -8230,7 +8350,7 @@
             </article>
             <article class="post-mvp-card">
               <div class="post-mvp-card__copy">
-              <p class="post-mvp-card__label">Release 02 Zero-state</p>
+              <p class="post-mvp-card__label">Release 02 · Zero-state A/B — donut carousel vs empty</p>
               <p class="post-mvp-card__text">Zero-state A/B — donut carousel vs empty, two markets.</p>
               <p class="post-mvp-card__impact"><strong>Impact:</strong> No conversion lift — visual hypothesis without enough upstream qual. Tightened how we form conversion A/Bs after. Shipped for clearer empty-state UX.</p>
               </div>
@@ -8240,7 +8360,7 @@
             </article>
             <article class="post-mvp-card">
               <div class="post-mvp-card__copy">
-              <p class="post-mvp-card__label">Release 03 Raisin Wrapped</p>
+              <p class="post-mvp-card__label">Release 03 · Raisin Wrapped — design-led year in review</p>
               <p class="post-mvp-card__text">Year-in-review for savers — design-initiated, no PM brief.</p>
               <p class="post-mvp-card__impact"><strong>Impact:</strong> Strong reach/completion · soft AuM (not significant). Next: bridge reflection → action (renew / add funds).</p>
               </div>
@@ -8258,7 +8378,7 @@
             </article>
             <article class="post-mvp-card">
               <div class="post-mvp-card__copy">
-              <p class="post-mvp-card__label">Release 04 Email system</p>
+              <p class="post-mvp-card__label">Release 04 · Email system — atomic, Bloomreach-ready</p>
               <p class="post-mvp-card__text">Atomic email system — transactional and marketing, Bloomreach-ready.</p>
               <p class="post-mvp-card__impact"><strong>Impact:</strong> Master-template concept · spans every marketing &amp; transactional use case.</p>
               </div>
@@ -8417,7 +8537,7 @@
                   <svg class="enablement-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
                   Enablement
                 </p>
-                <p class="enablement-surface__title">Made research commissionable outside design.</p>
+                <p class="enablement-surface__title">Research commissionable outside design — templates, Maze default.</p>
                 <p class="enablement-surface__text">Before this, running a study meant asking a designer who'd already done one. I documented sourcing, incentives, consent templates, and roles — research lead, stakeholders, decider — so product and growth could initiate validation without reinventing process. Maze was piloted next and became the default for unmoderated testing; the mobile dashboard study ran on that stack.</p>
                 <p class="enablement-surface__stat">Maze piloted → default · templates + registry · GDPR-compliant workflow</p>
               </aside>
@@ -8437,7 +8557,7 @@
               <svg class="enablement-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
               Enablement
             </p>
-            <p class="enablement-surface__title">From sharing methods to coaching a person.</p>
+            <p class="enablement-surface__title">Coaching track — stakeholder craft, six months 1:1.</p>
             <p class="enablement-surface__text">The ways of working made my methods visible; the playbooks made them repeatable; coaching made them transferable. First sustained 1:1 track — six months on stakeholder-facing craft, design system contribution, and defending decisions with argumentation, not deferral.</p>
             <p class="enablement-surface__stat">6 months · mid-level designer · stakeholder-facing craft</p>
           </aside>
@@ -8455,12 +8575,10 @@
         <div class="period__meta">
           <span class="period__num">02</span>
           <div class="chip-row">
-            <span class="chip">B2C</span>
-            <span class="chip">Customer engagement tribe</span>
             <span class="chip">5 months</span>
           </div>
         </div>
-        <h2 class="h-display h-2 period__title">Mobile and the horizon</h2>
+        <h2 class="h-display h-2 period__title">Mobile Wealth Hub — end-to-end design lead from stalled redesign to shipped launch.</h2>
         <p class="lede period__thesis period__thesis--present">Stalled mobile redesign → shipped Wealth Hub: fresh desk evidence and Maze validation — not a repeat of twelve markets of web research.</p>
         <p class="lede period__thesis">This chapter is about taking mobile from a stalled redesign to a shipped Wealth Hub — without redoing twelve markets of web research.</p>
         <dl class="present-darci" aria-label="DARCI — programme governance">
@@ -8505,7 +8623,7 @@
               <div class="present-split-pane present-split-pane--copy">
                 <div class="device-story__copy present-split__copy">
                   <nav class="workflow-strip wealth-hub-journey" aria-label="Mobile journey" data-journey-program="mobile" data-journey-step="1"></nav>
-                  <h3 class="beat__title">Read the stall before redesigning.</h3>
+                  <h3 class="beat__title">Desk research — launch survey, clickstream, segments: no winning mobile home pattern.</h3>
                   <p class="beat__support beat__support--present">Launch survey · Frontend event tracking · Segment composition</p>
                   <p class="device-story__eyebrow">Desk research</p>
                   <p class="beat__text beat__text--present">Survey, clickstream, and segments in one baseline read — legacy mobile split attention across tabs, donut, and portfolio card; no winning home pattern.</p>
@@ -8529,11 +8647,11 @@
               <div class="present-split-pane present-split-pane--copy">
                 <div class="device-story__copy present-split__copy">
                   <nav class="workflow-strip wealth-hub-journey" aria-label="Mobile journey" data-journey-program="mobile" data-journey-step="2"></nav>
-                  <h3 class="beat__title">Re-ground, don't restart.</h3>
+                  <h3 class="beat__title">Parity read — web · mWeb · legacy app: inherit the system, redesign the surface.</h3>
                   <p class="beat__support beat__support--present">Web · mWeb · legacy app compared · inherit the system, redesign the surface</p>
                   <p class="device-story__eyebrow">Web ↔ mobile parity</p>
-                  <p class="beat__text beat__text--present">Evidence set against web, mWeb, and legacy app. Tribe rule: inherit Wealth Hub system and hierarchy; redesign the mobile surface.</p>
-                  <p class="device-story__text">Web had earned its structure through research and shipped across 12 markets. Mobile’s job wasn’t to repeat that work — it was to <strong>translate</strong> it. I put the new data side by side with the <strong>web dashboard</strong>, <strong>mWeb</strong>, and the <strong>current mobile app</strong> to see what carried and what broke. That comparison set a simple rule the tribe could align on: inherit the <strong>Wealth Hub concept and system</strong>, redesign the <strong>mobile surface</strong> — unblocking ideation without discarding what was already validated.</p>
+                  <p class="beat__text beat__text--present">Evidence set against web, mWeb, and legacy app. Working rule: inherit Wealth Hub system and hierarchy; redesign the mobile surface.</p>
+                  <p class="device-story__text">Web had earned its structure through research and shipped across 12 markets. Mobile’s job wasn’t to repeat that work — it was to <strong>translate</strong> it. I put the new data side by side with the <strong>web dashboard</strong>, <strong>mWeb</strong>, and the <strong>current mobile app</strong> to see what carried and what broke. That comparison set a simple rule the team could align on: inherit the <strong>Wealth Hub concept and system</strong>, redesign the <strong>mobile surface</strong> — unblocking ideation without discarding what was already validated.</p>
                   <p class="beat__stat">Inherited: hierarchy + colour system · Redesigned: tabs + Home</p>
                 </div>
               </div>
@@ -8562,7 +8680,7 @@
                 </div>
                 <div class="trade-off-switcher__left wealth-hub-story__copy present-split__copy">
                   <nav class="workflow-strip wealth-hub-journey" aria-label="Mobile journey" data-journey-program="mobile" data-journey-step="3"></nav>
-                  <h3 class="beat__title">Two concepts for the mobile home dashboard.</h3>
+                  <h3 class="beat__title">Mobile ideation — tabbed IA vs portfolio-card home · high-fidelity · 4th iteration.</h3>
                   <p class="beat__support beat__support--present">High-fidelity prototypes · 4th iteration</p>
                   <p class="beat__eyebrow">MOBILE · IDEATE</p>
                   <p class="beat__text beat__text--present">Two clickable home concepts — same wealth jobs, different IA: tabbed sections vs portfolio-card landing. Structured for mobile estate, not a resized web dashboard.</p>
@@ -8571,11 +8689,11 @@
                     <p class="trade-off__label present-block-label">Concept validation · Hypothesis A vs B</p>
                     <div class="trade-off__options ideate-concept-compare">
                       <div class="trade-off__option trade-off__option--active" data-tradeoff-variant="a" role="button" tabindex="0" aria-pressed="true">
-                        <p class="trade-off__option-label">A · Tabbed IA</p>
+                        <p class="trade-off__option-label">A · Tabbed IA — sections to build the picture</p>
                         <p class="trade-off__option-text">Overview split across tabs — customers hop between sections to build the picture</p>
                       </div>
                       <div class="trade-off__option" data-tradeoff-variant="b" role="button" tabindex="0" aria-pressed="false">
-                        <p class="trade-off__option-label">B · Portfolio-card home</p>
+                        <p class="trade-off__option-label">B · Portfolio-card — assets on landing, detail below</p>
                         <p class="trade-off__option-text">Total assets and performance on landing — products and detail one level in</p>
                       </div>
                     </div>
@@ -8594,7 +8712,7 @@
                 </div>
                 <div class="trade-off-switcher__left wealth-hub-story__copy present-split__copy">
                   <nav class="workflow-strip wealth-hub-journey" aria-label="Mobile journey" data-journey-program="mobile" data-journey-step="4"></nav>
-                  <h3 class="beat__title">Tabbed IA won validation.</h3>
+                  <h3 class="beat__title">Maze · 2 weeks unmoderated — tabbed IA 92.9% vs portfolio home 71.4%.</h3>
                   <p class="beat__support beat__support--present">Maze · two weeks unmoderated · <strong>92.9%</strong> vs <strong>71.4%</strong> task success</p>
                   <p class="beat__eyebrow">MOBILE · VALIDATION</p>
                   <p class="beat__text beat__text--present">Learning goals documented; recruitment through the live web dashboard. Two-week unmoderated Maze study (Voice-AI hosted) on Hypothesis A and B — tabbed IA selected for visual design.</p>
@@ -8606,11 +8724,11 @@
                         <span class="ideate-conflict-tradeoff__check" aria-hidden="true">
                           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
                         </span>
-                        <p class="trade-off__option-label">A · Tabbed IA</p>
+                        <p class="trade-off__option-label">A · Tabbed IA — 92.9% task success</p>
                         <p class="trade-off__option-text"><strong>92.9%</strong> task success — clearer section model; taken into visual design</p>
                       </div>
                       <div class="trade-off__option">
-                        <p class="trade-off__option-label">B · Portfolio-card home</p>
+                        <p class="trade-off__option-label">B · Portfolio-card — 71.4% task success</p>
                         <p class="trade-off__option-text"><strong>71.4%</strong> task success — strong landing clarity, but less legible primary sections in testing</p>
                       </div>
                     </div>
@@ -8620,9 +8738,9 @@
                     <svg class="enablement-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
                     Enablement
                   </p>
-                  <p class="enablement-surface__title">Brought Maze into Raisin — validation loops matter</p>
-                    <p class="enablement-surface__text">IPP tribe ran research with Maze after I introduced it — proof that unmoderated validation scales beyond one study.</p>
-                  <p class="enablement-surface__stat">Maze · IPP tribe · research playbook in use</p>
+                  <p class="enablement-surface__title">Maze in Raisin — unmoderated validation beyond one squad</p>
+                    <p class="enablement-surface__text">Another squad ran research with Maze after I introduced it — proof that unmoderated validation scales beyond one study.</p>
+                  <p class="enablement-surface__stat">Maze · research playbook in use</p>
                 </aside>
               </div>
               </div>
@@ -8689,7 +8807,7 @@
               </div>
                 <div class="trade-off-switcher__left wealth-hub-story__copy present-split__copy">
                   <nav class="workflow-strip wealth-hub-journey" aria-label="Mobile journey" data-journey-program="mobile" data-journey-step="5"></nav>
-                  <h3 class="beat__title">Design all core components in 2 themes.</h3>
+                  <h3 class="beat__title">Visual pass — mobile design-system refresh · four-tab IA · light & dark.</h3>
                   <p class="beat__support beat__support--present">Mobile design-system refresh</p>
                   <p class="beat__eyebrow">MOBILE · VISUAL DESIGN</p>
                   <p class="beat__text beat__text--present">Final visual pass: mobile tokens and components aligned to the design system — four-tab IA in light and dark, library-backed UI, not one-off screens.</p>
@@ -8729,13 +8847,14 @@
                 </div>
                 <div class="device-story__copy present-split__copy">
                   <nav class="workflow-strip wealth-hub-journey" aria-label="Mobile journey" data-journey-program="mobile" data-journey-step="6"></nav>
-                  <h3 class="beat__title">A clearer mental model for wealth on mobile.</h3>
-                  <p class="beat__support beat__support--present"><strong>12 B2C markets</strong> · four-tab IA · light and dark</p>
-                  <p class="device-story__eyebrow">Shipped · mobile dashboard</p>
-                  <p class="beat__text beat__text--present">Same wealth jobs as web; validation selected tabbed IA over portfolio-first home. Overview, Portfolio, Products, Wallet — holdings, performance, next steps — rolling out across <strong>12 B2C markets</strong>.</p>
-                  <p class="device-story__text">Early App Store signal backs the structure — reviewers call out overview and clarity before polish.</p>
-                  <p class="beat__stat">Maze-validated · shipping now · early reviews 5/5</p>
-                  <div class="wealth-hub-impact" aria-label="Mobile launch — measured against targets">
+                  <div class="present-left-content-frame">
+                    <h3 class="beat__title">Shipped — 12 B2C markets · four-tab IA · light & dark.</h3>
+                    <p class="beat__support beat__support--present"><strong>12 B2C markets</strong> · four-tab IA · light and dark</p>
+                    <p class="device-story__eyebrow">Shipped · mobile dashboard</p>
+                    <p class="beat__text beat__text--present">Same wealth jobs as web; validation selected tabbed IA over portfolio-first home. Overview, Portfolio, Products, Wallet — holdings, performance, next steps — rolling out across <strong>12 B2C markets</strong>.</p>
+                    <p class="device-story__text">Early App Store signal backs the structure — reviewers call out overview and clarity before polish.</p>
+                    <p class="beat__stat">Maze-validated · shipping now · early reviews 5/5</p>
+                    <div class="wealth-hub-impact" aria-label="Mobile launch — measured against targets">
                     <div class="wealth-hub-impact__metrics">
                       <div class="wealth-hub-impact__item">
                         <div class="wealth-hub-impact__value mono-stat">74%</div>
@@ -8761,7 +8880,7 @@
                       </blockquote>
                     </div>
                   </div>
-                </div>
+                  </div>
                 </div>
             </div>
           </div>
@@ -8780,10 +8899,11 @@
         <div class="period__meta">
           <span class="period__num">03</span>
           <div class="chip-row">
-            <span class="chip">Design Org</span>
+            <span class="chip">Product &amp; Design</span>
+            <span class="chip">Parallel track</span>
           </div>
         </div>
-        <h2 class="h-display h-2 period__title">AI Enablement Highlights</h2>
+        <h2 class="h-display h-2 period__title">Design × AI — org Champion, 180-day enablement plan</h2>
         <p class="lede period__thesis period__thesis--present">Prototyping workshop → design's 180-day AI enablement plan. One of four org Champions: four production tools, Confluence operating plan, Showcase and Clinic until workflows stuck.</p>
         <p class="lede period__thesis">What started as a prototyping workshop became design's 180-day AI Enablement plan. As one of four org-wide AI Champions, I built four tools for daily production use, championed the operating plan, and led Showcase and Clinic until the workflows stuck — then co-authored the design vision for where Raisin must evolve next.</p>
       </div>
@@ -8810,7 +8930,7 @@
                     <svg class="enablement-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
                     Enablement
                   </p>
-                  <p class="enablement-surface__title">Turned a VP mandate into design's operating plan.</p>
+                  <p class="enablement-surface__title">180-day AI plan — Lab, Showcase, Clinic in Confluence.</p>
                   <p class="enablement-surface__text">Lab → Showcase → Clinic documented in Confluence. I championed design's slice until the workflows stuck.</p>
                   <p class="enablement-surface__stat">Confluence · 180-day plan · Showcase + Clinic</p>
                 </aside>
@@ -8822,12 +8942,12 @@
 
             <div class="ai-journey__toolkit reveal" aria-label="Design × Cursor toolkit">
               <figure class="ai-journey__visual ai-journey__visual--image ai-toolkit-visual">
-                <img src="raisin-assets/assets/img/ai-enablement/workflow.webp" alt="Design × Cursor toolkit workflow" width="1400" height="875" loading="lazy" data-lightbox>
+                <img src="raisin-assets/assets/img/ai-enablement/orchestrate.png" alt="Cursor orchestration — agents, skills, rules, and workflow in one stack" width="1618" height="863" loading="lazy" data-lightbox>
               </figure>
               <div class="ai-toolkit-right">
                 <div class="ai-toolkit-copy present-split__copy">
                   <p class="device-story__eyebrow">Design × Cursor toolkit</p>
-                  <h4 class="device-story__title">Established an infrastructure every designer could run.</h4>
+                  <h4 class="device-story__title">Design × Cursor — Confluence playbook (setup → workflow) + weekly coaching on real work.</h4>
                   <p class="beat__support beat__support--present">Playbook in Confluence — Setup through Workflow, then weekly coaching on real work.</p>
                   <p class="device-story__text device-story__text--present">Confluence playbook first (Setup → Workflow), then weekly coaching: Cursor setup, core dev concepts, live vibe-coding, three 60-minute unblock sessions per week.</p>
                   <p class="device-story__text">The playbook covered Setup through Workflow — install, shared rules, skills, subagents, commands, and iteration loops. Confluence held the source of truth; coaching turned it into muscle memory on real work.</p>
@@ -8838,42 +8958,42 @@
                   <span class="ai-toolkit-card__icon-wrap" aria-hidden="true">
                     <svg class="ai-toolkit-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
                   </span>
-                  <p class="ai-toolkit-card__index">Setup</p>
+                  <p class="ai-toolkit-card__index">Setup — Cursor, Figma MCP, Git</p>
                   <p class="ai-toolkit-card__text">Install Cursor, connect Figma MCP, and Git basics to get a repo running.</p>
                 </div>
                 <div class="ai-toolkit-card">
                   <span class="ai-toolkit-card__icon-wrap" aria-hidden="true">
                     <svg class="ai-toolkit-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
                   </span>
-                  <p class="ai-toolkit-card__index">Rules</p>
+                  <p class="ai-toolkit-card__index">Rules — tokens, type, a11y, One Data</p>
                   <p class="ai-toolkit-card__text">Shared <code>.cursorrules</code> — tokens, typography, accessibility, and One Data on every prompt.</p>
                 </div>
                 <div class="ai-toolkit-card">
                   <span class="ai-toolkit-card__icon-wrap" aria-hidden="true">
                     <svg class="ai-toolkit-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .962 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/></svg>
                   </span>
-                  <p class="ai-toolkit-card__index">Skills</p>
+                  <p class="ai-toolkit-card__index">Skills — QA, annotate, variants</p>
                   <p class="ai-toolkit-card__text">Repeatable pipelines — design QA, annotate, and variant workflows.</p>
                 </div>
                 <div class="ai-toolkit-card">
                   <span class="ai-toolkit-card__icon-wrap" aria-hidden="true">
                     <svg class="ai-toolkit-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg>
                   </span>
-                  <p class="ai-toolkit-card__index">Subagents</p>
+                  <p class="ai-toolkit-card__index">Subagents — systems, theme sync</p>
                   <p class="ai-toolkit-card__text">Specialist modes — component architect, design systems, state and theme sync.</p>
                 </div>
                 <div class="ai-toolkit-card">
                   <span class="ai-toolkit-card__icon-wrap" aria-hidden="true">
                     <svg class="ai-toolkit-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/></svg>
                   </span>
-                  <p class="ai-toolkit-card__index">Commands</p>
+                  <p class="ai-toolkit-card__index">Commands — polish, build, a11y</p>
                   <p class="ai-toolkit-card__text">One-shot shortcuts — clean, polish, build, sync, responsive, a11y.</p>
                 </div>
                 <div class="ai-toolkit-card">
                   <span class="ai-toolkit-card__icon-wrap" aria-hidden="true">
                     <svg class="ai-toolkit-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
                   </span>
-                  <p class="ai-toolkit-card__index">Workflow</p>
+                  <p class="ai-toolkit-card__index">Workflow — draft through motion</p>
                   <p class="ai-toolkit-card__text">Iterate until clean — draft → polish → micro-fix → responsive → motion.</p>
                 </div>
               </div>
@@ -8904,7 +9024,7 @@
                 </figure>
                 <div class="device-story__copy present-split__copy">
                   <p class="device-story__eyebrow">Web parity · AI workflows</p>
-                  <h4 class="device-story__title">Web parity — an AI workflow, end to end.</h4>
+                  <h4 class="device-story__title">Web parity on One Data — Control vs A/B, vibe-coded and stress-tested with AI personas.</h4>
                   <p class="beat__support beat__support--present">Control vs two parity hypotheses — vibe-coded on One Data, reviewed with AI personas.</p>
                   <p class="device-story__text device-story__text--present">Workflow end to end: Figma → Cursor on shared One Data; AI personas stress-test variants so Gate 2 debates structure, not mismatched data, before customer sessions.</p>
                   <p class="device-story__text">Three Figma-faithful variants share one persona dataset — UHNW to Retail Young — so Gate 2 compared structure, not mismatched figures.</p>
@@ -8913,7 +9033,7 @@
                       <svg class="enablement-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
                       Enablement
                     </p>
-                    <p class="enablement-surface__title">Persona review skill — synthetic research on demand.</p>
+                    <p class="enablement-surface__title">Persona review skill — synthetic jobs on demand, team-wide.</p>
                     <p class="enablement-surface__text">Raisin personas attempt real jobs on each prototype and score where they stall. Shipped as a shared skill — other designers now run it on their own work.</p>
                     <p class="enablement-surface__stat">Cursor skill · synthetic user research · team-wide</p>
                   </aside>
@@ -8924,7 +9044,7 @@
             <div class="ai-journey__tools">
               <div class="device-story__copy present-split__copy ai-journey__tools-head">
                 <p class="device-story__eyebrow">AI Lab · Velocity enhancing tools</p>
-                <h4 class="device-story__title">Four tools the team uses every day.</h4>
+                <h4 class="device-story__title">AI Lab — design QA, copy, typography hosting, annotation — daily production use.</h4>
                 <p class="beat__support beat__support--present">Design QA, Copy-writing, Typography-hosting, and annotation, all in daily use.</p>
                 <p class="device-story__text device-story__text--present">Four-week Lab sprint — four tools in daily use: design QA, copy voice, typography hosting, annotation handoff. Each anchored in design-system bar, writing principles, and review workflow.</p>
                 <p class="device-story__text">A structured build sprint — Design QA, copywriting, typography, and prototype annotation — all in production use.</p>
@@ -8962,7 +9082,7 @@
             <div class="device-story__row device-story__row--reverse ai-journey__row" aria-label="Coaching on Cursor">
               <div class="device-story__copy present-split__copy">
                 <p class="device-story__eyebrow">Coaching · applied</p>
-                <h4 class="device-story__title">Coached 8 designers on Cursor.</h4>
+                <h4 class="device-story__title">Coaching — eight designers · daily support in the 180-day AI programme.</h4>
                 <p class="beat__support beat__support--present">Eight designers · daily support inside the 180-day AI enablement programme.</p>
                 <p class="device-story__text device-story__text--present">Daily coaching for eight designers — setup, prompts, reviews — and path beyond shared toolkit toward individual Cursor workflows so design velocity compounds org-wide.</p>
                 <p class="device-story__text">Coached eight designers from Cursor foundations to autonomy on live work — setup, prompts, reviews, and shipping. One example: a cumulative earnings exploration with Deposits, vibe-coded in the open. The feedback-loop plugin made reviews native — Figma-style comments on the prototype (press c), synced as GitLab issues with file and line metadata, so PM notes landed on the exact line of code in Cursor.</p>
@@ -9068,7 +9188,7 @@
             <div class="cura-beat__inner">
               <div class="cura-beat__copy reveal">
                 <p class="beat__eyebrow">Design vision · VP mandate · authored narrative</p>
-                <h3 class="beat__title">Design vision for where Raisin must evolve.</h3>
+                <h3 class="beat__title">Way forward — Cura vision deck I authored solo (Gather → Envision → Plan).</h3>
                 <p class="beat__text">VP initiated the vision exercise. I owned the work inside it — Gather, Envision, Plan — and authored the 8-slide Cura deck: from reporting the past to helping savers decide next.</p>
                 <p class="beat__text beat__text--present">VP-led Gather → Envision → Plan. Eight-slide Cura narrative: shift from reporting the past to guiding the next saving decision.</p>
                 <p class="beat__stat">Gather → Envision → Plan · 8-slide narrative authored solo</p>
@@ -9087,8 +9207,8 @@
   <div class="container">
     <div class="proof-intro reveal">
       <p class="eyebrow">Proof</p>
-      <h2 class="h-display h-2 proof-intro__title">What it produced — measured honestly, market by market.</h2>
-      <p class="lede proof-intro__lede proof-intro__lede--present">Adoption and engagement moved; zero-state conversion and Wrapped AuM did not — both tracked against pre-declared targets, market by market.</p>
+      <h2 class="h-display h-2 proof-intro__title">What moved. What didn’t. Both matter.</h2>
+      <p class="lede proof-intro__lede proof-intro__lede--present">Adoption and engagement up; zero-state and Wrapped AuM flat — all vs pre-declared targets.</p>
       <p class="lede proof-intro__lede">Some numbers moved (NPS, task success, loyalty). Some didn't: zero-state — no conversion lift; Wrapped — soft AuM, not significant. I measured both.</p>
     </div>
 
@@ -9096,55 +9216,55 @@
       <div class="proof-track__head">
         <div class="proof-track__titles">
           <p class="proof-label">Practice</p>
-          <p class="proof-track__lede">Web and mobile — customer outcomes.</p>
+          <p class="proof-track__lede">Customer outcomes.</p>
         </div>
         <span class="proof-track__badge proof-track__badge--practice">Practice</span>
       </div>
       <div class="proof-practice-metrics reveal-stagger" aria-label="Launch metrics by platform">
         <section class="proof-practice-platform" aria-labelledby="proof-practice-web-label">
-          <p class="proof-practice-platform__label" id="proof-practice-web-label"><span class="proof-practice-platform__chip">Web</span> Wealth Hub · 12 B2C markets</p>
+          <p class="proof-practice-platform__label" id="proof-practice-web-label"><span class="proof-practice-platform__chip">Web</span> Wealth Hub · 12 markets</p>
           <div class="metric-banner metric-banner--4 proof-practice-platform__grid">
         <div class="metric-banner__item">
               <div class="metric-banner__value mono-stat">80%</div>
-              <div class="metric-banner__label metric-banner__label--wide">Adoption target · 3 months post-launch · Met</div>
+              <div class="metric-banner__label metric-banner__label--wide">Adoption · 3mo · met</div>
         </div>
         <div class="metric-banner__item">
               <div class="metric-banner__value mono-stat metric-banner__value--compact">+38% / 58%</div>
-              <div class="metric-banner__label metric-banner__label--wide">Net new orders · starting an order &amp; successful top-up · per 100 active customers · Engagement</div>
+              <div class="metric-banner__label metric-banner__label--wide">Order start &amp; top-up · per 100 actives</div>
         </div>
         <div class="metric-banner__item metric-banner__item--observed">
               <div class="metric-banner__value mono-stat metric-banner__value--compact">~€77bn</div>
-              <div class="metric-banner__label metric-banner__label--wide">AuM by end-2024 (+34% YoY) · observed · company metric</div>
+              <div class="metric-banner__label metric-banner__label--wide">AuM end-2024 (+34% YoY) · observed</div>
         </div>
         <div class="metric-banner__item">
               <div class="metric-banner__value mono-stat">+41 · +0.2★</div>
-              <div class="metric-banner__label metric-banner__label--wide">Design NPS avg across markets · Average Trustpilot rating increase</div>
+              <div class="metric-banner__label metric-banner__label--wide">Design NPS · Trustpilot lift</div>
         </div>
           </div>
         </section>
         <section class="proof-practice-platform" aria-labelledby="proof-practice-mobile-label">
-          <p class="proof-practice-platform__label" id="proof-practice-mobile-label"><span class="proof-practice-platform__chip proof-practice-platform__chip--mobile">Mobile</span> Dashboard · rolling launch</p>
+          <p class="proof-practice-platform__label" id="proof-practice-mobile-label"><span class="proof-practice-platform__chip proof-practice-platform__chip--mobile">Mobile</span> Dashboard · rolling</p>
           <div class="metric-banner metric-banner--4 proof-practice-platform__grid">
             <div class="metric-banner__item">
               <div class="metric-banner__value mono-stat">74%</div>
-              <div class="metric-banner__label metric-banner__label--wide">Adoption target · 4 months post-launch</div>
+              <div class="metric-banner__label metric-banner__label--wide">Adoption · 4mo</div>
             </div>
             <div class="metric-banner__item">
               <div class="metric-banner__value mono-stat">+9%</div>
-              <div class="metric-banner__label metric-banner__label--wide">Active customers per week</div>
+              <div class="metric-banner__label metric-banner__label--wide">Weekly actives</div>
             </div>
             <div class="metric-banner__item">
               <div class="metric-banner__value mono-stat metric-banner__value--compact">+26% / +11%</div>
-              <div class="metric-banner__label metric-banner__label--wide">Starting an order &amp; successful top-up · per 100 active customers</div>
+              <div class="metric-banner__label metric-banner__label--wide">Order start &amp; top-up · per 100 actives</div>
             </div>
             <div class="metric-banner__item metric-banner__item--observed">
               <div class="metric-banner__value mono-stat metric-banner__value--compact">~€85bn</div>
-              <div class="metric-banner__label metric-banner__label--wide">AuM by H1 2026 · observed · company metric</div>
+              <div class="metric-banner__label metric-banner__label--wide">AuM H1 2026 · observed</div>
             </div>
           </div>
         </section>
       </div>
-      <p class="proof-practice-miss proof-practice-miss--present">Didn’t move on our terms: <strong>zero-state</strong> — no conversion lift; <strong>Wrapped</strong> — soft AuM, not significant. Understanding score held on web (PL 87 · ES 81 · DE 73 · NL 72).</p>
+      <p class="proof-practice-miss proof-practice-miss--present">Flat: <strong>zero-state</strong> (no lift), <strong>Wrapped</strong> (soft AuM). UX held — PL 87 · ES 81 · DE 73 · NL 72.</p>
     </div>
 
     <div class="proof-track proof-track--enablement reveal">
@@ -9161,19 +9281,19 @@
       <div class="metric-banner metric-banner--4 reveal-stagger">
         <div class="metric-banner__item">
           <div class="metric-banner__value mono-stat metric-banner__value--text">30% faster</div>
-          <div class="metric-banner__label metric-banner__label--wide">Ticket closure 10d → 7d · 60–70% automatable-work diagnosis · 4 tools in daily production</div>
+          <div class="metric-banner__label metric-banner__label--wide">Tickets 10d→7d · 4 tools in prod</div>
         </div>
         <div class="metric-banner__item">
           <div class="metric-banner__value mono-stat metric-banner__value--text">8 designers</div>
-          <div class="metric-banner__label metric-banner__label--wide">Coached 1:1 on AI workflows — foundations first, then autonomy on live work</div>
+          <div class="metric-banner__label metric-banner__label--wide">1:1 AI coaching — foundations, then live work</div>
         </div>
         <div class="metric-banner__item">
           <div class="metric-banner__value mono-stat metric-banner__value--text">4 playbooks</div>
-          <div class="metric-banner__label metric-banner__label--wide">Design critique, ways of working, product semantics, and the research operating model — all still in use</div>
+          <div class="metric-banner__label metric-banner__label--wide">Critique, WoW, semantics, research — still in use</div>
         </div>
         <div class="metric-banner__item">
           <div class="metric-banner__value mono-stat metric-banner__value--text">Hiring panel</div>
-          <div class="metric-banner__label metric-banner__label--wide">Director of Design and +1 Product Designer hiring — interviews, product case, final hire decision</div>
+          <div class="metric-banner__label metric-banner__label--wide">Director + PD hire · case to decision</div>
         </div>
       </div>
     </div>
@@ -9182,16 +9302,16 @@
 
 <div class="marquee quote-marquee" aria-hidden="true">
   <div class="marquee__track">
-    <span class="marquee__item"><span class="who">VP of Design —</span>"Vipul was a key voice in our Director of Design hiring process — from structured interview feedback through the product case to the final hire decision."</span>
-    <span class="marquee__item"><span class="who">VP of Design —</span>"Clear spikes of excellence in innovation, peer leadership, and technological adaptability — a pioneer in integrating AI into our design workflows."</span>
-    <span class="marquee__item"><span class="who">Head of Product —</span>"Pragmatic yet aspirational — his domain depth across app, web, and markets helps us deliver faster and at higher quality."</span>
-    <span class="marquee__item"><span class="who">Director of Product —</span>"He grabbed the complete requirement and came up with his own idea and research — widely accepted, green light on the spot."</span>
-    <span class="marquee__item"><span class="who">Chief of AI —</span>"Got into AI early and pulled the design team into Cursor with him — proactively generates ideas and confidently articulates design rationale."</span>
-    <span class="marquee__item"><span class="who">VP of Design —</span>"Vipul was a key voice in our Director of Design hiring process — from structured interview feedback through the product case to the final hire decision."</span>
-    <span class="marquee__item"><span class="who">VP of Design —</span>"Clear spikes of excellence in innovation, peer leadership, and technological adaptability — a pioneer in integrating AI into our design workflows."</span>
-    <span class="marquee__item"><span class="who">Head of Product —</span>"Pragmatic yet aspirational — his domain depth across app, web, and markets helps us deliver faster and at higher quality."</span>
-    <span class="marquee__item"><span class="who">Director of Product —</span>"He grabbed the complete requirement and came up with his own idea and research — widely accepted, green light on the spot."</span>
-    <span class="marquee__item"><span class="who">Chief of AI —</span>"Got into AI early and pulled the design team into Cursor with him — proactively generates ideas and confidently articulates design rationale."</span>
+    <span class="marquee__item"><span class="who">VP of Design —</span>"Key voice on Director of Design hire — interview through final decision."</span>
+    <span class="marquee__item"><span class="who">VP of Design —</span>"Spikes in innovation, peer leadership, and AI in design workflows."</span>
+    <span class="marquee__item"><span class="who">Head of Product —</span>"Pragmatic, aspirational — depth across app, web, and markets."</span>
+    <span class="marquee__item"><span class="who">Director of Product —</span>"Owned the brief, brought research-led idea — green-lit on the spot."</span>
+    <span class="marquee__item"><span class="who">Chief of AI —</span>"Early on AI; pulled design into Cursor — strong ideas and rationale."</span>
+    <span class="marquee__item"><span class="who">VP of Design —</span>"Key voice on Director of Design hire — interview through final decision."</span>
+    <span class="marquee__item"><span class="who">VP of Design —</span>"Spikes in innovation, peer leadership, and AI in design workflows."</span>
+    <span class="marquee__item"><span class="who">Head of Product —</span>"Pragmatic, aspirational — depth across app, web, and markets."</span>
+    <span class="marquee__item"><span class="who">Director of Product —</span>"Owned the brief, brought research-led idea — green-lit on the spot."</span>
+    <span class="marquee__item"><span class="who">Chief of AI —</span>"Early on AI; pulled design into Cursor — strong ideas and rationale."</span>
   </div>
 </div>
 
@@ -9227,10 +9347,10 @@
   <div class="shell-inner shell-bar">
   <div class="chapter-tabs" id="chapters" aria-label="Chapters"></div>
   <div class="ctrl-end">
-    <span class="counter"><span id="curNum">1</span> <span class="sep">/</span> <span id="totNum">26</span></span>
+    <span class="counter"><span id="curNum">1</span> <span class="sep">/</span> <span id="totNum">25</span></span>
     <button type="button" class="nav-btn" data-prev aria-label="Previous slide">←</button>
     <button type="button" class="nav-btn" data-next aria-label="Next slide">→</button>
-    <a href="raisin.html" class="nav-btn nav-btn--text is-hidden" id="backToCase" aria-label="Back to case study">Back to case study</a>
+    <a href="raisin.html" class="nav-btn nav-btn--text is-hidden" id="backToCase" aria-label="Back to Portfolio">Back to Portfolio</a>
   </div>
   </div>
 </div>

@@ -81,6 +81,31 @@
     return slide ? slide.getAttribute("data-slide-id") || "" : "";
   }
 
+  var P1_EXPLORATION_WORKSHOP_ID = "p1-exploration-workshop";
+  var P1_EXPLORATION_ID = "p1-exploration";
+  var P1_EXPLORATION_DECK_STEPS = 4;
+
+  function isP1ExplorationSubstepSlide(slideId) {
+    return slideId === P1_EXPLORATION_ID;
+  }
+
+  function manifestEntryForSlideId(slideId) {
+    for (var mi = 0; mi < SLIDE_MANIFEST.length; mi++) {
+      if (SLIDE_MANIFEST[mi].id === slideId) return SLIDE_MANIFEST[mi];
+    }
+    return null;
+  }
+
+  /** Deck sub-step (1–4) → wizard phase step (2–5) for p1-exploration only */
+  function explorationDeckToWizardStep(deckStep) {
+    var d = parseInt(deckStep, 10) || 1;
+    d = Math.max(1, Math.min(P1_EXPLORATION_DECK_STEPS, d));
+    if (d <= 2) return String(d + 1);
+    if (d === 3) return "4";
+    var variant = presentInteractiveState[P1_EXPLORATION_ID + ":concept-variant"] || "b";
+    return variant === "b" ? "5" : "4";
+  }
+
   function tradeoffSwitcherStateKey(switchRoot, slideId) {
     if (!slideId) return "";
     if (switchRoot.closest(".exploration-wizard__variant-switcher")) {
@@ -155,24 +180,33 @@
     });
   }
 
-  /* Presentation trim — hide web-depth copy; thesis/body max ~2 lines in deck. */
+  /* Presentation trim — executive deck: title + visual + chips; depth in voice / case study. */
+  /** Card bodies hidden in every present slide (except hero); titles carry the context. */
+  var PRESENT_CARD_BODY_TRIM = [
+    ".ideate-conflict-tradeoff .trade-off__option:has(> .trade-off__option-label) > .trade-off__option-text",
+    ".ideate-product-chip__risk",
+    ".ideate-conflict-card__detail",
+    ".post-mvp-card__text",
+    ".ai-toolkit-card__text",
+    ".validation-detail"
+  ];
+
   var PRESENT_TRIM = {
     hero: [".hero__sub:not(.hero__sub--thesis)"],
-    journey: [".lede--remit", ".rule--thick"],
+    gaps: [".why-proof__text--present"],
+    journey: [".lede--remit", ".rule--thick", ".journey-case-map__desc"],
     "p1-intro": [
       ".period__thesis:not(.period__thesis--present)",
+      ".period__thesis--present",
       ".period__role",
-      ".present-constraint-chips"
+      ".present-constraint-chips",
+      ".present-darci"
     ],
-    "p1-baseline": [
+    "p1-listen-synthesize": [
       ".beat__text:not(.beat__text--present)",
-      ".beat__support:not(.beat__support--present)",
+      ".beat__text--present",
+      ".beat__support",
       ".beat__stat",
-      ".beat__eyebrow"
-    ],
-    "p1-co-creation": [
-      ".beat__text:not(.beat__text--present)",
-      ".beat__support:not(.beat__support--present)",
       ".beat__eyebrow",
       ".beat__subtitle",
       ".period-split__caption",
@@ -180,13 +214,28 @@
     ],
     "p1-exploration": [
       ".beat__text:not(.beat__text--present)",
-      ".beat__support:not(.beat__support--present)",
+      ".beat__text--present",
+      ".beat__support",
       ".beat__eyebrow",
-      ".wh-phase-breakdown"
+      ".wh-phase-breakdown",
+      ".trade-off-switcher__left > .beat__text",
+      ".ideate-step-copy",
+      ".ideate-step-caption"
+    ],
+    "p1-exploration-workshop": [
+      ".beat__text:not(.beat__text--present)",
+      ".beat__text--present",
+      ".beat__support",
+      ".beat__eyebrow",
+      ".wh-phase-breakdown",
+      ".trade-off-switcher__left > .beat__text",
+      ".ideate-step-copy",
+      ".ideate-step-caption"
     ],
     "p1-tradeoff-01": [
       ".beat__text:not(.beat__text--present)",
-      ".beat__support:not(.beat__support--present)",
+      ".beat__text--present",
+      ".beat__support",
       ".beat__eyebrow",
       ".beat__stat",
       ".trade-off-switcher__left > .chip-row",
@@ -195,28 +244,47 @@
       ".trade-off__settled",
       ".trade-off-switcher__scope",
       ".trade-off-switcher__right .period-split__caption",
-      ".beat__enablement"
+      ".beat__enablement",
+      ".enablement-surface__text",
+      ".enablement-surface__stat"
     ],
     "p1-visual-system": [
       ".beat__text:not(.beat__text--present)",
-      ".beat__support:not(.beat__support--present)",
+      ".beat__text--present",
+      ".beat__support",
       ".beat__eyebrow",
-      ".wh-phase-breakdown"
+      ".wh-phase-breakdown",
+      ".ideate-step-copy",
+      ".ideate-step-caption"
     ],
     "p1-outcomes": [
       ".wealth-hub-constraints",
       ".beat__text",
+      ".beat__text--present",
       ".beat__caption",
-      ".beat__support:not(.beat__support--present)",
-      ".beat__eyebrow"
+      ".beat__support",
+      ".beat__eyebrow",
+      ".beat__enablement"
     ],
-    "p4-cura": [".beat__text:not(.beat__text--present)", ".beat__enablement"],
-    "p3-intro": [".period__thesis:not(.period__thesis--present)", ".period__role"],
+    "p4-cura": [
+      ".beat__text",
+      ".beat__text--present",
+      ".beat__enablement",
+      ".beat__eyebrow",
+      ".beat__stat"
+    ],
+    "p3-intro": [
+      ".period__thesis:not(.period__thesis--present)",
+      ".period__thesis--present",
+      ".period__role",
+      ".present-darci"
+    ],
     "p3-desk-research": [
       ".device-story__eyebrow",
       ".device-story__title",
       ".device-story__text:not(.device-story__text--present):not(.beat__text--present)",
       ".device-story__text.device-story__text--present",
+      ".beat__text--present",
       ".beat__stat",
       ".beat__subtitle",
       ".beat__problem"
@@ -226,55 +294,73 @@
       ".device-story__title",
       ".device-story__text:not(.device-story__text--present):not(.beat__text--present)",
       ".device-story__text.device-story__text--present",
+      ".beat__text--present",
       ".beat__stat"
     ],
     "p3-ideation": [
       ".beat__text:not(.beat__text--present)",
-      ".beat__support:not(.beat__support--present)",
+      ".beat__text--present",
+      ".beat__support",
       ".beat__eyebrow"
     ],
     "p3-maze": [
       ".beat__text:not(.beat__text--present)",
-      ".beat__support:not(.beat__support--present)",
+      ".beat__text--present",
+      ".beat__support",
       ".beat__eyebrow",
       ".beat__stat",
       ".trade-off__position"
     ],
     "p3-visual-system": [
       ".beat__text:not(.beat__text--present)",
-      ".beat__support:not(.beat__support--present)",
-      ".beat__eyebrow"
+      ".beat__text--present",
+      ".beat__support",
+      ".beat__eyebrow",
+      ".discovery-callout__text"
     ],
     "p3-shipped": [
       ".device-story__eyebrow",
       ".device-story__title",
       ".device-story__text:not(.beat__text--present)",
       ".device-story__text.device-story__text--present",
-      ".beat__stat"
+      ".beat__text--present",
+      ".beat__stat",
+      ".device-story__text"
     ],
     "p4-intro": [
       ".period__thesis:not(.period__thesis--present)",
+      ".period__thesis--present",
       ".period__role",
       ".present-p4-enablement",
       ".present-p4-intro-stat",
-      ".present-p4-intro-chips",
-      ".period__meta .chip-row"
+      ".present-p4-intro-chips"
     ],
     "p4-toolkit": [
+      ".ai-toolkit-panel",
       ".ai-toolkit-card__text",
       ".ai-toolkit-grid__note",
-      ".device-story__text:not(.device-story__text--present)"
+      ".device-story__text:not(.device-story__text--present)",
+      ".device-story__text--present",
+      ".beat__support"
     ],
     "p4-one-data": [
       ".device-story__text:not(.device-story__text--present)",
+      ".device-story__text--present",
       ".period-split__caption"
     ],
-    "p4-lab-tools": [".device-story__text:not(.device-story__text--present)"],
+    "p4-lab-tools": [
+      ".device-story__text:not(.device-story__text--present)",
+      ".device-story__text--present"
+    ],
     "p4-coaching": [
       ".device-story__text:not(.device-story__text--present)",
+      ".device-story__text--present",
       ".beat__stat"
     ],
-    proof: [".proof-intro__lede:not(.proof-intro__lede--present)"]
+    proof: [
+      ".proof-intro__lede:not(.proof-intro__lede--present)",
+      ".proof-track__lede"
+    ]
   };
 
   var SLIDE_MANIFEST = [
@@ -286,14 +372,40 @@
       selector: "#journey-intro",
       title: "How I structured the work"
     },
-    { id: "p1-intro", chapter: "period-1", selector: "#period-1 .period__head" },
-    { id: "p1-baseline", chapter: "period-1", selector: '[aria-label="Baseline research"]' },
-    { id: "p1-co-creation", chapter: "period-1", selector: '[aria-label="Co-creation sprint"]' },
-    { id: "p1-exploration", chapter: "period-1", selector: '[aria-label="Wealth Hub — ideation"]' },
+    {
+      id: "p1-intro",
+      chapter: "period-1",
+      selector: "#period-1 .period__head",
+      title: "Wealth Hub — end-to-end design lead across 12 B2C markets."
+    },
+    {
+      id: "p1-listen-synthesize",
+      chapter: "period-1",
+      selector: '[aria-label="Listen and synthesize"]',
+      title: "12 customers · one week — qual evidence to prioritised HMW themes"
+    },
+    {
+      id: P1_EXPLORATION_WORKSHOP_ID,
+      chapter: "period-1",
+      selector: '[aria-label="Wealth Hub — ideation"]',
+      title: "Stakeholder workshop — leadership aligned on post-login jobs from qual & usage.",
+      presentWizard: { phaseStep: "1", lock: true, hideStepper: true }
+    },
+    {
+      id: P1_EXPLORATION_ID,
+      chapter: "period-1",
+      selector: '[aria-label="Wealth Hub — ideation"]',
+      presentWizard: { phaseStep: "2", minPhaseStep: 2, deckSteps: P1_EXPLORATION_DECK_STEPS }
+    },
     { id: "p1-tradeoff-01", chapter: "period-1", selector: '[aria-label="Validation — customer evidence closes landing conflicts"]' },
     { id: "p1-visual-system", chapter: "period-1", selector: '[aria-label="Wealth Hub visual system"]' },
     { id: "p1-outcomes", chapter: "period-1", selector: '[aria-label="After MVP launch — outcomes"]' },
-    { id: "p3-intro", chapter: "period-2", selector: "#period-3 .period__head" },
+    {
+      id: "p3-intro",
+      chapter: "period-2",
+      selector: "#period-3 .period__head",
+      title: "Mobile Wealth Hub — end-to-end design lead from stalled redesign to shipped launch."
+    },
     { id: "p3-desk-research", chapter: "period-2", selector: '[aria-label="Mobile — research"]' },
     { id: "p3-parity", chapter: "period-2", selector: '[aria-label="Mobile — parity"]' },
     { id: "p3-ideation", chapter: "period-2", selector: '[aria-label="Mobile — ideate"]' },
@@ -313,7 +425,12 @@
         "#period-4 .ai-cadence"
       ]
     },
-    { id: "p4-cura", chapter: "period-3", selector: "#period-4 .beat--cura" },
+    {
+      id: "p4-cura",
+      chapter: "period-3",
+      selector: "#period-4 .beat--cura",
+      title: "Way forward — Cura vision deck I authored solo (Gather → Envision → Plan)."
+    },
     {
       id: "proof",
       chapter: "proof",
@@ -362,8 +479,8 @@
     gaps: "viewport",
     journey: "viewport",
     "p1-intro": "viewport",
-    "p1-baseline": "viewport",
-    "p1-co-creation": "viewport",
+    "p1-listen-synthesize": "viewport",
+    "p1-exploration-workshop": "viewport",
     "p1-exploration": "viewport",
     "p1-tradeoff-01": "viewport",
     "p1-visual-system": "viewport",
@@ -386,9 +503,16 @@
 
   function applyPresentTrim(root, entry) {
     if (!root || !entry) return;
-    var selectors = PRESENT_TRIM[entry.id];
-    if (!selectors || !selectors.length) return;
-    selectors.forEach(function (sel) {
+    var trimSelectors = [];
+    var slideTrim = PRESENT_TRIM[entry.id];
+    if (slideTrim && slideTrim.length) {
+      trimSelectors = trimSelectors.concat(slideTrim);
+    }
+    if (entry.id !== "hero") {
+      trimSelectors = trimSelectors.concat(PRESENT_CARD_BODY_TRIM);
+    }
+    if (!trimSelectors.length) return;
+    trimSelectors.forEach(function (sel) {
       root.querySelectorAll(sel).forEach(function (el) {
         el.classList.add("present-trim-hidden");
         el.hidden = true;
@@ -767,7 +891,7 @@
     var slideId = presentSlideIdFromNode(switchRoot);
     var stateKey = tradeoffSwitcherStateKey(switchRoot, slideId);
     if (stateKey) presentInteractiveState[stateKey] = v;
-    if (slideId === "p1-exploration") {
+    if (isP1ExplorationSubstepSlide(slideId)) {
       var wizard = switchRoot.closest("[data-phase-wizard]");
       var activePhaseTab = wizard && wizard.querySelector(".trade-off-switcher__tab--active[data-step]");
       if (activePhaseTab && activePhaseTab.getAttribute("data-step") === "4") {
@@ -1633,21 +1757,19 @@
   }
 
   var WEALTH_HUB_JOURNEY_STEPS = [
-    { n: 1, label: "Listen" },
-    { n: 2, label: "Synthesise" },
-    { n: 3, label: "Ideation" },
-    { n: 4, label: "Validation" },
-    { n: 5, label: "Visual design" },
-    { n: 6, label: "Launch" }
+    { n: 1, label: "Listen & synthesize" },
+    { n: 2, label: "Ideation" },
+    { n: 3, label: "Validation" },
+    { n: 4, label: "Visual design" },
+    { n: 5, label: "Launch" }
   ];
 
   var WEALTH_HUB_JOURNEY_SLIDE_IDS = {
-    1: "p1-baseline",
-    2: "p1-co-creation",
-    3: "p1-exploration",
-    4: "p1-tradeoff-01",
-    5: "p1-visual-system",
-    6: "p1-outcomes"
+    1: "p1-listen-synthesize",
+    2: "p1-exploration-workshop",
+    3: "p1-tradeoff-01",
+    4: "p1-visual-system",
+    5: "p1-outcomes"
   };
 
   var MOBILE_JOURNEY_STEPS = [
@@ -1818,6 +1940,8 @@
 
       function activateStep(step) {
         var s = String(step);
+        if (slideId === P1_EXPLORATION_WORKSHOP_ID) s = "1";
+        else if (isP1ExplorationSubstepSlide(slideId) && parseInt(s, 10) < 2) s = "2";
         var sNum = parseInt(s, 10);
         tabs.forEach(function (tab) {
           var on = tab.getAttribute("data-step") === s;
@@ -1854,7 +1978,7 @@
         }
         var slideId = presentSlideIdFromNode(wizardRoot);
         if (slideId) {
-          if (slideId === "p1-exploration" && s === "4") {
+          if (isP1ExplorationSubstepSlide(slideId) && s === "4") {
             var switchRoot = wizardRoot.querySelector(
               ".exploration-wizard__variant-switcher[data-trade-off-switcher]"
             );
@@ -1867,7 +1991,7 @@
         var activePanel = wizardRoot.querySelector('[data-step-panel="' + s + '"]');
         if (activePanel && activePanel.querySelector(".exploration-wizard__variant-switcher")) {
           syncWireframeVariantSwitcher(wizardRoot);
-          if (slideId === "p1-exploration" && s === "4") {
+          if (isP1ExplorationSubstepSlide(slideId) && s === "4") {
             var conceptRoot = wizardRoot.querySelector(
               ".exploration-wizard__variant-switcher[data-trade-off-switcher]"
             );
@@ -1885,7 +2009,37 @@
       }
 
       var slideId = presentSlideIdFromNode(wizardRoot);
-      var IDEATE_CONFLICT_DECK_STEPS = 5;
+      var manifestEntry = manifestEntryForSlideId(slideId);
+      var presentWizard = manifestEntry && manifestEntry.presentWizard;
+      var isWorkshopSlide = slideId === P1_EXPLORATION_WORKSHOP_ID;
+      var isExplorationDeckSlide = isP1ExplorationSubstepSlide(slideId);
+
+      if (presentWizard && presentWizard.hideStepper) {
+        wizardRoot
+          .querySelectorAll(".exploration-wizard__stepper, .phase-wizard__stepper, .wh-phase-breakdown")
+          .forEach(function (el) {
+            el.hidden = true;
+            el.setAttribute("aria-hidden", "true");
+          });
+      }
+
+      if (presentWizard && presentWizard.minPhaseStep) {
+        tabs.forEach(function (tab) {
+          if (tab.getAttribute("data-step") === "1") {
+            tab.hidden = true;
+            tab.setAttribute("aria-hidden", "true");
+          }
+        });
+        wizardRoot.querySelectorAll(".wh-phase-breakdown__item[data-step='1']").forEach(function (el) {
+          el.hidden = true;
+        });
+      }
+
+      function wizardNavTabs() {
+        return tabs.filter(function (t) {
+          return !t.hidden;
+        });
+      }
 
       function ideateConceptSwitcher() {
         return wizardRoot.querySelector(".exploration-wizard__variant-switcher[data-trade-off-switcher]");
@@ -1900,46 +2054,47 @@
 
       function ideateDeckStep() {
         var tabStep = ideateTabStep();
-        if (tabStep < 4) return tabStep;
+        if (tabStep < 4) return Math.max(1, tabStep - 1);
         var switchRoot = ideateConceptSwitcher();
         var v = switchRoot ? switchRoot.getAttribute("data-fm-value") || "a" : "a";
-        return v === "b" ? 5 : 4;
+        return v === "b" ? 4 : 3;
       }
 
       function activateIdeateDeckStep(deckStep) {
-        deckStep = Math.max(1, Math.min(IDEATE_CONFLICT_DECK_STEPS, parseInt(deckStep, 10) || 1));
-        if (deckStep <= 3) {
-          activateStep(String(deckStep));
+        deckStep = Math.max(1, Math.min(P1_EXPLORATION_DECK_STEPS, parseInt(deckStep, 10) || 1));
+        if (deckStep <= 2) {
+          activateStep(String(deckStep + 1));
           return;
         }
         activateStep("4");
         var switchRoot = ideateConceptSwitcher();
         if (switchRoot) {
           bindTradeOffSwitcher(switchRoot);
-          activateTradeoffVariant(switchRoot, deckStep === 5 ? "b" : "a");
+          activateTradeoffVariant(switchRoot, deckStep === 4 ? "b" : "a");
         } else if (slideId) {
-          presentInteractiveState[slideId + ":phase-step"] = String(deckStep);
+          presentInteractiveState[slideId + ":phase-step"] = String(deckStep === 4 ? 5 : 4);
           updateSlideCounter();
         }
       }
 
-      wizardRoot._presentStepper =
-        slideId === "p1-exploration"
-          ? {
-              count: IDEATE_CONFLICT_DECK_STEPS,
-              current: ideateDeckStep,
-              activate: activateIdeateDeckStep
-            }
-          : {
-              count: tabs.length,
-              current: function () {
-                var active = tabs.filter(function (t) {
-                  return t.classList.contains("trade-off-switcher__tab--active");
-                })[0];
-                return active ? parseInt(active.getAttribute("data-step"), 10) : 1;
-              },
-              activate: activateStep
-            };
+      if (isExplorationDeckSlide) {
+        wizardRoot._presentStepper = {
+          count: P1_EXPLORATION_DECK_STEPS,
+          current: ideateDeckStep,
+          activate: activateIdeateDeckStep
+        };
+      } else if (!isWorkshopSlide) {
+        wizardRoot._presentStepper = {
+          count: tabs.length,
+          current: function () {
+            var active = tabs.filter(function (t) {
+              return t.classList.contains("trade-off-switcher__tab--active");
+            })[0];
+            return active ? parseInt(active.getAttribute("data-step"), 10) : 1;
+          },
+          activate: activateStep
+        };
+      }
 
       var savedStep =
         slideId && presentInteractiveState[slideId + ":phase-step"]
@@ -1948,8 +2103,18 @@
       if (slideId === "p1-visual-system" && savedStep && parseInt(savedStep, 10) > tabs.length) {
         savedStep = String(tabs.length);
       }
-      if (slideId === "p1-exploration" && savedStep === "5") {
-        activateIdeateDeckStep(5);
+      if (isExplorationDeckSlide) {
+        if (savedStep === "5") activateIdeateDeckStep(4);
+        else if (savedStep === "4") {
+          var savedVariant = presentInteractiveState[P1_EXPLORATION_ID + ":concept-variant"] || "b";
+          activateIdeateDeckStep(savedVariant === "a" ? 3 : 4);
+        } else if (savedStep && parseInt(savedStep, 10) >= 2 && parseInt(savedStep, 10) <= 3) {
+          activateIdeateDeckStep(parseInt(savedStep, 10) - 1);
+        } else {
+          activateIdeateDeckStep(1);
+        }
+      } else if (isWorkshopSlide) {
+        activateStep(presentWizard && presentWizard.phaseStep ? presentWizard.phaseStep : "1");
       } else {
         activateStep(
           savedStep && savedStep !== "5"
@@ -1974,9 +2139,10 @@
         }
         var tab = e.target.closest(".trade-off-switcher__tab[data-step]");
         if (tab && wizardRoot.contains(tab)) {
+          if (isWorkshopSlide) return;
           var phaseStep = tab.getAttribute("data-step");
           activateStep(phaseStep);
-          if (slideId === "p1-exploration" && phaseStep === "4") {
+          if (isExplorationDeckSlide && phaseStep === "4") {
             var switchRoot = ideateConceptSwitcher();
             if (switchRoot) {
               bindTradeOffSwitcher(switchRoot);
@@ -1987,9 +2153,10 @@
         }
         var breakdown = e.target.closest(".wh-phase-breakdown__item[data-step]");
         if (breakdown && wizardRoot.contains(breakdown)) {
+          if (isWorkshopSlide) return;
           var breakdownStep = breakdown.getAttribute("data-step");
           activateStep(breakdownStep);
-          if (slideId === "p1-exploration" && breakdownStep === "4") {
+          if (isExplorationDeckSlide && breakdownStep === "4") {
             var switchRoot = ideateConceptSwitcher();
             if (switchRoot) {
               bindTradeOffSwitcher(switchRoot);
@@ -2000,20 +2167,22 @@
       });
 
       wizardRoot.addEventListener("keydown", function (e) {
+        if (isWorkshopSlide) return;
         var tab = e.target.closest(".trade-off-switcher__tab[data-step]");
         if (!tab || !wizardRoot.contains(tab)) return;
-        var idx = tabs.indexOf(tab);
+        var navTabs = wizardNavTabs();
+        var idx = navTabs.indexOf(tab);
         if (idx < 0) return;
         var isNextKey = e.key === "ArrowRight" || e.key === "ArrowDown";
         var isPrevKey = e.key === "ArrowLeft" || e.key === "ArrowUp";
         /* At first/last sub-step, let the deck handler advance the slide instead of looping */
-        if (isNextKey && idx >= tabs.length - 1) return;
+        if (isNextKey && idx >= navTabs.length - 1) return;
         if (isPrevKey && idx <= 0) return;
         var next = null;
-        if (isNextKey) next = tabs[idx + 1];
-        else if (isPrevKey) next = tabs[idx - 1];
-        else if (e.key === "Home") next = tabs[0];
-        else if (e.key === "End") next = tabs[tabs.length - 1];
+        if (isNextKey) next = navTabs[idx + 1];
+        else if (isPrevKey) next = navTabs[idx - 1];
+        else if (e.key === "Home") next = navTabs[0];
+        else if (e.key === "End") next = navTabs[navTabs.length - 1];
         if (!next) return;
         e.preventDefault();
         activateStep(next.getAttribute("data-step"));
@@ -2813,6 +2982,9 @@
     applySlideLayout(clone, entry);
     applyPresentTrim(clone, entry);
     clone.classList.add("present-slide", "present-slide--" + entry.id);
+    if (entry.id === P1_EXPLORATION_WORKSHOP_ID) {
+      clone.classList.add("present-slide--p1-exploration");
+    }
     clone.setAttribute("data-slide-id", entry.id);
     clone.setAttribute("aria-label", "Slide " + (index + 1));
 
@@ -2948,7 +3120,7 @@
     "p3-ideation": true
   };
   var SUBSTEP_LAST = {
-    "p1-exploration": 5,
+    "p1-exploration": P1_EXPLORATION_DECK_STEPS,
     "p1-visual-system": 3,
     "p1-tradeoff-01": VALIDATION_PRESENT_STEPS,
     "p3-ideation": 2
@@ -2957,6 +3129,9 @@
   function lastSubstepForSlide(manifestIndex) {
     var entry = SLIDE_MANIFEST[manifestIndex];
     if (!entry || !SUBSTEP_SLIDES[entry.id]) return "1";
+    if (entry.id === P1_EXPLORATION_ID) {
+      return explorationDeckToWizardStep(SUBSTEP_LAST[entry.id] || P1_EXPLORATION_DECK_STEPS);
+    }
     return String(SUBSTEP_LAST[entry.id] || 1);
   }
 
@@ -2983,7 +3158,15 @@
 
   function enterSlide(n, step) {
     var entry = SLIDE_MANIFEST[n];
-    if (entry && SUBSTEP_SLIDES[entry.id]) presentInteractiveState[entry.id + ":phase-step"] = step;
+    if (entry && SUBSTEP_SLIDES[entry.id]) {
+      if (entry.id === P1_EXPLORATION_ID) {
+        presentInteractiveState[entry.id + ":phase-step"] = explorationDeckToWizardStep(step);
+      } else {
+        presentInteractiveState[entry.id + ":phase-step"] = step;
+      }
+    } else if (entry && entry.id === P1_EXPLORATION_WORKSHOP_ID) {
+      presentInteractiveState[entry.id + ":phase-step"] = "1";
+    }
     go(n);
   }
 
