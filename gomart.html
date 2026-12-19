@@ -55,57 +55,17 @@
     </style>
     <script src="js/follow-me-bootstrap.js"></script>
     <script src="js/portfolio-gate.js"></script>
-    <script src="js/portfolio-access-bootstrap.js"></script>
-    <script>PortfolioAccessBootstrap.run({ key: "gomartAccessGranted", lockedClass: "gomart-locked" });</script>
-    <!-- Analytics (GA + Clarity) — after gate; deferred until unlock on protected pages -->
+    <!-- Analytics (GA + Clarity) -->
     <script defer src="js/gtag-init.js"></script>
 </head>
 <body class="summary-v2 has-shell gomart-theme">
-
-<div id="gomartGate" role="dialog" aria-modal="true" aria-labelledby="gomartGateTitle">
-  <div class="pw-card pw-card--preview" role="document">
-    <div class="pw-preview" aria-hidden="true">
-      <div class="pw-preview__track">
-        <div class="pw-preview__slide">
-          <picture>
-            <source type="image/webp" data-srcset="images/previews/gomart01.webp">
-            <img data-preview-img data-src="images/previews/gomart01.jpg" alt="" width="640" height="357" decoding="async" draggable="false">
-          </picture>
-        </div>
-        <div class="pw-preview__slide">
-          <picture>
-            <source type="image/webp" data-srcset="images/previews/gomart02.webp">
-            <img data-preview-img data-src="images/previews/gomart02.jpg" alt="" width="640" height="356" decoding="async" draggable="false">
-          </picture>
-        </div>
-        <div class="pw-preview__slide">
-          <picture>
-            <source type="image/webp" data-srcset="images/previews/gomart03.webp">
-            <img data-preview-img data-src="images/previews/gomart03.jpg" alt="" width="640" height="357" decoding="async" draggable="false">
-          </picture>
-        </div>
-      </div>
-    </div>
-    <p class="pw-eyebrow">Protected case study</p>
-    <h2 class="pw-title" id="gomartGateTitle">Enter password to view</h2>
-    <p class="pw-desc">This GoMart instant grocery case study is password-protected. Enter the password to continue.</p>
-    <form id="gomartGateForm" novalidate>
-      <input type="password" id="gomartGateInput" class="pw-input" placeholder="Password" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Password">
-      <p class="pw-error" id="gomartGateError" role="alert" hidden>Incorrect password. Please try again.</p>
-      <div class="pw-actions">
-        <a class="pw-back" href="index.html">&larr; Back home</a>
-        <button type="submit" class="pw-btn">Unlock</button>
-      </div>
-    </form>
-  </div>
-</div>
 
 <header class="shell-header" style="height:var(--deck-top);">
   <div class="shell-inner shell-bar" style="height:var(--deck-top);">
     <a href="index.html" class="shell-brand">Home</a>
     <p class="deck-title" id="deckTitle">GoMart — Instant Grocery</p>
     <div class="shell-actions">
-      <a class="nav-btn nav-btn--present" href="gomart-presentation.html" aria-label="Enter presentation mode" title="Presentation mode" onclick="try{sessionStorage.setItem('gomartAccessGranted','1')}catch(e){}">
+      <a class="nav-btn nav-btn--present" href="gomart-presentation.html" aria-label="Enter presentation mode" title="Presentation mode">
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h20v12H2z"/><path d="M12 15v6"/><path d="m8 21 4-3 4 3"/></svg>
         <span>Presentation mode</span>
       </a>
@@ -723,36 +683,6 @@
 <script src="js/portfolio-lightbox.js?v=7"></script>
 <script src="raisin-assets/assets/js/summary2.js"></script>
 <script src="gomart-assets/assets/js/gomart-summary.js"></script>
-<script src="js/portfolio-gate-previews.js"></script>
-<script>
-  (function(){
-    var PASSWORD = "portfolio26";
-    var gate  = document.getElementById("gomartGate");
-    var form  = document.getElementById("gomartGateForm");
-    var input = document.getElementById("gomartGateInput");
-    var error = document.getElementById("gomartGateError");
-    if (!gate || !form) return;
-
-    if (window.__gateAllow) {
-      document.documentElement.classList.remove("gomart-locked");
-      gate.remove();
-    } else {
-      setTimeout(function(){ if (input) input.focus(); }, 80);
-    }
-
-    form.addEventListener("submit", function(e){
-      e.preventDefault();
-      if (input.value === PASSWORD) {
-        try { sessionStorage.setItem("gomartAccessGranted", "1"); } catch(_){}
-        document.documentElement.classList.remove("gomart-locked");
-        gate.remove();
-        try { window.dispatchEvent(new Event("portfolio-unlocked")); } catch (_) {}
-      } else {
-        error.hidden = false; input.focus(); input.select();
-      }
-    });
-  })();
-</script>
 <script defer src="js/custom-cursor.js"></script>
 <script defer src="template.js"></script>
 <script defer src="js/portfolio-access-links.js"></script>

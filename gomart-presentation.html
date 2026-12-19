@@ -228,11 +228,6 @@
       #lightbox img{ max-width:100%; max-height:90vh; border-radius:.75rem; box-shadow:0 24px 60px -20px rgba(0,0,0,.35); }
 
       /* ===== Password gate (secure entry) ===== */
-      #gomartGate{ display:none; }
-      html.gomart-locked{ overflow:hidden; }
-      html.gomart-locked body > *:not(#gomartGate){ display:none !important; }
-      html.gomart-locked #gomartGate{ display:flex; }
-      #gomartGate{ position:fixed; inset:0; z-index:10000; align-items:center; justify-content:center; padding:5vw; background:#fff; }
       .pw-card{ position:relative; width:100%; max-width:520px; background:#fff; border:1px solid var(--line); border-radius:24px; padding:40px; box-shadow:0 30px 60px -20px rgba(0,0,0,.25); }
       .pw-eyebrow{ font-size:.8rem; letter-spacing:.16em; text-transform:uppercase; font-weight:700; color:var(--muted); margin:0 0 10px; }
       .pw-title{ font-size:2rem; font-weight:800; letter-spacing:-.02em; color:var(--ink); margin:0 0 8px; }
@@ -457,52 +452,11 @@
 
     <script src="js/follow-me-bootstrap.js"></script>
     <script src="js/portfolio-gate.js"></script>
-    <script src="js/portfolio-access-bootstrap.js"></script>
-    <script>PortfolioAccessBootstrap.run({ key: "gomartAccessGranted", lockedClass: "gomart-locked" });</script>
-    <!-- Analytics (GA + Clarity) — after gate; deferred until unlock on protected pages -->
+    <!-- Analytics (GA + Clarity) -->
     <script defer src="js/gtag-init.js"></script>
 </head>
 
 <body class="bg-base text-ink font-sans antialiased">
-
-<!-- ===================== Password gate (secure entry) ===================== -->
-<div id="gomartGate" role="dialog" aria-modal="true" aria-labelledby="gomartGateTitle">
-  <div class="pw-card pw-card--preview" role="document">
-    <div class="pw-preview" aria-hidden="true">
-      <div class="pw-preview__track">
-        <div class="pw-preview__slide">
-          <picture>
-            <source type="image/webp" data-srcset="images/previews/gomart01.webp">
-            <img data-preview-img data-src="images/previews/gomart01.jpg" alt="" width="640" height="357" decoding="async" draggable="false">
-          </picture>
-        </div>
-        <div class="pw-preview__slide">
-          <picture>
-            <source type="image/webp" data-srcset="images/previews/gomart02.webp">
-            <img data-preview-img data-src="images/previews/gomart02.jpg" alt="" width="640" height="356" decoding="async" draggable="false">
-          </picture>
-        </div>
-        <div class="pw-preview__slide">
-          <picture>
-            <source type="image/webp" data-srcset="images/previews/gomart03.webp">
-            <img data-preview-img data-src="images/previews/gomart03.jpg" alt="" width="640" height="357" decoding="async" draggable="false">
-          </picture>
-        </div>
-      </div>
-    </div>
-    <p class="pw-eyebrow">Protected presentation</p>
-    <h2 class="pw-title" id="gomartGateTitle">Enter password to view</h2>
-    <p class="pw-desc">The GoMart presentation is password-protected when opened directly. Use the same password as the case study.</p>
-    <form id="gomartGateForm" novalidate>
-      <input type="password" id="gomartGateInput" class="pw-input" placeholder="Password" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Password">
-      <p class="pw-error" id="gomartGateError" role="alert" hidden>Incorrect password. Please try again.</p>
-      <div class="pw-actions">
-        <a class="pw-back" href="gomart.html">&larr; Web mode</a>
-        <button type="submit" class="pw-btn">Unlock</button>
-      </div>
-    </form>
-  </div>
-</div>
 
 <!-- ============================================================= -->
 <!-- Slim header (shared shell shell.css, adapted for the deck)     -->
@@ -1132,40 +1086,6 @@
 <!-- Lightbox overlay -->
 <div id="lightbox" aria-hidden="true"><img alt="Expanded view"></div>
 <script src="js/portfolio-lightbox.js?v=7"></script>
-
-<!-- ===================== Password gate validation ===================== -->
-<script src="js/portfolio-gate-previews.js"></script>
-<script>
-  (function(){
-    var PASSWORD = "portfolio26";
-    var gate  = document.getElementById("gomartGate");
-    var form  = document.getElementById("gomartGateForm");
-    var input = document.getElementById("gomartGateInput");
-    var error = document.getElementById("gomartGateError");
-    if (!gate || !form) return;
-
-    if (window.__gateAllow) {
-      document.documentElement.classList.remove("gomart-locked");
-      gate.remove();
-    } else {
-      setTimeout(function(){ if (input) input.focus(); }, 80);
-    }
-
-    form.addEventListener("submit", function(e){
-      e.preventDefault();
-      error.hidden = true;
-      if (input.value === PASSWORD) {
-        try { sessionStorage.setItem("gomartAccessGranted", "1"); } catch(_){}
-        document.documentElement.classList.remove("gomart-locked");
-        gate.remove();
-        try { window.dispatchEvent(new Event("portfolio-unlocked")); } catch (_) {}
-        window.dispatchEvent(new Event("resize"));
-      } else {
-        error.hidden = false; input.focus(); input.select();
-      }
-    });
-  })();
-</script>
 
 <!-- ===================== Full-page slideshow (vanilla JS) ===================== -->
 <script src="js/portfolio-deck-crossfade.js"></script>

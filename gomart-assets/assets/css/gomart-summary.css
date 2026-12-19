@@ -1276,20 +1276,3 @@ body.summary-v2.gomart-theme .tag--client,
   font-size: 0.8rem;
   font-weight: 700;
 }
-
-/* --------------------------------------------------------------------------
-   Gate
-   -------------------------------------------------------------------------- */
-#gomartGate { display: none; }
-html.gomart-locked { overflow: hidden; }
-html.gomart-locked body > *:not(#gomartGate) { display: none !important; }
-html.gomart-locked #gomartGate { display: flex; }
-#gomartGate {
-  position: fixed;
-  inset: 0;
-  z-index: 10000;
-  align-items: center;
-  justify-content: center;
-  padding: 5vw;
-  background: var(--paper);
-}

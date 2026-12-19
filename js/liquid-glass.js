@@ -251,7 +251,14 @@
 
       if (activeState) {
         var rect = activeState.card.getBoundingClientRect();
-        if (inRect(x, y, rect, STICKY_PAD)) {
+        // Another card (or a stack "scroll back" overlay) sits above this one
+        // under the pointer — hand hover over instead of keeping the covered card live.
+        var hit = document.elementFromPoint(x, y);
+        var hitCard = hit && hit.closest ? hit.closest(TILT_SEL) : null;
+        var covered =
+          (hitCard && hitCard !== activeState.card) ||
+          (hit && hit.closest && hit.closest(".featured-stack__back"));
+        if (!covered && inRect(x, y, rect, STICKY_PAD)) {
           updateTarget(activeState, x, y);
           scheduleLoop();
           return;
@@ -274,6 +281,21 @@
         activeState = null;
       }
     }
+
+    // The featured-work stack can cover a card without a pointer move. Let
+    // its scroll handler release the same state path as pointer leave, so the
+    // tilt eases home instead of snapping its transform back to zero.
+    document.addEventListener("featured-stack-covered", function (e) {
+      var card = e.detail && e.detail.card;
+      if (!card) return;
+
+      for (var i = 0; i < states.length; i++) {
+        if (states[i].card !== card) continue;
+        if (activeState === states[i]) activeState = null;
+        deactivate(states[i]);
+        break;
+      }
+    });
 
     cards.forEach(function (card) {
       states.push({

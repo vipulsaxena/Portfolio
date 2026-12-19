@@ -876,7 +876,8 @@
 .post-list > hr {
     margin: 4rem auto;
 }
-.post-list > .date + hr {
+.post-list > .date + hr,
+.featured-stack__head hr {
     margin: 2rem auto;
 }
 .post-item.post.featured:not(.more-work-card) {
@@ -909,6 +910,27 @@
     line-height: 1.55;
     margin-top: 1.2rem;
 }
+.post-item.post.featured .featured-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    margin-top: 1.4rem;
+}
+.post-item.post.featured .featured-tags .ski-pill {
+    margin: 0;
+}
+.post-item.post.featured .featured-tags + .description {
+    margin-top: 1.6rem;
+}
+@media screen and (max-width: 39rem) {
+    .post-item.post.featured .featured-tags {
+        gap: 0.6rem;
+        margin-top: 1rem;
+    }
+    .post-item.post.featured .featured-tags + .description {
+        margin-top: 1.2rem;
+    }
+}
 @media screen and (max-width: 39rem) {
     .post-item.post.featured:not(.more-work-card) ul {
         display: flex;
@@ -928,6 +950,113 @@
     .post-item.post.featured:not(.more-work-card) {
         padding: 1.6rem;
     }
+}
+/* Featured work — one sticky deck driven by scroll (index only). */
+.featured-stack__head {
+    position: relative;
+    z-index: 4;
+}
+.post-list:has(.featured-stack.is-stacked) > .featured-stack__head {
+    position: sticky;
+    top: calc(var(--shell-h, 64px) + var(--stack-head-offset, 0.8rem));
+    padding-bottom: 0.4rem;
+    background: transparent;
+}
+.post-list:has(.featured-stack.is-stacked) {
+    --stack-head-offset: 0.8rem;
+    overflow: visible;
+}
+.featured-stack {
+    position: relative;
+}
+.featured-stack.is-stacked {
+    overflow: visible;
+}
+.featured-stack__pin {
+    position: relative;
+}
+.featured-stack__tail {
+    width: 100%;
+    height: 0;
+    pointer-events: none;
+}
+.featured-stack__item {
+    position: relative;
+    transform-origin: 50% 0;
+}
+.featured-stack__item + .featured-stack__item {
+    margin-top: 6rem;
+}
+.featured-stack.is-stacked .featured-stack__pin {
+    position: sticky;
+    top: calc(
+        var(--shell-h, 64px) +
+        var(--stack-head-offset, 0px) +
+        var(--stack-head-h, 0px) +
+        var(--stack-gap, 2.4rem)
+    );
+    height: var(--stack-pin-h, auto);
+    overflow: visible;
+    z-index: 2;
+}
+.featured-stack.is-stacked .featured-stack__item {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    margin: 0;
+    will-change: transform;
+}
+.featured-stack.is-stacked .post-item.post.featured:not(.more-work-card) {
+    overflow: visible;
+}
+@media screen and (max-width: 39rem) {
+    .featured-stack.is-stacked {
+        --stack-gap: 2rem;
+    }
+}
+.featured-stack.is-stacked .featured-stack__item.is-buried > .post-item {
+    pointer-events: none;
+}
+.featured-stack.is-stacked .featured-stack__item.is-inactive > .post-item {
+    pointer-events: none;
+}
+.featured-stack.is-stacked .featured-stack__item.is-unseen {
+    pointer-events: none;
+    visibility: hidden;
+}
+.featured-stack.is-stacked .featured-stack__item.is-buried .featured-stack__back {
+    pointer-events: auto;
+}
+/* Cards must be opaque so the ones underneath never bleed through. */
+.featured-stack.is-stacked .post-item.liquid {
+    background: #fff;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+}
+/* Buried cards: a click target that scrolls back to the card. It sits above the
+   card, so the card's hover/tilt/click handlers never fire while it's buried. */
+.featured-stack__back {
+    display: none;
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 9.2px;
+    background: rgba(0, 0, 0, calc(var(--stack-depth, 0) * 0.035));
+    cursor: pointer;
+    -webkit-appearance: none;
+    appearance: none;
+}
+.featured-stack__item.is-buried .featured-stack__back {
+    display: block;
+}
+.featured-stack__back:focus-visible {
+    outline: 2px solid #3096FF;
+    outline-offset: 3px;
 }
 /* .post-item.experience {
      padding-bottom: 0;
