@@ -110,7 +110,7 @@ Portfolio/
 
 ### Case study access
 
-Raisin, OLX, N26 and GoMart are gated by `js/portfolio-gate.js`, which compares the SHA-256 of the entered password to a stored hash and remembers access in `localStorage`. A `?password=` URL parameter skips the gate for shared links. The chat widget can also unlock them. This is a deterrent, not server-side security.
+Raisin, OLX, N26 and GoMart are gated by `js/portfolio-gate.js`, which compares the SHA-256 of the entered password to a stored hash and remembers access in `localStorage`. The chat widget can also unlock them. This is a deterrent, not server-side security.
 
 ### Notable interactions
 
