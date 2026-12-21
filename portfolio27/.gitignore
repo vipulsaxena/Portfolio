@@ -1,0 +1,12 @@
+# Generated visual QA output — reproduce with `node qa/shots.mjs <width> <height>`.
+qa/.shots/
+qa/artifacts/
+qa/test-results/
+
+# One-off local QA helpers and text dumps.
+qa/.ui.mjs
+qa/.dump.mjs
+qa/.deck-text.md
+qa/.probe.mjs
+
+.DS_Store

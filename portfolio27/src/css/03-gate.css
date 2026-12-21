@@ -1,0 +1,120 @@
+/* Gate overlay. Selectors carry #gate so later draft files cannot restyle it. */
+.p27 #gate {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-overlay);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: var(--s-5);
+  background: var(--paper);
+}
+
+html.portfolio27-locked .p27 #gate {
+  display: flex;
+}
+
+html.portfolio27-locked,
+html.portfolio27-locked body {
+  overflow: hidden;
+}
+
+.p27 #gate .gate__card {
+  width: min(30rem, 100%);
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  text-align: left;
+}
+
+.p27 #gate .kicker {
+  margin: 0 0 var(--s-4);
+  color: var(--muted);
+}
+
+.p27 #gate h1 {
+  margin: 0;
+  max-width: none;
+  font-size: var(--t-4);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+
+.p27 #gate #gateHint {
+  margin: var(--s-3) 0 var(--s-6);
+  font-size: var(--t-m1);
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.p27 #gate .gate__label {
+  display: block;
+  margin: 0 0 var(--s-2);
+  font-size: var(--t-m2);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.p27 #gate input {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: var(--s-3) var(--s-4);
+  border: var(--rule-w) solid var(--ink);
+  border-radius: var(--r-2);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: var(--t-1);
+}
+
+.p27 #gate input[aria-invalid="true"] {
+  border-width: var(--bar-w);
+  padding: calc(var(--s-3) - 0.125rem) calc(var(--s-4) - 0.125rem);
+}
+
+.p27 #gate .gate__error {
+  min-height: 2rem;
+  margin: var(--s-3) 0 0;
+  font-size: var(--t-m1);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* The only accent moment on this screen: a marker behind the error words. */
+.p27 #gate .gate__error:not(:empty) {
+  width: fit-content;
+  padding: 0.125rem 0.375rem;
+  background: var(--accent);
+}
+
+.p27 #gate .gate__actions {
+  margin-top: var(--s-4);
+}
+
+.p27 #gate .submit {
+  padding: var(--s-3) var(--s-6);
+  border-radius: var(--r-pill);
+  background: var(--ink);
+  color: var(--paper);
+  font-size: var(--t-m1);
+  font-weight: 600;
+  transition: background-color var(--dur-1) var(--ease-out);
+}
+
+.p27 #gate .submit:hover {
+  background: #404040;
+}
+
+.p27 #gate .submit[disabled] {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.p27 #gate noscript p {
+  margin-top: var(--s-4);
+  font-weight: 600;
+}

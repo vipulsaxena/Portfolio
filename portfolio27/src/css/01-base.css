@@ -1,0 +1,244 @@
+/* Base: reset, type scale classes, focus ring, utilities, reduced motion. */
+.p27,
+.p27 *,
+.p27 ::before,
+.p27 ::after {
+  box-sizing: border-box;
+}
+
+.p27 {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 var(--t-1) / 1.45 var(--font);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.p27 :is(h1, h2, h3, h4, p, ol, ul, dl, dd, figure, blockquote) {
+  margin: 0;
+}
+
+.p27 :is(ol, ul) {
+  padding: 0;
+  list-style: none;
+}
+
+.p27 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.p27 :is(button, input) {
+  font: inherit;
+  color: inherit;
+}
+
+.p27 button {
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+.p27 :is(img, video) {
+  display: block;
+  max-width: 100%;
+}
+
+.p27 ::selection {
+  background: var(--accent);
+  color: var(--ink);
+}
+
+.p27 [hidden] {
+  display: none !important;
+}
+
+.p27 .sr {
+  position: absolute;
+  width: 0.0625rem;
+  height: 0.0625rem;
+  margin: -0.0625rem;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- Type roles (spec 2.2) ---------- */
+.p27 .kicker {
+  font-size: var(--t-m2);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--fg-2);
+}
+
+.p27 .kicker--ink {
+  color: var(--fg);
+}
+
+.p27 .h-display {
+  font-size: var(--t-6);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  max-inline-size: 16ch;
+  text-wrap: balance;
+}
+
+.p27 .h1 {
+  font-size: var(--t-5);
+  font-weight: 600;
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+  max-inline-size: 22ch;
+  text-wrap: balance;
+}
+
+.p27 .h2 {
+  font-size: var(--t-4);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  max-inline-size: 26ch;
+  text-wrap: balance;
+}
+
+.p27 .h3 {
+  font-size: var(--t-3);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.p27 .lede {
+  font-size: var(--t-2);
+  font-weight: 400;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  max-inline-size: 34rem;
+}
+
+.p27 .body {
+  font-size: var(--t-1);
+  line-height: 1.45;
+  max-inline-size: 34rem;
+  text-wrap: pretty;
+}
+
+.p27 .meta {
+  font-size: var(--t-m2);
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: 0.01em;
+  color: var(--fg-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.p27 .cap {
+  font-size: var(--t-m1);
+  line-height: 1.4;
+  color: var(--fg-2);
+}
+
+.p27 .num {
+  font-size: var(--t-7);
+  font-weight: 700;
+  line-height: 0.9;
+  letter-spacing: -0.045em;
+  font-variant-numeric: tabular-nums;
+}
+
+.p27 .num--xl {
+  font-size: var(--t-8);
+  line-height: 0.88;
+  letter-spacing: -0.05em;
+}
+
+.p27 .chip {
+  display: inline-flex;
+  align-items: center;
+  font-size: var(--t-m2);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* ---------- Focus ring (spec 8.1): ink ring, paper gap. Never yellow. ---------- */
+.p27 :is(a, button, [role="button"], [role="radio"], summary, input, select, textarea, video[controls], [tabindex]:not([tabindex="-1"])):focus-visible {
+  outline: 0.1875rem solid var(--ink);
+  outline-offset: 0.1875rem;
+  box-shadow: 0 0 0 0.1875rem var(--paper);
+  border-radius: inherit;
+}
+
+.p27 .slide--ink :focus-visible,
+.p27 .is-ink :focus-visible {
+  outline-color: var(--paper);
+  box-shadow: 0 0 0 0.1875rem var(--ink);
+}
+
+.p27 [tabindex="-1"]:focus {
+  outline: 0;
+}
+
+@media (forced-colors: active) {
+  .p27 :focus-visible {
+    outline-color: CanvasText;
+    box-shadow: none;
+  }
+}
+
+/* ---------- Skip link ---------- */
+.p27 .skip {
+  position: fixed;
+  left: var(--s-4);
+  top: -8rem;
+  z-index: var(--z-toast);
+  padding: var(--s-3) var(--s-4);
+  background: var(--ink);
+  color: var(--paper);
+  font-size: var(--t-m1);
+  font-weight: 600;
+  border-radius: var(--r-2);
+}
+
+.p27 .skip:focus-visible {
+  top: var(--s-4);
+  outline-color: var(--paper);
+  box-shadow: 0 0 0 0.1875rem var(--ink);
+}
+
+/* ---------- Reduced motion (spec 6.1) ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .p27 {
+    --dur-1: 0.01ms;
+    --dur-2: 0.01ms;
+    --dur-3: 0.01ms;
+    --dur-4: 0.01ms;
+    --stagger: 0ms;
+  }
+
+  .p27 *,
+  .p27 ::before,
+  .p27 ::after {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+
+  .p27 [data-step] {
+    transform: none !important;
+  }
+
+  .p27 :is(.mk, .mk--full) {
+    --mk: 100% !important;
+  }
+}

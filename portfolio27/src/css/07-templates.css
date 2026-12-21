@@ -1,0 +1,417 @@
+/* Templates T1-T11 (spec section 4). T5 (call) lives in 06-anatomy.css.
+   Class contracts are documented in review/portfolio27/05b-shell-api.md. */
+
+/* T1 cold open */
+.p27 .slide--cold .h-display {
+  margin-top: 8rem;
+}
+
+.p27 .cold__lower {
+  margin-top: auto;
+}
+
+.p27 .cold__lower .lede {
+  margin-bottom: var(--s-5);
+}
+
+.p27 .cold__index {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  column-gap: var(--gap);
+  border-top: var(--hair) solid var(--rule);
+}
+
+.p27 .cold__cell {
+  display: block;
+  padding: var(--s-3) 0;
+  border-top: var(--hair) solid transparent;
+  margin-top: calc(var(--hair) * -1);
+  transition: border-color var(--dur-1) var(--ease-out);
+}
+
+.p27 .cold__cell:hover {
+  border-top-color: var(--ink);
+}
+
+.p27 .cold__cell .meta {
+  display: block;
+  font-weight: 700;
+  color: var(--fg);
+}
+
+.p27 .cold__cell .cap {
+  display: block;
+  margin-top: var(--s-1);
+  line-height: 1.25;
+}
+
+/* T2 statement */
+.p27 .slide--statement .h1 {
+  margin-top: 8.5rem;
+  max-inline-size: 24ch;
+}
+
+.p27 .slide--statement .meta {
+  margin-top: auto;
+  align-self: flex-end;
+}
+
+/* T3 proof strip: frames bleed left and right, 28rem tall */
+.p27 .slide--proof .h2 {
+  max-inline-size: 40ch;
+}
+
+.p27 .proof {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 11.5rem;
+  height: 28rem;
+  display: flex;
+  gap: var(--rule-w);
+}
+
+.p27 .proof__f {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.p27 .proof__f .media {
+  height: 100%;
+  aspect-ratio: auto;
+}
+
+.p27 .proof__f figcaption {
+  position: absolute;
+  top: calc(100% + 0.25rem);
+  left: var(--s-3);
+  right: var(--s-3);
+  font-size: var(--t-m1);
+  line-height: 1.3;
+  color: var(--muted);
+}
+
+.p27 .proof__f:first-child figcaption {
+  left: var(--mx);
+}
+
+/* T4 situation 3-up */
+.p27 .slide--situation .h2 {
+  margin-top: var(--s-3);
+}
+
+.p27 .sit {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: auto;
+  border-top: var(--rule-w) solid var(--ink);
+}
+
+.p27 .sit__c {
+  padding: var(--s-4) var(--gap) 0 0;
+}
+
+.p27 .sit__c + .sit__c {
+  padding-left: var(--gap);
+  border-left: var(--hair) solid var(--line);
+}
+
+.p27 .sit__n {
+  display: block;
+  margin-bottom: var(--s-3);
+  font-size: var(--t-5);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.p27 .sit__c .kicker {
+  margin-bottom: var(--s-2);
+}
+
+/* T6 media hero: 64x36 bleeds top and right, rail left, band below */
+.p27 .slide--media .media {
+  position: absolute;
+  left: 16rem;
+  right: 0;
+  top: 0;
+  height: 36rem;
+  aspect-ratio: auto;
+}
+
+.p27 .media__rail {
+  width: 10.5rem;
+}
+
+.p27 .media__rail .call__no {
+  font-size: var(--t-5);
+}
+
+.p27 .media__rail .kicker {
+  margin-top: var(--s-2);
+  color: var(--ink);
+}
+
+.p27 .media__rail .cap {
+  margin-top: var(--s-4);
+}
+
+.p27 .media__band {
+  position: absolute;
+  left: var(--mx);
+  right: var(--mx);
+  top: 37.25rem;
+  max-inline-size: 60rem;
+}
+
+/* T7 A/B compare: two 39.5rem panels, chosen one marked by weight, fill and words */
+.p27 .slide--ab .h2 {
+  max-inline-size: 36ch;
+}
+
+.p27 .ab {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 9.5rem;
+  height: 28rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s-4);
+}
+
+.p27 .ab__p {
+  position: relative;
+  min-width: 0;
+}
+
+.p27 .ab__p .media {
+  height: 100%;
+  aspect-ratio: auto;
+}
+
+.p27 .ab__p figcaption {
+  position: absolute;
+  top: calc(100% + var(--s-1));
+  left: var(--s-4);
+  right: var(--s-4);
+  padding-top: var(--s-2);
+  border-top: var(--hair) solid var(--edge);
+  font-size: var(--t-m1);
+  line-height: 1.3;
+  color: var(--muted);
+}
+
+.p27 .ab__p:first-child figcaption {
+  left: var(--mx);
+}
+
+.p27 .ab__p--pick figcaption {
+  border-top: var(--bar-w) solid var(--ink);
+  color: var(--ink);
+}
+
+.p27 .ab__chip {
+  position: absolute;
+  left: var(--s-3);
+  top: var(--s-3);
+  z-index: 1;
+  padding: var(--s-2) var(--s-3);
+  border: var(--rule-w) solid var(--ink);
+  border-radius: var(--r-pill);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: var(--t-m2);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.p27 .ab__p:first-child .ab__chip {
+  left: var(--mx);
+}
+
+.p27 .ab__p--pick .ab__chip {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* T8 split: media bleeds right (or left with --r), text in a 23rem column */
+.p27 .slide--split {
+  padding-right: calc(var(--stage-w) - 27rem);
+}
+
+.p27 .slide--split .media {
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 51.5rem;
+  height: auto;
+  aspect-ratio: auto;
+}
+
+.p27 .slide--split .h3 {
+  margin-top: var(--s-4);
+}
+
+.p27 .slide--split .body {
+  margin-top: var(--s-4);
+  font-size: var(--t-m1);
+}
+
+.p27 .slide--split .cap {
+  margin-top: var(--s-4);
+}
+
+.p27 .slide--split-r {
+  padding-right: var(--mx);
+  padding-left: 55.5rem;
+}
+
+.p27 .slide--split-r .media {
+  right: auto;
+  left: 0;
+}
+
+/* T9 metric tiles */
+.p27 .slide--metrics .h2 {
+  margin-top: var(--s-3);
+  max-inline-size: 30ch;
+}
+
+.p27 .tiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gap);
+  margin-top: auto;
+}
+
+.p27 .tiles--4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.p27 .tile {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  padding-top: var(--s-4);
+  border-top: var(--bar-w) solid var(--ink);
+}
+
+.p27 .tile .num {
+  font-size: var(--t-7);
+}
+
+.p27 .tile--ctx {
+  border-top: var(--rule-w) dashed var(--edge);
+}
+
+.p27 .tile--ctx .num {
+  color: var(--muted);
+}
+
+.p27 .tile--range .num {
+  font-size: var(--t-6);
+}
+
+.p27 .tile .body {
+  font-size: var(--t-1);
+}
+
+.p27 .tile .prov {
+  align-self: flex-start;
+  margin-top: auto;
+}
+
+/* T10 ledger table: # | call | I/we | result | regret on a 12 col grid */
+.p27 .slide--ledger .h2 {
+  max-inline-size: 36ch;
+}
+
+.p27 .lt {
+  margin-top: auto;
+}
+
+.p27 .lt__head,
+.p27 .lt__row {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gap);
+  align-items: center;
+}
+
+.p27 .lt__head {
+  padding-bottom: var(--s-2);
+  border-bottom: var(--rule-w) solid var(--ink);
+}
+
+.p27 .lt__row {
+  min-height: 4.4rem;
+  border-bottom: var(--hair) solid var(--line);
+  font-size: var(--t-m1);
+  line-height: 1.3;
+  transition: background-color var(--dur-1) var(--ease-out);
+}
+
+.p27 a.lt__row:hover {
+  background: var(--paper-dim);
+}
+
+.p27 .lt__row > :nth-child(1) {
+  grid-column: span 1;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.p27 .lt__row > :nth-child(2) {
+  grid-column: span 3;
+  font-size: var(--t-1);
+  font-weight: 600;
+}
+
+.p27 .lt__row > :nth-child(3) {
+  grid-column: span 1;
+}
+
+.p27 .lt__row > :nth-child(4) {
+  grid-column: span 4;
+}
+
+.p27 .lt__row > :nth-child(5) {
+  grid-column: span 3;
+}
+
+.p27 .lt__head > :nth-child(1) { grid-column: span 1; }
+.p27 .lt__head > :nth-child(2) { grid-column: span 3; }
+.p27 .lt__head > :nth-child(3) { grid-column: span 1; }
+.p27 .lt__head > :nth-child(4) { grid-column: span 4; }
+.p27 .lt__head > :nth-child(5) { grid-column: span 3; }
+
+/* T11 appendix: quieter, denser, clearly outside the story */
+.p27 .slide--appendix .app__tag {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding-bottom: var(--s-2);
+  border-bottom: var(--rule-w) solid var(--ink);
+}
+
+.p27 .slide--appendix .h3 {
+  margin-top: var(--s-4);
+  max-inline-size: 40ch;
+}
+
+.p27 .slide--appendix .app__body {
+  margin-top: var(--s-5);
+  padding-top: var(--s-4);
+  border-top: var(--hair) solid var(--line);
+  font-size: var(--t-m1);
+}
+
+.p27 .slide--appendix .app__body .body {
+  font-size: var(--t-m1);
+  max-inline-size: 48rem;
+}

@@ -1,0 +1,99 @@
+/* Tokens. Source of truth: review/portfolio27/04-design-spec.md section 1. rem only. */
+@font-face {
+  font-family: "Inter Fallback";
+  src: local("Arial"), local("Helvetica Neue"), local("Helvetica");
+  size-adjust: 107%;
+  ascent-override: 90%;
+  descent-override: 22%;
+  line-gap-override: 0%;
+}
+
+.p27 {
+  --ink: #262626;
+  --paper: #ffffff;
+  --paper-dim: #f7f7f7;
+  --line: #e7e7e7;
+  --line-strong: #d4d4d4;
+  --edge: #8c8c8c;
+  --muted: #6e6e6e;
+  --muted-on-ink: #a3a3a3;
+  --accent: #ffda08;
+  --bad: #c0553f;
+
+  --bg: var(--paper);
+  --fg: var(--ink);
+  --fg-2: var(--muted);
+  --rule: var(--line);
+  --ui: var(--edge);
+  --ui-on: var(--ink);
+
+  --s-1: 0.25rem;
+  --s-2: 0.5rem;
+  --s-3: 0.75rem;
+  --s-4: 1rem;
+  --s-5: 1.5rem;
+  --s-6: 2rem;
+  --s-7: 3rem;
+  --s-8: 4rem;
+  --s-9: 6rem;
+  --s-10: 8rem;
+  --hair: 0.0625rem;
+  --rule-w: 0.125rem;
+  --bar-w: 0.25rem;
+
+  --stage-w: 80rem;
+  --stage-h: 45rem;
+  --mx: 4rem;
+  --mt: 3.25rem;
+  --mb: 3.5rem;
+  --gap: 1.5rem;
+  --col: 4.625rem;
+
+  --r-0: 0;
+  --r-1: 0.25rem;
+  --r-2: 0.5rem;
+  --r-3: 0.75rem;
+  --r-pill: 99rem;
+
+  --shadow-overlay: 0 0 0 var(--hair) var(--line), 0 1.5rem 4rem -1.25rem rgba(38, 38, 38, 0.22);
+
+  --font: "Inter", "Inter Fallback", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --t-m2: 0.875rem;
+  --t-m1: 1rem;
+  --t-1: 1.25rem;
+  --t-2: 1.625rem;
+  --t-3: 2.125rem;
+  --t-4: 2.75rem;
+  --t-5: 3.625rem;
+  --t-6: 4.625rem;
+  --t-7: 6rem;
+  --t-8: 7.75rem;
+
+  --ar-hero: 16/9;
+  --ar-split: 8/7;
+  --ar-ab: 7/5;
+  --ar-strip: 5/7;
+
+  --dur-1: 120ms;
+  --dur-2: 220ms;
+  --dur-3: 380ms;
+  --dur-4: 520ms;
+  --stagger: 60ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-io: cubic-bezier(0.7, 0, 0.2, 1);
+
+  --z-slide: 1;
+  --z-chrome: 10;
+  --z-overlay: 100;
+  --z-toast: 110;
+}
+
+/* Ink "breath" slide: max 2 per deck. Marks must be .mk--full here. */
+.p27 .slide--ink {
+  --bg: var(--ink);
+  --fg: var(--paper);
+  --fg-2: var(--muted-on-ink);
+  --rule: #404040;
+  --ui: var(--edge);
+  --ui-on: var(--paper);
+}

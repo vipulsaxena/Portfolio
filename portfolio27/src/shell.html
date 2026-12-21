@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en" class="portfolio27-locked">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="color-scheme" content="light">
+<title>Six calls · Vipul Saxena</title>
+<link rel="icon" href="/fav.png" sizes="32x32" type="image/png">
+<style>.gate{display:none}html.portfolio27-locked{overflow:hidden;background:#fff}html.portfolio27-locked body>:not(.gate){display:none!important}html.portfolio27-locked .gate{display:flex}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap"></noscript>
+<link rel="stylesheet" href="/portfolio27/portfolio27.css?v={{V_CSS}}">
+<script src="/js/portfolio-gate.js"></script>
+<script src="/js/portfolio-access-bootstrap.js"></script>
+<script>
+(function () {
+  "use strict";
+  var K = "portfolio27AccessGranted", L = "portfolio27-locked";
+  var G = window.PortfolioGate, root = document.documentElement;
+  var had = false, follow = false;
+  try {
+    had = sessionStorage.getItem(K) === "1";
+    follow = !!(sessionStorage.getItem("vipulFollow") || sessionStorage.getItem("vipulPresent"));
+  } catch (_) {}
+  PortfolioAccessBootstrap.run({ key: "portfolio27AccessGranted", lockedClass: "portfolio27-locked" });
+  var urlOk = !!(G && G.hasUrlAccess && G.hasUrlAccess());
+  if (window.__gateAllow && !urlOk && !had && follow) {
+    try { sessionStorage.removeItem(K); } catch (_) {}
+    window.__gateAllow = false;
+    root.classList.add(L);
+  }
+  if (urlOk) { G.grant(K); window.__gateAllow = true; root.classList.remove(L); }
+  try {
+    var u = new URL(location.href);
+    if (u.searchParams.has("password")) {
+      u.searchParams.delete("password");
+      history.replaceState(history.state, "", u.pathname + u.search + u.hash);
+    }
+  } catch (_) {}
+})();
+</script>
+<script src="/portfolio27/facts.js?v={{V_FACTS}}" defer></script>
+<script src="/portfolio27/portfolio27.js?v={{V_JS}}" defer></script>
+</head>
+<body class="p27">
+<a class="skip" href="#deck">Skip to slide</a>
+
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle" aria-describedby="gateHint">
+  <div class="gate__card">
+    <p class="kicker">Portfolio</p>
+    <h1 id="gateTitle">Enter password to view</h1>
+    <p id="gateHint">This page is unlisted. The check runs in your browser for this session.</p>
+    <form id="gateForm" novalidate>
+      <label for="gateInput" class="gate__label">Password</label>
+      <input id="gateInput" name="password" type="password" autofocus required autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-describedby="gateError">
+      <p id="gateError" class="gate__error" role="alert" aria-live="assertive"></p>
+      <div class="gate__actions">
+        <button type="submit" class="submit" id="gateSubmit">Continue</button>
+      </div>
+    </form>
+    <noscript><p>JavaScript is required to open this page.</p></noscript>
+  </div>
+</div>
+
+<div class="stage" id="stage">
+  <p class="sr">Six calls: a portfolio presentation by Vipul Saxena.</p>
+  <main id="deck" aria-label="Six calls" aria-live="off" tabindex="-1">
+<!--SLIDES-->
+  </main>
+  <div class="chrome">
+    <nav class="ledger" id="ledger" aria-label="The six calls" data-mode="main">
+      <ol class="ledger__segs">
+        <li><a class="ledger__seg" href="#/call-1" data-call-link="1" data-s="future" aria-label="Call 1"><span class="ledger__bar"></span><span class="ledger__no" aria-hidden="true">01</span></a></li>
+        <li><a class="ledger__seg" href="#/call-2" data-call-link="2" data-s="future" aria-label="Call 2"><span class="ledger__bar"></span><span class="ledger__no" aria-hidden="true">02</span></a></li>
+        <li><a class="ledger__seg" href="#/call-3" data-call-link="3" data-s="future" aria-label="Call 3"><span class="ledger__bar"></span><span class="ledger__no" aria-hidden="true">03</span></a></li>
+        <li><a class="ledger__seg" href="#/call-4" data-call-link="4" data-s="future" aria-label="Call 4"><span class="ledger__bar"></span><span class="ledger__no" aria-hidden="true">04</span></a></li>
+        <li><a class="ledger__seg" href="#/call-5" data-call-link="5" data-s="future" aria-label="Call 5"><span class="ledger__bar"></span><span class="ledger__no" aria-hidden="true">05</span></a></li>
+        <li><a class="ledger__seg" href="#/call-6" data-call-link="6" data-s="future" aria-label="Call 6"><span class="ledger__bar"></span><span class="ledger__no" aria-hidden="true">06</span></a></li>
+      </ol>
+      <p class="ledger__label" aria-hidden="true">Appendix</p>
+    </nav>
+    <p class="meta counter" id="p27-counter" aria-hidden="true"><span id="p27-cur">00</span> / <span id="p27-tot">00</span></p>
+  </div>
+</div>
+
+<div class="sr" id="p27-live" role="status" aria-live="polite" aria-atomic="true"></div>
+
+<!-- Presenter UI containers: empty and hidden. The Presenter module fills them (see review/portfolio27/05b-shell-api.md). -->
+<aside class="p27-ui" id="p27-notes" role="complementary" aria-label="Speaker notes" hidden></aside>
+<div class="p27-ui" id="p27-jump" role="dialog" aria-modal="true" aria-label="Jump to slide" hidden></div>
+<div class="p27-ui" id="p27-help" role="dialog" aria-modal="true" aria-label="Keyboard help" hidden></div>
+<div class="p27-ui" id="p27-timer" aria-label="Timer" hidden></div>
+<div class="p27-ui" id="p27-depth" role="radiogroup" aria-label="Talk length in minutes" hidden></div>
+<div class="p27-ui" id="p27-toast" aria-hidden="true" hidden></div>
+<aside class="p27-ui" id="p27-audit" role="complementary" aria-label="Audit" hidden></aside>
+</body>
+</html>

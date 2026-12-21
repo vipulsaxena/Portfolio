@@ -1,0 +1,575 @@
+/* Slide-level layout: the variants the story needs on top of templates T1-T11.
+   Same rules as the rest: rem only, ink on paper, yellow only as a highlight behind ink. */
+
+/* ---------- Shared helpers ---------- */
+.p27 .notes {
+  display: none;
+}
+
+.p27 .cap--ink {
+  color: var(--ink);
+}
+
+.p27 :is(.body, .cap, .regret__fix):empty {
+  display: none;
+}
+
+.p27 .who-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.p27 .who-wrap .who__say {
+  max-inline-size: 26rem;
+}
+
+.p27 .who--corner {
+  position: absolute;
+  right: var(--mx);
+  top: var(--mt);
+}
+
+.p27 .who--inline {
+  align-self: flex-start;
+  margin-top: var(--s-3);
+}
+
+.p27 .media--top :is(img, video) {
+  object-position: top;
+}
+
+/* Zoomable media: a real button, quiet until hovered or focused. */
+.p27 .media .zoom {
+  position: absolute;
+  right: var(--s-3);
+  bottom: var(--s-3);
+  padding: var(--s-2) var(--s-3);
+  border: var(--rule-w) solid var(--ink);
+  border-radius: var(--r-pill);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: var(--t-m2);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0;
+  transition: opacity var(--dur-2) var(--ease-out);
+}
+
+.p27 .media:hover .zoom,
+.p27 .media .zoom:focus-visible {
+  opacity: 1;
+}
+
+/* Duo: two portrait screens sharing one frame, cropped from the top. */
+.p27 .media--duo {
+  display: flex;
+}
+
+.p27 .media--duo img {
+  flex: 1 1 0;
+  min-width: 0;
+  width: auto;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+/* Pair: phones side by side, whole screens, centred. */
+.p27 .media--pair {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-5);
+  padding: var(--s-5) var(--s-6);
+}
+
+.p27 .media--pair img {
+  flex: 0 1 auto;
+  width: auto;
+  max-width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* ---------- T1 cold open ---------- */
+.p27 .slide--cold .h-display {
+  margin-top: 5.5rem;
+  font-size: var(--t-5);
+  max-inline-size: 34ch;
+}
+
+.p27 .slide--cold .meta {
+  margin-top: var(--s-2);
+}
+
+/* ---------- T3 proof strip ---------- */
+.p27 .slide--proof .h2 {
+  margin-top: var(--s-3);
+}
+
+.p27 .proof {
+  height: 24rem;
+}
+
+.p27 .proof__f figcaption b {
+  display: block;
+  margin-bottom: var(--s-1);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* ---------- T5 call anatomy: wide headline, tighter rows so five rows fit the stage ---------- */
+.p27 .slide--call > .h2 {
+  max-inline-size: 46ch;
+  margin-top: var(--s-3);
+  min-height: 6rem;
+}
+
+.p27 .slide--call .row {
+  min-height: 4.25rem;
+}
+
+.p27 .slide--call .row--opt {
+  min-height: 5.5rem;
+}
+
+.p27 .slide--call .row--reg {
+  min-height: 4rem;
+}
+
+/* Calls with no recorded options or regret (4 and 6): fewer rows, so give them room instead of leaving a hole. */
+.p27 .slide--sparse .row {
+  min-height: 6.5rem;
+}
+
+.p27 .slide--call .who-wrap .who__say {
+  max-inline-size: none;
+  white-space: nowrap;
+}
+
+/* Options sit side by side, so a call with three of them stays two rows tall at most. */
+.p27 .slide--call .opts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: var(--s-3);
+}
+
+.p27 .slide--call .opt {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s-2);
+  font-size: var(--t-m1);
+  line-height: 1.35;
+}
+
+.p27 .slide--call .opt b {
+  margin-right: 0;
+}
+
+/* ---------- T6 media hero: 34rem of media keeps the band clear of the ledger strip ---------- */
+.p27 .slide--media .media {
+  height: 34rem;
+}
+
+.p27 .slide--media .media__band {
+  top: 35.25rem;
+  max-inline-size: 64rem;
+}
+
+.p27 .slide--media .media__band .h3 {
+  font-size: var(--t-3);
+}
+
+/* Wider rail for slides whose captions carry the argument (misses, Cura). */
+.p27 .slide--rail-wide .media {
+  left: 22rem;
+}
+
+.p27 .slide--rail-wide .media__rail {
+  width: 17rem;
+}
+
+.p27 .slide--media .media--pair {
+  gap: var(--s-4);
+}
+
+/* ---------- T7 compare ---------- */
+.p27 :is(.slide--ab, .face--ev) .h2 {
+  max-inline-size: 50ch;
+  margin-top: var(--s-3);
+}
+
+.p27 .ab {
+  top: 12.25rem;
+  height: 23.75rem;
+  grid-template-rows: minmax(0, 1fr);
+}
+
+.p27 .ab__p {
+  min-height: 0;
+  margin: 0;
+}
+
+.p27 .ab--line {
+  height: 21.5rem;
+}
+
+.p27 .ab--s {
+  height: 17rem;
+}
+
+.p27 .ab__line {
+  position: absolute;
+  left: var(--mx);
+  right: var(--mx);
+  top: 37.2rem;
+  max-inline-size: 60rem;
+  font-size: var(--t-1);
+}
+
+.p27 .ab__res {
+  position: absolute;
+  left: var(--mx);
+  right: var(--mx);
+  top: 33.4rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--gap);
+}
+
+.p27 .ab__res .body {
+  max-inline-size: none;
+}
+
+.p27 .ab__res .prov {
+  margin-left: var(--s-2);
+  vertical-align: 0.1em;
+}
+
+/* ---------- Evidence face: a second layer of a call slide, shown on its last steps ---------- */
+.p27 .face {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  padding: var(--mt) var(--mx) var(--mb);
+  background: var(--bg);
+}
+
+.p27 .phones__text {
+  max-inline-size: 26rem;
+}
+
+.p27 .phones__text .h2 {
+  max-inline-size: 12ch;
+}
+
+.p27 .phones__text .cap {
+  margin-top: var(--s-4);
+}
+
+.p27 .phones {
+  position: absolute;
+  right: var(--mx);
+  top: 2.5rem;
+  height: 40rem;
+  display: flex;
+  gap: var(--s-5);
+}
+
+.p27 .phone {
+  position: relative;
+  height: 100%;
+  margin: 0;
+  aspect-ratio: 784 / 1600;
+}
+
+.p27 .phone .media {
+  height: 100%;
+  aspect-ratio: auto;
+}
+
+.p27 .plate--pick {
+  left: auto;
+  right: var(--s-3);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* ---------- T8 split ---------- */
+.p27 .slide--split .h3 {
+  font-size: var(--t-2);
+  line-height: 1.2;
+}
+
+.p27 .slide--split .body:not(.qs) {
+  font-size: var(--t-1);
+}
+
+.p27 .slide--split .qs {
+  padding-left: 1.25rem;
+  font-size: var(--t-m1);
+}
+
+.p27 .slide--split .qs li + li {
+  margin-top: var(--s-2);
+}
+
+.p27 .stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--gap);
+  margin-top: var(--s-5);
+}
+
+.p27 .stats p {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+}
+
+.p27 .stats .num {
+  font-size: var(--t-4);
+}
+
+/* ---------- T9 tiles ---------- */
+.p27 .slide--metrics .h2 {
+  max-inline-size: 44ch;
+}
+
+.p27 .tiles--4 {
+  grid-template-columns: 1fr 1.5fr 1fr 1fr;
+}
+
+.p27 .tiles--4 .tile .num,
+.p27 .tiles--4 .tile--range .num {
+  font-size: var(--t-5);
+  white-space: nowrap;
+}
+
+/* ---------- T10 ledger ---------- */
+.p27 .slide--ledger .lt {
+  margin-top: var(--s-5);
+}
+
+.p27 .slide--ledger .lt__row {
+  min-height: 3.6rem;
+  color: inherit;
+}
+
+.p27 .slide--ledger .lt__row > :nth-child(3),
+.p27 .slide--ledger .lt__head > :nth-child(3) {
+  grid-column: span 2;
+}
+
+.p27 .slide--ledger .lt__row > :nth-child(4),
+.p27 .slide--ledger .lt__head > :nth-child(4),
+.p27 .slide--ledger .lt__row > :nth-child(5),
+.p27 .slide--ledger .lt__head > :nth-child(5) {
+  grid-column: span 3;
+}
+
+.p27 .close__lines {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s-7);
+  margin-top: var(--s-5);
+}
+
+.p27 .close__lines .body {
+  max-inline-size: 40rem;
+}
+
+.p27 .close__ask {
+  font-size: var(--t-3);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-align: right;
+}
+
+/* ---------- T11 appendix ---------- */
+.p27 .darci > div,
+.p27 .cons li {
+  display: grid;
+  grid-template-columns: 11rem minmax(0, 1fr);
+  column-gap: var(--gap);
+  align-items: baseline;
+  padding: var(--s-3) 0;
+  border-bottom: var(--hair) solid var(--line);
+}
+
+.p27 .darci dd,
+.p27 .cons li > span:last-child {
+  font-size: var(--t-1);
+}
+
+.p27 .cons {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.p27 .cons li {
+  grid-template-columns: 4rem minmax(0, 1fr);
+  padding-block: var(--s-4);
+}
+
+.p27 .app__body .body + .body {
+  margin-top: var(--s-2);
+}
+
+.p27 .slide--appendix.slide--split .app__tag {
+  flex-direction: column;
+  gap: var(--s-1);
+}
+
+.p27 .tools {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--gap);
+  border-top: 0;
+  padding-top: 0;
+}
+
+.p27 .tool {
+  margin: 0;
+}
+
+.p27 .tool .media {
+  aspect-ratio: 8 / 7;
+}
+
+.p27 .tool figcaption {
+  margin-top: var(--s-3);
+  font-size: var(--t-m1);
+  line-height: 1.35;
+}
+
+.p27 .tool figcaption b {
+  display: block;
+  font-weight: 600;
+}
+
+/* ---------- Fluid reflow (portrait, narrow, 200% zoom): the stage rules above must not apply ---------- */
+@media (max-width: 55.999rem), (max-aspect-ratio: 1/1) {
+  .p27 :is(.slide--split, .slide--split-r) {
+    padding: var(--s-7) var(--mx);
+  }
+
+  .p27 .face {
+    position: static;
+    padding: 0;
+    background: none;
+  }
+
+  .p27 .face[data-step],
+  .p27 .face .media__band {
+    position: static;
+  }
+
+  .p27 :is(.phones, .ab__line, .ab__res) {
+    position: static;
+    height: auto;
+    display: block;
+  }
+
+  .p27 .phone {
+    height: auto;
+    max-width: 20rem;
+  }
+
+  .p27 .slide--media .media,
+  .p27 .slide--split .media {
+    position: relative;
+    left: auto;
+    right: auto;
+    width: 100%;
+    height: auto;
+  }
+
+  .p27 .lt__head {
+    display: none;
+  }
+
+  .p27 .slide--ledger .lt__row {
+    display: grid;
+    grid-template-columns: 2.5rem minmax(0, 1fr);
+    row-gap: var(--s-1);
+    padding-block: var(--s-3);
+  }
+
+  .p27 .slide--ledger .lt__row > span:nth-child(n + 2) {
+    grid-column: 2;
+  }
+
+  .p27 .slide--ledger .lt__row > span:first-child {
+    grid-column: 1;
+    grid-row: 1 / span 4;
+  }
+
+  .p27 .slide--ledger .lt__row > span:nth-child(2) {
+    font-weight: 600;
+  }
+
+  .p27 .tiles--4,
+  .p27 .tools,
+  .p27 .stats {
+    grid-template-columns: 1fr;
+  }
+
+  .p27 .who--corner {
+    position: static;
+  }
+
+  /* Call anatomy stacks: label above content, options in one column, nothing clipped. */
+  .p27 .call__tag {
+    flex-wrap: wrap;
+    row-gap: var(--s-2);
+  }
+
+  .p27 .call__tag .who-wrap {
+    margin-left: 0;
+    flex-basis: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-2) var(--s-3);
+  }
+
+  .p27 .slide--call .who-wrap .who__say {
+    white-space: normal;
+  }
+
+  .p27 .slide--call > .h2 {
+    min-height: 0;
+    max-inline-size: none;
+  }
+
+  .p27 .row {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--s-1);
+    align-items: start;
+  }
+
+  .p27 .slide--call .row,
+  .p27 .slide--call .row--opt,
+  .p27 .slide--call .row--reg,
+  .p27 .slide--sparse .row {
+    min-height: 0;
+  }
+
+  .p27 .slide--call .opts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .p27 .row--res .prov {
+    margin-left: 0;
+  }
+
+  .p27 .close__lines {
+    display: block;
+  }
+}
