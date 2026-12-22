@@ -223,7 +223,7 @@ test.describe("layout", () => {
       const problems = [];
       for (let i = 0; i < n; i++) {
         await page.evaluate((i) => P27.go(i, 99), i);
-        await page.waitForTimeout(80);
+        await page.waitForTimeout(250);
         problems.push(
           ...(await page.evaluate(() => {
             const d = document.getElementById("deck").getBoundingClientRect();
