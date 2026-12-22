@@ -48,12 +48,12 @@ test.describe("navigation", () => {
   test("29 slides in the approved order, with talk budgets summing to about 39 minutes", async ({ page }) => {
     await open(page);
     const s = await page.evaluate(() => P27.getSlides().map((x) => [x.id, x.budget]));
-    expect(s.length).toBe(26);
+    expect(s.length).toBe(27);
     expect(s[0][0]).toBe("hello");
     expect(s[1][0]).toBe("raisin");
     expect(s[6][0]).toBe("the-structure");
     expect(s[14][0]).toBe("home");
-    expect(s[25][0]).toBe("for-you");
+    expect(s[26][0]).toBe("for-you");
     const min = s.reduce((a, x) => a + x[1], 0) / 60;
     expect(min).toBeGreaterThan(36);
     expect(min).toBeLessThan(41);
@@ -115,7 +115,7 @@ test.describe("presenter", () => {
     await expect(page.locator("#p27-help")).toBeVisible();
     await page.keyboard.press("Escape");
     await page.keyboard.press("g");
-    await page.locator(".jump__item").nth(23).click();
+    await page.locator(".jump__item").nth(24).click();
     expect((await st(page)).id).toBe("the-team");
   });
 
@@ -262,9 +262,9 @@ test.describe("accessibility basics", () => {
   test("one h1 once unlocked; inactive slides are inert; live region announces", async ({ page }) => {
     await open(page);
     expect(await page.locator("h1").count()).toBe(1);
-    expect(await page.locator(".slide[inert]").count()).toBe(25);
+    expect(await page.locator(".slide[inert]").count()).toBe(26);
     await page.keyboard.press("End");
-    await expect(page.locator("#p27-live")).toContainText("Slide 26 of 26");
+    await expect(page.locator("#p27-live")).toContainText("Slide 27 of 27");
   });
 });
 

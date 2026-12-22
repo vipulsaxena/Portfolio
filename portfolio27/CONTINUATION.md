@@ -2,7 +2,7 @@
 
 ## Status 2026-12-22, round 3
 
-26 slides, 39:00 of talk budget, 23 QA tests pass. Order:
+27 slides, 39:15 of talk budget, 23 QA tests pass. Key results: 80% adoption, then order rate +38% (app +58%). Order:
 hello, raisin, wealth-hub (component wall), the-problem (old web, then old app), key-jobs (customer insights),
 block-model, the-structure (savings / investments / pension with sub-products and crafted glyphs), the-complexity,
 critique (wireframes only: concept A, then B), final-components (design critique video), direction (selected

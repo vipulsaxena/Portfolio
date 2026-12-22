@@ -1054,3 +1054,40 @@
 .p27 #wealth-hub .mq-bot {
   top: 548px;
 }
+
+/* 20 order rates */
+.p27 #orders .or-w {
+  position: absolute;
+  left: 64px;
+  right: 64px;
+  top: 120px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+}
+.p27 #orders .num {
+  font-size: 10rem;
+}
+.p27 #orders .or-t {
+  margin-top: 28px;
+  height: 52px;
+  border-radius: 16px;
+  background: rgba(28, 26, 39, 0.07);
+  overflow: hidden;
+}
+.p27 #orders .or-t i {
+  display: block;
+  height: 100%;
+  border-radius: 16px;
+  transform-origin: 0 50%;
+}
+.p27 #orders .lab {
+  margin-top: 20px;
+  color: var(--ink);
+  font-size: 2.125rem;
+}
+.p27 #orders .or-q {
+  position: absolute;
+  left: 66px;
+  top: 620px;
+}
