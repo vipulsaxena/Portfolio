@@ -1,5 +1,17 @@
 # Portfolio27 continuation context
 
+## Status 2026-12-22, round 3
+
+26 slides, 39:00 of talk budget, 23 QA tests pass. Order:
+hello, raisin, wealth-hub (component wall), the-problem (old web, then old app), key-jobs (customer insights),
+block-model, the-structure (savings / investments / pension with sub-products and crafted glyphs), the-complexity,
+critique (wireframes only: concept A, then B), final-components (design critique video), direction (selected
+direction, then colour map and component anatomy), before-after, the-cost, saying-no, home, the-test (with the
+Maze report), shipped, built-not-drawn (prototype toward parity), the-outcome, a-miss, still-wrong, orchestrate,
+ai-rule, the-team, whats-next (Cura in the Raisin app layout, source design/cura-home.src.html), for-you.
+Dropped: the-conflict and the-case (merged into the-structure), the-range, tested, winning-the-room, one-rule, craft.
+To confirm: sub-product lists per market, block-model colours, the Orchestrate role.
+
 ## Status on 2026-12-22 (read this first)
 
 The rebuild described below has happened. Gates 1 (story), 2 (visual style) and 3 (screen vs voice) are approved; the gate pages live in Vipul's private Notion knowledge base, not in this repo.

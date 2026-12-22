@@ -22,171 +22,6 @@
   height: 14px;
 }
 
-/* 04 problem */
-.p27 #the-problem .old {
-  left: 664px;
-  top: 64px;
-  width: 560px;
-}
-
-/* 05 conflict */
-.p27 #the-conflict .my {
-  position: absolute;
-  left: 66px;
-  top: 404px;
-  font-size: 1.75rem;
-  font-weight: 450;
-  color: var(--muted);
-  letter-spacing: -0.01em;
-}
-.p27 #the-conflict .list {
-  position: absolute;
-  left: 700px;
-  right: 64px;
-  top: 64px;
-  height: 600px;
-}
-.p27 #the-conflict .row {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 0;
-  height: 74px;
-  display: flex;
-  align-items: center;
-  font-size: 2.0625rem;
-  font-weight: 450;
-  letter-spacing: -0.012em;
-  transition: transform 1s var(--spring);
-}
-.p27 #the-conflict .row::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 0;
-  height: 1.5px;
-  background: var(--hair);
-  transform-origin: 0 50%;
-}
-.p27 #the-conflict.is-play .row::before {
-  animation: 0.9s var(--wipe) both p27-wipe;
-}
-.p27 #the-conflict .row .d {
-  width: 0;
-  height: 14px;
-  border-radius: 50%;
-  margin-right: 0;
-  transition: width 0.5s var(--spring), margin 0.5s var(--spring);
-}
-.p27 #the-conflict .is-grouped .row .d {
-  width: 14px;
-  margin-right: 18px;
-}
-.p27 #the-conflict .row[data-c="sav"] .d {
-  background: var(--sav);
-}
-.p27 #the-conflict .row[data-c="inv"] .d {
-  background: var(--inv);
-}
-.p27 #the-conflict .row[data-c="ret"] .d {
-  background: var(--ret);
-}
-.p27 #the-conflict .grp {
-  position: absolute;
-  left: 0;
-  top: 0;
-  font-size: 1.1875rem;
-  font-weight: 500;
-  letter-spacing: 0.01em;
-  color: var(--muted);
-  opacity: 0;
-  transition: opacity 0.5s var(--ease) 0.25s, transform 1s var(--spring);
-}
-.p27 #the-conflict .is-grouped .grp {
-  opacity: 1;
-}
-.p27 #the-conflict .end {
-  position: absolute;
-  left: 0;
-  right: 0;
-  height: 1.5px;
-  background: var(--hair);
-  transition: transform 1s var(--spring);
-}
-
-/* 06 the case: dotted objects in risk colours */
-.p27 #the-case .coin {
-  position: absolute;
-  left: 30px;
-  bottom: 10px;
-  width: 280px;
-  height: 280px;
-  border-radius: 50%;
-  box-shadow: inset 0 -10px 0 rgba(0, 0, 0, 0.06), 0 24px 40px -24px rgba(40, 60, 120, 0.5);
-}
-.p27 #the-case .bars {
-  position: absolute;
-  left: 10px;
-  right: 30px;
-  bottom: 10px;
-  height: 300px;
-  display: flex;
-  align-items: flex-end;
-  gap: 14px;
-}
-.p27 #the-case .bars i {
-  flex: 1;
-  height: calc(var(--h) * 1%);
-  border-radius: 18px;
-  transform-origin: 50% 100%;
-}
-.p27 #the-case.is-play .bars i {
-  animation-name: p27-growup;
-}
-@keyframes p27-growup {
-  from {
-    transform: scaleY(0);
-  }
-}
-.p27 #the-case .arch {
-  position: absolute;
-  left: 40px;
-  bottom: 10px;
-  width: 250px;
-  height: 300px;
-  border-radius: 125px 125px 28px 28px;
-}
-
-/* 09 final */
-.p27 #winning-the-room .final {
-  left: 64px;
-  top: 96px;
-  width: 1152px;
-  border-radius: 32px;
-}
-
-/* 11 swatches */
-.p27 #one-rule .swatches {
-  position: absolute;
-  left: 64px;
-  right: 64px;
-  top: 300px;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
-}
-.p27 #one-rule .chip {
-  height: 280px;
-  border-radius: 40px;
-  corner-shape: squircle;
-  box-shadow: 0 30px 50px -30px rgba(40, 30, 90, 0.4);
-}
-.p27 #one-rule .lab {
-  margin-top: 18px;
-  color: var(--ink);
-}
-
 /* 12 complexity */
 .p27 #the-complexity .big {
   position: absolute;
@@ -757,35 +592,6 @@
   bottom: 40px;
 }
 
-/* 10 tested */
-.p27 #tested .t-l {
-  position: absolute;
-  left: 64px;
-  top: 230px;
-  width: 300px;
-}
-.p27 #tested .t-l li {
-  color: var(--ink);
-}
-.p27 #tested.st-1 .t-l li:first-child {
-  color: var(--faint);
-}
-.p27 #tested .t-f {
-  left: 420px;
-  top: 200px;
-  width: 796px;
-  border-radius: 32px;
-}
-.p27 #tested .t-b {
-  position: absolute;
-  inset: 0;
-  background: #fff;
-  transform: none;
-}
-.p27 #tested .t-b:not(.is-on) {
-  opacity: 0;
-}
-
 /* 16 outcome extras */
 .p27 #the-outcome .o-phone {
   left: 830px;
@@ -909,18 +715,342 @@
   top: 330px;
 }
 .p27 #whats-next .cu-phone {
-  left: 620px;
-  top: 40px;
-  width: 380px;
+  left: 760px;
+  top: 36px;
+  width: 316px;
   border-radius: 44px;
-}
-.p27 #whats-next .cu-brief {
-  left: 700px;
-  top: 300px;
-  width: 520px;
-  border-radius: 34px;
-  box-shadow: 0 50px 90px -40px rgba(40, 30, 90, 0.55);
 }
 .p27 #wealth-hub .mq-d {
   display: contents;
+}
+
+/* ---------- round 3 ---------- */
+
+/* step swap: the first frame leaves when step 1 arrives; tabs follow */
+.p27 .sw-a {
+  transition: opacity 0.6s var(--ease), transform 0.9s var(--spring);
+}
+.p27 .slide.st-1 .sw-a {
+  opacity: 0;
+  transform: translateY(-18px) scale(0.98);
+}
+.p27 .tabs li:first-child,
+.p27 .slide.st-1 .tabs li:nth-child(2) {
+  color: var(--ink);
+}
+.p27 .slide.st-1 .tabs li:first-child {
+  color: var(--faint);
+}
+.p27 .tabs li:first-child::before,
+.p27 .slide.st-1 .tabs li:nth-child(2)::before {
+  width: 12px;
+  margin-right: 14px;
+}
+.p27 .slide.st-1 .tabs li:first-child::before {
+  width: 0;
+  margin-right: 0;
+}
+
+/* 03 wealth hub: side stacks fill the middle band */
+.p27 #wealth-hub .wh-s {
+  position: absolute;
+  top: 198px;
+  width: 270px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.p27 #wealth-hub .wh-l {
+  left: 40px;
+}
+.p27 #wealth-hub .wh-r {
+  right: 40px;
+  width: 250px;
+}
+.p27 #wealth-hub .wh-s .wc {
+  height: auto;
+  margin: 0;
+}
+.p27 #wealth-hub .wh-s .wc img {
+  width: 100%;
+  height: auto;
+}
+.p27 #wealth-hub .wh-r .wc:last-child {
+  height: 128px;
+}
+.p27 #wealth-hub .wh-r .wc:last-child img {
+  height: auto;
+}
+.p27 #wealth-hub.is-play .wh-l {
+  animation: 7s ease-in-out 1.6s infinite alternate p27-float;
+}
+.p27 #wealth-hub.is-play .wh-r {
+  animation: 8s ease-in-out 1.9s infinite alternate-reverse p27-float;
+}
+@keyframes p27-float {
+  to {
+    transform: translateY(-10px);
+  }
+}
+
+/* 04 problem: old web, then old app */
+.p27 #the-problem .pb-l {
+  top: 360px;
+  width: 300px;
+}
+.p27 #the-problem .pb-w {
+  left: 600px;
+  top: 40px;
+  width: 616px;
+  height: 640px;
+  border-radius: 32px;
+}
+.p27 #the-problem .pb-m {
+  left: 760px;
+  top: 34px;
+  width: 300px;
+  border-radius: 44px;
+}
+
+/* 07 structure: three groups, crafted glyphs, products underneath */
+.p27 #the-structure .st-h {
+  position: absolute;
+  left: 64px;
+  top: 52px;
+}
+.p27 #the-structure .cats {
+  position: absolute;
+  left: 64px;
+  right: 64px;
+  top: 168px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.p27 #the-structure .cat {
+  height: 470px;
+  padding: 28px 30px;
+  border-radius: 36px;
+  corner-shape: squircle;
+  background: rgba(255, 255, 255, 0.72);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.03), 0 40px 80px -50px rgba(40, 30, 90, 0.45);
+}
+.p27 #the-structure .tile {
+  width: 132px;
+  height: 132px;
+  border-radius: 34px;
+  corner-shape: squircle;
+  background: var(--c);
+  box-shadow: inset 0 -10px 24px rgba(0, 0, 0, 0.08), inset 0 10px 20px rgba(255, 255, 255, 0.35);
+}
+.p27 #the-structure .cat-sav { --c: var(--sav); }
+.p27 #the-structure .cat-inv { --c: var(--inv); }
+.p27 #the-structure .cat-ret { --c: var(--ret); }
+.p27 #the-structure .gl {
+  width: 132px;
+  height: 132px;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 4.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.p27 #the-structure .cat .h2 {
+  margin-top: 26px;
+  font-size: 2.25rem;
+}
+.p27 #the-structure .subs {
+  margin-top: 18px;
+  list-style: none;
+}
+.p27 #the-structure .subs li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 54px;
+  border-top: 1.5px solid var(--hair);
+  font-size: 1.3125rem;
+  font-weight: 450;
+}
+.p27 #the-structure .subs svg {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: var(--c);
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.p27 #the-structure .st-n {
+  position: absolute;
+  left: 66px;
+  top: 664px;
+}
+/* glyph motion: coins stack, the line draws, the sun rises */
+.p27 #the-structure .gl-sav .cn {
+  fill: var(--c);
+}
+.p27 #the-structure .gl-sav .sh {
+  stroke-width: 3;
+  opacity: 0.6;
+}
+.p27 #the-structure.is-play .gl-sav .cn {
+  animation: 0.9s var(--spring) both p27-coin;
+}
+.p27 #the-structure.is-play .gl-sav .cn3 { animation-delay: 0.7s; }
+.p27 #the-structure.is-play .gl-sav .cn2 { animation-delay: 0.85s; }
+.p27 #the-structure.is-play .gl-sav .cn1 { animation-delay: 1s; }
+@keyframes p27-coin {
+  from {
+    opacity: 0;
+    transform: translateY(-46px);
+  }
+}
+.p27 #the-structure .gl-inv .ar {
+  fill: rgba(255, 255, 255, 0.28);
+  stroke: none;
+}
+.p27 #the-structure .gl-inv .ln {
+  stroke-dasharray: 110;
+}
+.p27 #the-structure .gl-inv .hd {
+  fill: #fff;
+  stroke: none;
+}
+.p27 #the-structure.is-play .gl-inv .ln {
+  animation: 1.3s var(--ease) 0.9s both p27-draw;
+}
+.p27 #the-structure.is-play .gl-inv .ar {
+  animation: 0.8s var(--ease) 1.6s both p27-fadein;
+}
+.p27 #the-structure.is-play .gl-inv .hd {
+  animation: 0.7s var(--spring) 2s both p27-popin;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@keyframes p27-draw {
+  from {
+    stroke-dashoffset: 110;
+  }
+}
+@keyframes p27-fadein {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes p27-popin {
+  from {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+}
+.p27 #the-structure .gl-ret .sun {
+  fill: #fff;
+  stroke: none;
+}
+.p27 #the-structure.is-play .gl-ret .sun {
+  animation: 1.4s var(--spring) 1.1s both p27-sun;
+}
+.p27 #the-structure.is-play .gl-ret .ry {
+  animation: 0.8s var(--ease) 2s both p27-fadein;
+}
+@keyframes p27-sun {
+  from {
+    transform: translateY(30px);
+  }
+}
+
+/* 09 critique: wireframes, one concept at a time */
+.p27 #critique .cr-h {
+  position: absolute;
+  left: 64px;
+  top: 52px;
+  width: 340px;
+}
+.p27 #critique .cr-l {
+  top: 330px;
+}
+.p27 #critique .cr-f {
+  left: 440px;
+  top: 64px;
+  width: 776px;
+  height: 564px;
+  border-radius: 32px;
+}
+
+/* 10 final components */
+.p27 #final-components .hu-h {
+  position: absolute;
+  left: 64px;
+  top: 52px;
+}
+.p27 #final-components .hu-s {
+  position: absolute;
+  left: 66px;
+  top: 128px;
+  width: 300px;
+}
+.p27 #final-components .hu-v {
+  left: 400px;
+  top: 52px;
+  width: 832px;
+  border-radius: 32px;
+}
+
+/* 11 selected direction, then the colour map */
+.p27 #direction .dr-h {
+  position: absolute;
+  left: 64px;
+  top: 52px;
+}
+.p27 #direction .dr-a {
+  left: 64px;
+  top: 176px;
+  width: 1152px;
+  border-radius: 32px;
+}
+.p27 #direction .dr-b {
+  left: 64px;
+  top: 150px;
+  width: 1152px;
+  height: 540px;
+  border-radius: 32px;
+  background: #e9e9ec;
+}
+.p27 #direction .dr-b img {
+  height: 100%;
+  width: auto;
+  margin: 0 auto;
+}
+
+/* 16 test: numbers left, the Maze report right */
+.p27 #the-test .mz {
+  right: auto;
+  width: 520px;
+}
+.p27 #the-test .num {
+  font-size: 6.5rem;
+}
+.p27 #the-test .lab {
+  top: 44px;
+  font-size: 1.75rem;
+}
+.p27 #the-test .mz2 {
+  top: 300px;
+}
+.p27 #the-test .mz-r {
+  left: 640px;
+  top: 120px;
+  width: 576px;
+  border-radius: 28px;
+}
+.p27 #wealth-hub .mq {
+  height: 150px;
+}
+.p27 #wealth-hub .mq-top {
+  top: 26px;
+}
+.p27 #wealth-hub .mq-bot {
+  top: 548px;
 }

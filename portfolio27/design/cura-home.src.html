@@ -1,69 +1,54 @@
 <!doctype html><html><head><meta charset="utf-8"><style>
+/* Wealth Hub app Overview with Cura: same layout, type and components as the shipped Raisin app home */
 @font-face{font-family:J;src:url(../fonts/jost.woff2);font-weight:300 700}
-@font-face{font-family:I;src:url(../fonts/inter.woff2);font-weight:100 900}
 *{box-sizing:border-box;margin:0;padding:0}
-body{width:390px;height:800px;overflow:hidden;font-family:J;color:#0d1b3e;-webkit-font-smoothing:antialiased;
- background:linear-gradient(180deg,#dcebfb 0%,#eaf3fc 30%,#f4f6f9 52%,#f4f5f8 100%)}
-.top{display:flex;align-items:center;padding:16px 20px 0}
-.top h1{font-weight:400;font-size:24px;letter-spacing:-.01em;flex:1}
-.ic{width:34px;height:34px;display:grid;place-items:center;margin-left:8px;position:relative}
-.ic svg{width:22px;height:22px;stroke:#0d1b3e;fill:none;stroke-width:1.7}
-.av{width:36px;height:36px;border-radius:50%;background:#b9d8fb;display:grid;place-items:center;font-size:15px;margin-left:10px;color:#1f4f8f}
-.hello{text-align:center;margin-top:26px;font-size:15px;color:#4d5a75}
-.tot{text-align:center;font-size:42px;font-weight:400;letter-spacing:-.02em;margin-top:4px}
-.sub{text-align:center;font-size:14px;color:#2f8a4d;margin-top:2px;font-family:I;font-weight:500;letter-spacing:-.01em}
-.card{background:#fff;border-radius:22px;margin:0 16px;box-shadow:0 1px 0 rgba(13,27,62,.04)}
-.cura{margin-top:22px;padding:18px 18px 16px;position:relative;overflow:hidden;background:linear-gradient(160deg,#fff 55%,#eef5ff)}
-.cura .h{display:flex;align-items:center;gap:12px}
-.orb{width:44px;height:44px;border-radius:50%;flex:none;background:radial-gradient(circle at 34% 30%,#fff 0,#cfe6ff 14%,#77b4f5 42%,#2f6fd6 75%,#1b3f8f 100%);box-shadow:0 8px 18px -6px rgba(47,111,214,.6)}
-.cura .t{font-size:16px;font-weight:500}.cura .k{font-size:12.5px;color:#6b7690}
-.live{margin-left:auto;font-size:11.5px;font-weight:500;color:#2f8a4d;background:#e7f5ec;border-radius:999px;padding:4px 9px}
-.cura p.m{margin-top:12px;font-size:15px;line-height:1.42;color:#1d2b4d}
-.cura p.m b{font-weight:600}
-.btns{display:flex;gap:8px;margin-top:14px}
-.btn{flex:1;text-align:center;border-radius:999px;padding:10px 0;font-size:14px;font-weight:500}
-.p{background:#1f6fe0;color:#fff}.s{background:#eef2f8;color:#1d2b4d}
-.sec{display:flex;align-items:baseline;margin:22px 20px 10px}.sec h2{font-size:18px;font-weight:500;flex:1}.sec a{font-size:14px;color:#1f6fe0}
-.dom{display:flex;padding:16px 8px}
-.d{flex:1;text-align:center}
-.d svg{width:64px;height:64px}
-.d .n{font-size:14px;font-weight:500;margin-top:6px}.d .v{font-size:12px;color:#6b7690;font-family:I}
-.row{display:flex;align-items:center;gap:12px;padding:14px 16px}
-.row+.row{border-top:1px solid #eef1f5}
-.sq{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;flex:none}
-.sq svg{width:20px;height:20px;fill:none;stroke-width:1.8}
-.row .a{flex:1}.row .a b{display:block;font-weight:500;font-size:15px}.row .a span{font-size:12.5px;color:#6b7690}
-.row .z{font-family:I;font-size:13.5px;font-weight:600;letter-spacing:-.01em;text-align:right}.row .z span{display:block;font-weight:500;color:#2f8a4d;font-size:12px}
-.nav{position:absolute;left:12px;right:12px;bottom:14px;height:68px;border-radius:34px;background:#fff;box-shadow:0 10px 30px -12px rgba(13,27,62,.25);display:flex;align-items:center}
-.nav div{flex:1;text-align:center;font-size:12px;color:#4d5a75}.nav div svg{display:block;margin:0 auto 3px;width:22px;height:22px;fill:none;stroke:#4d5a75;stroke-width:1.7}
-.nav .on{color:#1f6fe0}.nav .on svg{stroke:#1f6fe0}
-.nav .co .orb{width:24px;height:24px;margin:0 auto 3px;box-shadow:none}
+body{width:390px;height:800px;overflow:hidden;font-family:J;color:#0d1b3e;-webkit-font-smoothing:antialiased;position:relative;
+ background:linear-gradient(180deg,#d9eafc 0%,#e7f1fc 22%,#f3f4f6 44%,#f3f3f3 100%)}
+.top{display:flex;align-items:center;padding:14px 20px 0}
+.top h1{font-weight:400;font-size:26px;letter-spacing:-.01em;flex:1}
+.ic{width:36px;height:36px;display:grid;place-items:center;margin-left:14px}
+.ic svg{width:23px;height:23px;stroke:#0d1b3e;fill:none;stroke-width:1.8}
+.av{width:38px;height:38px;border-radius:50%;background:#b9d8fb;display:grid;place-items:center;font-size:16px;margin-left:14px;color:#0d1b3e}
+.tw{text-align:center;margin-top:52px;font-size:15px;color:#3d4a66}
+.tot{text-align:center;font-size:46px;font-weight:400;letter-spacing:-.03em;margin-top:2px}
+.card{background:#fff;border-radius:22px;margin:0 10px}
+.cura{margin-top:44px;padding:18px 18px 18px}
+.cura .h{display:flex;align-items:center;gap:10px}
+.orb{width:30px;height:30px;border-radius:50%;flex:none;background:radial-gradient(circle at 34% 30%,#fff 0,#d7ebff 14%,#7fb9f6 44%,#2f6fd6 78%,#1b3f8f 100%)}
+.cura .t{font-size:17px;font-weight:500;flex:1}
+.cura .k{font-size:13px;color:#6b7690}
+.cura p.m{margin-top:12px;font-size:16px;line-height:1.4;color:#0d1b3e}
+.cura .a{display:inline-block;margin-top:12px;font-size:16px;color:#2a77c9;font-weight:500}
+.sec{display:flex;align-items:baseline;margin:26px 20px 12px}.sec h2{font-size:20px;font-weight:500;flex:1}.sec a{font-size:17px;color:#2a77c9}
+.two{display:flex;gap:10px;margin:0 10px}
+.sm{flex:1;background:#fff;border-radius:22px;padding:16px 16px 18px;position:relative}
+.sm svg{width:46px;height:46px}
+.sm .p{position:absolute;right:18px;top:16px;font-size:16px;color:#3d4a66}
+.sm .n{margin-top:14px;font-size:16px;color:#3d4a66}
+.sm .v{font-size:16px;font-weight:600}
+.nav{position:absolute;left:10px;right:10px;bottom:10px;height:72px;border-radius:36px;background:#fff;border:1px solid #d9dce3;display:flex;align-items:center}
+.nav div{flex:1;text-align:center;font-size:13px;color:#3d4a66}.nav div svg{display:block;margin:0 auto 4px;width:22px;height:22px;fill:none;stroke:#0d1b3e;stroke-width:1.7}
+.nav .on{color:#2a77c9}.nav .on svg{fill:#2a77c9;stroke:#2a77c9}
+.nav .co .orb{width:22px;height:22px;margin:0 auto 4px}
 </style></head><body>
 <div class="top"><h1>Overview</h1>
- <div class="ic"><svg viewBox="0 0 24 24"><path d="M3 6h18v12H3z"/><path d="m3 7 9 6 9-6"/></svg></div>
+ <div class="ic"><svg viewBox="0 0 24 24"><path d="M3 9l9-5 9 5v10H3z"/><path d="m3 9 9 6 9-6"/></svg></div>
  <div class="ic"><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></div>
  <div class="av">EL</div></div>
-<p class="hello">Good morning, Elena</p>
+<p class="tw">Total Wealth</p>
 <p class="tot">€ 2,500,000.00</p>
-<p class="sub">+€ 108,750.00 accrued yield this year</p>
-<div class="card cura"><div class="h"><div class="orb"></div><div><p class="t">Cura · Morning briefing</p><p class="k">Your wealth architect</p></div><span class="live">Ready</span></div>
- <p class="m">Your liquidity is covered for the next 12 months. I've prepared a <b>€1.5M deposit ladder</b> across five banks — ready for your review.</p>
- <div class="btns"><div class="btn p">Review plan</div><div class="btn s">Ask Cura</div></div></div>
-<div class="sec"><h2>Life domains</h2><a>Details</a></div>
-<div class="card dom">
- <div class="d"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" stroke="#e4e7ed" stroke-width="7" fill="none"/><circle cx="32" cy="32" r="26" stroke="#61aeff" stroke-width="7" fill="none" stroke-linecap="round" stroke-dasharray="124 200" transform="rotate(-90 32 32)"/></svg><p class="n">Liquidity</p><p class="v">76%</p></div>
- <div class="d"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" stroke="#e4e7ed" stroke-width="7" fill="none"/><circle cx="32" cy="32" r="26" stroke="#fec16a" stroke-width="7" fill="none" stroke-linecap="round" stroke-dasharray="98 200" transform="rotate(-90 32 32)"/></svg><p class="n">Growth</p><p class="v">60%</p></div>
- <div class="d"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" stroke="#e4e7ed" stroke-width="7" fill="none"/><circle cx="32" cy="32" r="26" stroke="#74bb6c" stroke-width="7" fill="none" stroke-linecap="round" stroke-dasharray="147 200" transform="rotate(-90 32 32)"/></svg><p class="n">Safety</p><p class="v">90%</p></div>
-</div>
-<div class="sec"><h2>Plan steps</h2><a>See all</a></div>
-<div class="card">
- <div class="row"><div class="sq" style="background:#e8f2ff"><svg viewBox="0 0 24 24" stroke="#1f6fe0"><path d="M4 18h16M6 14h3v4H6zM11 10h3v8h-3zM16 6h3v12h-3z"/></svg></div><div class="a"><b>Liquidity ladder</b><span>5 rungs · 12 months</span></div><div class="z">€ 1,500,000<span>3.95% p.a.</span></div></div>
- <div class="row"><div class="sq" style="background:#fff4e0"><svg viewBox="0 0 24 24" stroke="#d58a12"><path d="M4 16l5-5 4 4 7-7"/><path d="M15 8h5v5"/></svg></div><div class="a"><b>Growth flywheel</b><span>ETF savings plan</span></div><div class="z">€ 650,000<span>Planned</span></div></div>
+<div class="card cura"><div class="h"><div class="orb"></div><p class="t">Cura</p><span class="k">Morning briefing</span></div>
+ <p class="m">Your next 12 months are covered. A deposit ladder across five banks is ready for your review.</p>
+ <span class="a">Review plan ›</span></div>
+<div class="sec"><h2>Life domains</h2><a>See more</a></div>
+<div class="two">
+ <div class="sm"><svg viewBox="0 0 46 46"><circle cx="23" cy="23" r="18" stroke="#e4e7ed" stroke-width="5" fill="none"/><circle cx="23" cy="23" r="18" stroke="#61aeff" stroke-width="5" fill="none" stroke-dasharray="86 113" transform="rotate(-90 23 23)"/></svg><span class="p">76%</span><p class="n">Liquidity</p><p class="v">Covered</p></div>
+ <div class="sm"><svg viewBox="0 0 46 46"><circle cx="23" cy="23" r="18" stroke="#e4e7ed" stroke-width="5" fill="none"/><circle cx="23" cy="23" r="18" stroke="#fec16a" stroke-width="5" fill="none" stroke-dasharray="68 113" transform="rotate(-90 23 23)"/></svg><span class="p">60%</span><p class="n">Growth</p><p class="v">On plan</p></div>
 </div>
 <div class="nav">
- <div class="on"><svg viewBox="0 0 24 24"><path d="M4 11l8-6 8 6v8H4z"/></svg>Overview</div>
- <div><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/></svg>Portfolio</div>
+ <div class="on"><svg viewBox="0 0 24 24"><path d="M4 11l8-6 8 6v9H4z"/></svg>Overview</div>
+ <div><svg viewBox="0 0 24 24" stroke-dasharray="3 2"><circle cx="12" cy="12" r="8"/></svg>Portfolio</div>
  <div class="co"><div class="orb"></div>Cura</div>
- <div><svg viewBox="0 0 24 24"><path d="M4 7h16v12H4z"/><path d="M4 7l2-3h12l2 3"/></svg>Wallet</div>
+ <div><svg viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="12" rx="3"/><path d="M6 7l1-2h10l1 2"/></svg>Wallet</div>
 </div>
 </body></html>

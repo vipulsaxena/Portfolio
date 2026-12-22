@@ -48,38 +48,38 @@ test.describe("navigation", () => {
   test("29 slides in the approved order, with talk budgets summing to about 39 minutes", async ({ page }) => {
     await open(page);
     const s = await page.evaluate(() => P27.getSlides().map((x) => [x.id, x.budget]));
-    expect(s.length).toBe(29);
+    expect(s.length).toBe(26);
     expect(s[0][0]).toBe("hello");
     expect(s[1][0]).toBe("raisin");
-    expect(s[6][0]).toBe("the-conflict");
-    expect(s[17][0]).toBe("home");
-    expect(s[28][0]).toBe("for-you");
+    expect(s[6][0]).toBe("the-structure");
+    expect(s[14][0]).toBe("home");
+    expect(s[25][0]).toBe("for-you");
     const min = s.reduce((a, x) => a + x[1], 0) / 60;
     expect(min).toBeGreaterThan(36);
     expect(min).toBeLessThan(41);
   });
 
   test("arrows reveal steps, then move on; back returns; hash tracks", async ({ page }) => {
-    await open(page, "#/the-conflict");
-    await expect(page.locator("#the-conflict .my")).not.toHaveClass(/is-on/);
+    await open(page, "#/the-problem");
+    await expect(page.locator("#the-problem .pb-m")).not.toHaveClass(/is-on/);
     await page.keyboard.press("ArrowRight");
     expect((await st(page)).step).toBe(1);
-    await expect(page.locator("#the-conflict .list")).toHaveClass(/is-grouped/);
-    await expect(page.locator("#the-conflict .my")).toHaveClass(/is-on/);
-    expect(page.url()).toContain("#/the-conflict/1");
+    await expect(page.locator("#the-problem")).toHaveClass(/st-1/);
+    await expect(page.locator("#the-problem .pb-m")).toHaveClass(/is-on/);
+    expect(page.url()).toContain("#/the-problem/1");
     await page.keyboard.press("ArrowRight");
-    expect((await st(page)).id).toBe("the-case");
+    expect((await st(page)).id).toBe("key-jobs");
     await page.keyboard.press("ArrowLeft");
-    expect(await st(page)).toMatchObject({ id: "the-conflict", step: 1 });
+    expect(await st(page)).toMatchObject({ id: "the-problem", step: 1 });
     await page.keyboard.press("ArrowLeft");
     expect((await st(page)).step).toBe(0);
-    await expect(page.locator("#the-conflict .list")).not.toHaveClass(/is-grouped/);
+    await expect(page.locator("#the-problem")).not.toHaveClass(/st-1/);
   });
 
   test("deep links: #/id/step and #n; Home and End", async ({ page }) => {
     await open(page, "#/before-after/1");
     expect(await st(page)).toMatchObject({ id: "before-after", step: 1 });
-    await page.evaluate(() => (location.hash = "#18"));
+    await page.evaluate(() => (location.hash = "#15"));
     await expect.poll(async () => (await st(page)).id).toBe("home");
     await page.keyboard.press("End");
     expect((await st(page)).id).toBe("for-you");
@@ -96,10 +96,10 @@ test.describe("navigation", () => {
 
 test.describe("presenter", () => {
   test("N notes, T timer, G jump, ? help, Esc", async ({ page }) => {
-    await open(page, "#/the-conflict");
+    await open(page, "#/the-problem");
     await page.keyboard.press("n");
     await expect(page.locator("#p27-notes")).toBeVisible();
-    await expect(page.locator("#p27-notes")).toContainText("Head of Product");
+    await expect(page.locator("#p27-notes")).toContainText("twelve customer markets");
     await page.keyboard.press("n");
     await expect(page.locator("#p27-notes")).toBeHidden();
     await page.keyboard.press("t");
@@ -108,14 +108,14 @@ test.describe("presenter", () => {
     await page.keyboard.press("g");
     await expect(page.locator("#p27-jump")).toBeVisible();
     await page.keyboard.press("ArrowRight");
-    expect((await st(page)).id, "nav paused while a modal is open").toBe("the-conflict");
+    expect((await st(page)).id, "nav paused while a modal is open").toBe("the-problem");
     await page.keyboard.press("Escape");
     await expect(page.locator("#p27-jump")).toBeHidden();
     await page.keyboard.press("?");
     await expect(page.locator("#p27-help")).toBeVisible();
     await page.keyboard.press("Escape");
     await page.keyboard.press("g");
-    await page.locator(".jump__item").nth(24).click();
+    await page.locator(".jump__item").nth(23).click();
     expect((await st(page)).id).toBe("the-team");
   });
 
@@ -173,8 +173,8 @@ test.describe("content rules", () => {
     await open(page);
     const n = (await st(page)).total;
     const bad = [];
-    /* Allowed: intro coverflow, Raisin mockup photos, the Wealth Hub component carousel, before/after, and a UI with its lifted component. */
-    const allow = new Set(["hello", "raisin", "wealth-hub", "before-after", "home", "the-outcome", "whats-next"]);
+    /* Allowed: intro coverflow, Raisin mockup photos, the Wealth Hub component wall, before/after, a UI with its lifted component, and the Maze numbers beside their report. */
+    const allow = new Set(["hello", "raisin", "wealth-hub", "before-after", "home", "the-outcome", "the-test"]);
     for (let i = 0; i < n; i++) {
       await page.evaluate((i) => P27.go(i, 99), i);
       const r = await page.evaluate(() => {
@@ -262,9 +262,9 @@ test.describe("accessibility basics", () => {
   test("one h1 once unlocked; inactive slides are inert; live region announces", async ({ page }) => {
     await open(page);
     expect(await page.locator("h1").count()).toBe(1);
-    expect(await page.locator(".slide[inert]").count()).toBe(28);
+    expect(await page.locator(".slide[inert]").count()).toBe(25);
     await page.keyboard.press("End");
-    await expect(page.locator("#p27-live")).toContainText("Slide 29 of 29");
+    await expect(page.locator("#p27-live")).toContainText("Slide 26 of 26");
   });
 });
 
