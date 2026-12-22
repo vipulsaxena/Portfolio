@@ -103,6 +103,10 @@ html:has(.p27) {
 }
 .p27 .stage[data-tone="lav"] .t-lav,
 .p27 .stage[data-tone="peach"] .t-peach,
+.p27 .tones .t-paper {
+  background: #f5f5f7;
+}
+.p27 .stage[data-tone="paper"] .t-paper,
 .p27 .stage[data-tone="mist"] .t-mist {
   opacity: 1;
 }

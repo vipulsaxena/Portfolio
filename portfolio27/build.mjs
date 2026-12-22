@@ -10,7 +10,7 @@
  * Inputs
  *   src/shell.html          head, gate, stage, chrome, presenter containers. <!--SLIDES--> marks the injection point
  *                           inside <main id="deck">. {{V_CSS}} {{V_JS}} {{V_FACTS}} become ?v=<sha256 first 8>.
- *   src/slides/NN-*.html    one <section class="slide" ...> per file, sorted by filename. data-tone=lav|peach|mist.
+ *   src/slides/NN-*.html    one <section class="slide" ...> per file, sorted by filename. data-tone=lav|peach|mist|paper.
  *                           Visible placeholders use class="ph" ("To add: ..."); the build lists the slides that still have one.
  *   src/css/*.css           sorted. 00-15 shell (tokens..audit), 2x interactions, 3x presenter.
  *   src/js/*.js             sorted. 00-15 shell, 2x interactions, 3x presenter. No nested template literals.
