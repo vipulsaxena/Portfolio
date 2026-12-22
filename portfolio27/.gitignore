@@ -10,3 +10,6 @@ qa/.deck-text.md
 qa/.probe.mjs
 
 .DS_Store
+
+# Private notes (interview feedback). Never commit: the repo is public.
+knowledge/private/
