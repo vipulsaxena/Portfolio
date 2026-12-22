@@ -4,7 +4,7 @@ Private, gated portfolio presentation for `/portfolio27/`.
 
 ## Start here
 
-Read [`CONTINUATION.md`](./CONTINUATION.md) before changing anything. It is the portable handoff for the next agent: the user’s goals, what was built, what was verified, the facts still missing, and the later creative-direction pivot.
+The handoff context (goals, decisions, facts still missing) lives in the private Portfolio27 Notion knowledge base, not in this public repo.
 
 ## Local preview
 

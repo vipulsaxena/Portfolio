@@ -13,3 +13,6 @@ qa/.probe.mjs
 
 # Private notes (interview feedback). Never commit: the repo is public.
 knowledge/private/
+
+# Handoff notes live in Notion, never in this public repo.
+CONTINUATION.md
