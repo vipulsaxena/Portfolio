@@ -1,0 +1,354 @@
+/* Kit: the locked slide vocabulary. Every slide is built from these; 20-slides.css only positions. */
+
+/* ---------- type ---------- */
+.p27 .serif {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-variation-settings: "opsz" 60;
+  letter-spacing: -0.012em;
+}
+.p27 .hl {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 4.25rem;
+  line-height: 1.06;
+  letter-spacing: -0.014em;
+  font-variation-settings: "opsz" 60;
+  text-wrap: balance;
+}
+.p27 .hl--xl {
+  font-size: 5.75rem;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+}
+.p27 .hl--m {
+  font-size: 3.5rem;
+}
+.p27 .h2 {
+  font-size: 2.75rem;
+  font-weight: 450;
+  line-height: 1.08;
+  letter-spacing: -0.018em;
+  text-wrap: balance;
+}
+.p27 .lab {
+  font-size: 1.75rem;
+  font-weight: 450;
+  letter-spacing: -0.01em;
+  color: var(--muted);
+}
+.p27 .small {
+  font-size: 1.1875rem;
+  font-weight: 500;
+  color: var(--muted);
+  letter-spacing: 0.005em;
+}
+.p27 .num {
+  font-family: var(--num);
+  font-feature-settings: "tnum";
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 0.9;
+}
+.p27 .jnum {
+  font-family: var(--font);
+  font-feature-settings: "tnum";
+  font-weight: 500;
+  letter-spacing: -0.05em;
+  line-height: 0.88;
+}
+
+/* ---------- entrance motion: [data-in] runs when the slide plays; --t is a delay in ms ---------- */
+.p27 .is-play [data-in] {
+  animation: 0.9s var(--spring) calc(var(--t, 0) * 1ms) both p27-rise;
+}
+.p27 .is-play [data-in="fade"] {
+  animation: 0.8s var(--ease) calc(var(--t, 0) * 1ms) both p27-fade;
+}
+.p27 .is-play [data-in="pop"] {
+  animation: 0.8s var(--spring) calc(var(--t, 0) * 1ms) both p27-pop;
+}
+.p27 .is-play [data-in="hero"] {
+  animation: 1.25s var(--spring) calc(var(--t, 0) * 1ms) both p27-hero;
+}
+.p27 .is-play [data-in="wipe"] {
+  animation: 0.9s var(--wipe) calc(var(--t, 0) * 1ms) both p27-wipe;
+  transform-origin: 0 50%;
+}
+.p27 .is-play [data-in="grow"] {
+  animation: 1s var(--wipe) calc(var(--t, 0) * 1ms) both p27-grow;
+  transform-origin: 50% 0;
+}
+.p27 .is-play [data-in="drop"] {
+  animation: 0.8s var(--spring) calc(var(--t, 0) * 1ms) both p27-drop;
+}
+@keyframes p27-rise {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+}
+@keyframes p27-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes p27-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+@keyframes p27-hero {
+  from {
+    transform: translateY(760px);
+  }
+}
+@keyframes p27-wipe {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes p27-grow {
+  from {
+    transform: scaleY(0);
+  }
+}
+@keyframes p27-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-22px);
+  }
+}
+
+/* ---------- steps: hidden until the presenter clicks ---------- */
+.p27 [data-step] {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.6s var(--ease), transform 0.9s var(--spring);
+}
+.p27 [data-step].is-on {
+  opacity: 1;
+  transform: none;
+  transition-delay: calc(var(--t, 0) * 1ms);
+}
+
+/* ---------- layout primitives ---------- */
+.p27 .abs {
+  position: absolute;
+}
+.p27 .hair {
+  height: 1.5px;
+  background: var(--hair);
+}
+.p27 .cols {
+  position: absolute;
+  inset: 0;
+}
+.p27 .col {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 426px;
+}
+.p27 .col::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: -10px;
+  bottom: -10px;
+  width: 1.5px;
+  background: var(--hair);
+  transform-origin: 50% 0;
+}
+.p27 .is-play .col::before {
+  animation: 1s var(--wipe) both p27-grow;
+}
+.p27 .is-play .col:nth-child(2)::before {
+  animation-delay: 0.1s;
+}
+.p27 .is-play .col:nth-child(3)::before {
+  animation-delay: 0.2s;
+}
+.p27 .col:nth-child(1) {
+  left: 20px;
+}
+.p27 .col:nth-child(2) {
+  left: 446px;
+}
+.p27 .col:nth-child(3) {
+  left: 872px;
+}
+.p27 .col > .h2 {
+  position: absolute;
+  left: 40px;
+  top: 44px;
+  width: 340px;
+}
+.p27 .col > .obj {
+  position: absolute;
+  left: 40px;
+  right: 30px;
+  bottom: 56px;
+  height: 330px;
+}
+
+/* Statement slides: one serif line, centred low-left like a keynote title card. */
+.p27 .statement {
+  position: absolute;
+  left: 80px;
+  right: 120px;
+  bottom: 110px;
+}
+.p27 .statement .rule {
+  width: 120px;
+  margin-bottom: 36px;
+  transform-origin: 0 50%;
+}
+
+/* ---------- UI heroes: bare screens, no device frame, bleeding off the canvas ---------- */
+.p27 .ui {
+  position: absolute;
+  overflow: hidden;
+  border-radius: 40px;
+  corner-shape: squircle;
+  background: #fff;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.03), 0 40px 90px -40px rgba(40, 30, 90, 0.45);
+}
+.p27 .ui img,
+.p27 .ui video {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.p27 .ui--cover img,
+.p27 .ui--cover video {
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+.p27 .tone-peach .ui {
+  box-shadow: 0 40px 90px -40px rgba(90, 40, 15, 0.45);
+}
+
+/* Frosted magnifier bar (component lifted out of the UI). */
+.p27 .mag {
+  position: absolute;
+  display: flex;
+  border-radius: 52px;
+  corner-shape: squircle;
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(30px) saturate(1.4);
+  backdrop-filter: blur(34px) saturate(1.3);
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.75), 0 30px 70px -30px rgba(90, 40, 15, 0.35);
+  transform-origin: 0 0;
+}
+
+/* ---------- rings (segments drawn by 20-motion.js) ---------- */
+.p27 .ring {
+  display: block;
+  overflow: visible;
+}
+.p27 .ring circle {
+  fill: none;
+  stroke-width: 15;
+  stroke-linecap: round;
+}
+.p27 .ring .trk {
+  stroke: var(--track);
+}
+
+/* ---------- dotted fills ---------- */
+.p27 .dot {
+  background-color: var(--c, var(--sav));
+  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.4) 0.9px, transparent 1.3px);
+  background-size: 4px 4px;
+}
+
+/* ---------- tick ruler ---------- */
+.p27 .ruler {
+  position: absolute;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  height: 64px;
+}
+.p27 .ruler > i {
+  position: relative;
+  font-style: normal;
+  width: 1.5px;
+  height: 22px;
+  background: var(--ink);
+  opacity: 0.3;
+  transition: height 0.45s var(--spring), opacity 0.3s var(--ease);
+}
+.p27 .ruler > i.is-on {
+  height: 40px;
+  opacity: 1;
+}
+.p27 .ruler > i.is-head {
+  height: 62px;
+}
+.p27 .ruler > i > b {
+  position: absolute;
+  left: -2px;
+  top: 74px;
+  white-space: nowrap;
+  font-size: 1.375rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  opacity: 0;
+  transform: translateY(-14px);
+  transition: opacity 0.4s var(--ease), transform 0.8s var(--spring);
+}
+.p27 .ruler > i.is-on > b {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- placeholder: visible until Vipul supplies the item ---------- */
+.p27 .ph {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 16px 8px 12px;
+  border: 1.5px dashed rgba(28, 26, 39, 0.4);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.5);
+  font-family: var(--font);
+  font-size: 1.0625rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1.2;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.p27 .ph::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #e0565b;
+}
+.p27 .ph-box {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px dashed rgba(28, 26, 39, 0.28);
+  border-radius: 36px;
+  background: rgba(255, 255, 255, 0.35);
+}
+
+/* Small pill label on a hero (e.g. "Design vision"). */
+.p27 .pill {
+  display: inline-block;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+  font-size: 1.1875rem;
+  font-weight: 500;
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.7);
+}

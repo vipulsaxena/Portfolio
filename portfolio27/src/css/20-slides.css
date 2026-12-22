@@ -1,0 +1,677 @@
+/* Slide layouts. Positions only; the vocabulary lives in 10-kit.css. Canvas is 1280 x 720. */
+
+.p27 .hl-left {
+  position: absolute;
+  left: 64px;
+  top: 64px;
+  width: 560px;
+}
+.p27 .hl-top {
+  position: absolute;
+  left: 64px;
+  top: 56px;
+  width: 1100px;
+}
+.p27 .ph--big {
+  padding: 16px 30px 16px 22px;
+  font-size: 2rem;
+  white-space: normal;
+}
+.p27 .ph--big::before {
+  width: 14px;
+  height: 14px;
+}
+
+/* 01 hello */
+.p27 #hello .portrait {
+  left: 772px;
+  top: 64px;
+  width: 444px;
+  height: 592px;
+  border-radius: 44px;
+}
+.p27 #hello .name {
+  position: absolute;
+  left: 64px;
+  bottom: 72px;
+}
+
+/* 02 twelve years */
+.p27 #twelve-years .years {
+  left: 56px;
+  top: 40px;
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+}
+.p27 #twelve-years .big {
+  font-size: 18.75rem;
+}
+.p27 #twelve-years .lab {
+  font-size: 2.75rem;
+}
+.p27 #twelve-years .r2 {
+  left: 72px;
+  width: 1060px;
+  top: 470px;
+}
+.p27 #twelve-years .r2-base {
+  left: 72px;
+  width: 1062px;
+  top: 469px;
+  transform-origin: 0 50%;
+}
+
+/* 03 outside */
+.p27 #outside-work .photo {
+  position: absolute;
+  inset: 20px 10px 0 0;
+}
+
+/* 04 problem */
+.p27 #the-problem .old {
+  left: 664px;
+  top: 64px;
+  width: 560px;
+}
+
+/* 05 conflict */
+.p27 #the-conflict .my {
+  position: absolute;
+  left: 66px;
+  top: 404px;
+  font-size: 1.75rem;
+  font-weight: 450;
+  color: var(--muted);
+  letter-spacing: -0.01em;
+}
+.p27 #the-conflict .list {
+  position: absolute;
+  left: 700px;
+  right: 64px;
+  top: 64px;
+  height: 600px;
+}
+.p27 #the-conflict .row {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 74px;
+  display: flex;
+  align-items: center;
+  font-size: 2.0625rem;
+  font-weight: 450;
+  letter-spacing: -0.012em;
+  transition: transform 1s var(--spring);
+}
+.p27 #the-conflict .row::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 1.5px;
+  background: var(--hair);
+  transform-origin: 0 50%;
+}
+.p27 #the-conflict.is-play .row::before {
+  animation: 0.9s var(--wipe) both p27-wipe;
+}
+.p27 #the-conflict .row .d {
+  width: 0;
+  height: 14px;
+  border-radius: 50%;
+  margin-right: 0;
+  transition: width 0.5s var(--spring), margin 0.5s var(--spring);
+}
+.p27 #the-conflict .is-grouped .row .d {
+  width: 14px;
+  margin-right: 18px;
+}
+.p27 #the-conflict .row[data-c="sav"] .d {
+  background: var(--sav);
+}
+.p27 #the-conflict .row[data-c="inv"] .d {
+  background: var(--inv);
+}
+.p27 #the-conflict .row[data-c="ret"] .d {
+  background: var(--ret);
+}
+.p27 #the-conflict .grp {
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-size: 1.1875rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: var(--muted);
+  opacity: 0;
+  transition: opacity 0.5s var(--ease) 0.25s, transform 1s var(--spring);
+}
+.p27 #the-conflict .is-grouped .grp {
+  opacity: 1;
+}
+.p27 #the-conflict .end {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1.5px;
+  background: var(--hair);
+  transition: transform 1s var(--spring);
+}
+
+/* 06 the case: dotted objects in risk colours */
+.p27 #the-case .coin {
+  position: absolute;
+  left: 30px;
+  bottom: 10px;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  box-shadow: inset 0 -10px 0 rgba(0, 0, 0, 0.06), 0 24px 40px -24px rgba(40, 60, 120, 0.5);
+}
+.p27 #the-case .bars {
+  position: absolute;
+  left: 10px;
+  right: 30px;
+  bottom: 10px;
+  height: 300px;
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
+}
+.p27 #the-case .bars i {
+  flex: 1;
+  height: calc(var(--h) * 1%);
+  border-radius: 18px;
+  transform-origin: 50% 100%;
+}
+.p27 #the-case.is-play .bars i {
+  animation-name: p27-growup;
+}
+@keyframes p27-growup {
+  from {
+    transform: scaleY(0);
+  }
+}
+.p27 #the-case .arch {
+  position: absolute;
+  left: 40px;
+  bottom: 10px;
+  width: 250px;
+  height: 300px;
+  border-radius: 125px 125px 28px 28px;
+}
+
+/* 07 range */
+.p27 #the-range .grid6 {
+  position: absolute;
+  left: 56px;
+  top: 64px;
+  display: grid;
+  grid-template-columns: repeat(3, 376px);
+  grid-template-rows: repeat(2, 280px);
+  gap: 24px 20px;
+}
+.p27 #the-range .tile {
+  position: relative;
+  border-radius: 28px;
+}
+.p27 #the-range .tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top left;
+}
+
+/* 08 tested */
+.p27 #tested .pair {
+  top: 286px;
+  width: 560px;
+  border-radius: 32px;
+}
+.p27 #tested .pair.a {
+  left: 64px;
+}
+.p27 #tested .pair.b {
+  left: 656px;
+}
+.p27 #tested .cap {
+  position: absolute;
+  top: 244px;
+}
+.p27 #tested .c-a {
+  left: 68px;
+}
+.p27 #tested .c-b {
+  left: 660px;
+}
+
+/* 09 final */
+.p27 #winning-the-room .final {
+  left: 64px;
+  top: 96px;
+  width: 1152px;
+  border-radius: 32px;
+}
+
+/* 11 swatches */
+.p27 #one-rule .swatches {
+  position: absolute;
+  left: 64px;
+  right: 64px;
+  top: 300px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.p27 #one-rule .chip {
+  height: 280px;
+  border-radius: 40px;
+  corner-shape: squircle;
+  box-shadow: 0 30px 50px -30px rgba(40, 30, 90, 0.4);
+}
+.p27 #one-rule .lab {
+  margin-top: 18px;
+  color: var(--ink);
+}
+
+/* 12 complexity */
+.p27 #the-complexity .big {
+  position: absolute;
+  left: 34px;
+  top: 40px;
+  font-size: 15rem;
+}
+.p27 #the-complexity .cap12 {
+  top: auto;
+  bottom: 72px;
+  width: 340px;
+}
+
+/* 13 before / after */
+.p27 #before-after .cmp {
+  left: 120px;
+  top: 48px;
+  width: 1040px;
+  height: 624px;
+  border-radius: 36px;
+  cursor: ew-resize;
+  touch-action: none;
+  --x: 50;
+}
+.p27 #before-after .cmp img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: auto;
+  user-select: none;
+  -webkit-user-drag: none;
+  pointer-events: none;
+}
+.p27 #before-after .cmp .af {
+  clip-path: inset(0 0 0 calc(var(--x) * 1%));
+}
+.p27 #before-after .cmp .div {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--x) * 1%);
+  width: 3px;
+  margin-left: -1.5px;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgba(28, 26, 39, 0.12), 0 0 30px rgba(28, 26, 39, 0.25);
+}
+.p27 #before-after .cmp .div::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 44px;
+  height: 44px;
+  margin: -22px 0 0 -22px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 8px 24px -8px rgba(28, 26, 39, 0.5);
+}
+.p27 #before-after .pill {
+  position: absolute;
+  top: 22px;
+}
+.p27 #before-after .pill.l {
+  left: 22px;
+}
+.p27 #before-after .pill.r {
+  right: 22px;
+}
+
+/* 14 outcome */
+.p27 #the-outcome .pct {
+  left: 52px;
+  top: 30px;
+}
+.p27 #the-outcome .big {
+  font-size: 20rem;
+}
+.p27 #the-outcome .big small {
+  font-size: 0.42em;
+  letter-spacing: -0.02em;
+  margin-left: 6px;
+}
+.p27 #the-outcome .pct-l {
+  left: 66px;
+  top: 360px;
+  color: var(--ink);
+  font-size: 2.125rem;
+}
+.p27 #the-outcome .r14 {
+  left: 66px;
+  right: 66px;
+  top: 560px;
+}
+
+/* 16 home: UI hero + magnifier lifted from the cards (FLIP from the cards' rect) */
+.p27 #home .phone {
+  left: 420px;
+  top: 10px;
+  width: 440px;
+  border-radius: 44px;
+}
+.p27 #home .home-mag {
+  left: 72px;
+  top: 300px;
+  width: 1136px;
+  height: 236px;
+  opacity: 0;
+}
+.p27 #home.is-play .home-mag {
+  animation: 1.2s var(--spring) 1.4s both p27-lift;
+}
+.p27 #home:not(.is-play) .home-mag {
+  opacity: 1;
+}
+/* k = 440/507; from x = 420 + 20k, y = 10 + 380k, width 475k, scale = 475k / 1136 */
+@keyframes p27-lift {
+  0% {
+    opacity: 0;
+    transform: translate(365.36px, 39.78px) scale(0.3629);
+  }
+  1% {
+    opacity: 0.4;
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+.p27 #home .half {
+  flex: 1;
+  position: relative;
+  padding: 48px 40px 0 186px;
+}
+.p27 #home .half + .half::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 40px;
+  bottom: 40px;
+  width: 1.5px;
+  background: rgba(28, 26, 39, 0.1);
+}
+.p27 #home .ring {
+  position: absolute;
+  left: 44px;
+  top: 50%;
+  width: 118px;
+  height: 118px;
+  margin-top: -59px;
+}
+.p27 #home .lb {
+  font-size: 2.125rem;
+  font-weight: 500;
+  color: var(--faint);
+  letter-spacing: -0.01em;
+}
+.p27 #home .vl {
+  margin-top: 12px;
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  font-family: var(--num);
+  font-feature-settings: "tnum";
+  white-space: nowrap;
+}
+.p27 #home .vl b {
+  font-size: 3rem;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+}
+.p27 #home .vl > span {
+  font-size: 1.75rem;
+  font-weight: 500;
+  color: #9a95a3;
+  letter-spacing: -0.02em;
+}
+
+/* 17 test */
+.p27 #the-test .mz {
+  left: 64px;
+  right: 64px;
+}
+.p27 #the-test .mz1 {
+  top: 56px;
+}
+.p27 #the-test .mz2 {
+  top: 318px;
+}
+.p27 #the-test .num {
+  font-size: 8rem;
+}
+.p27 #the-test .lab {
+  position: absolute;
+  right: 0;
+  top: 64px;
+  color: var(--ink);
+  font-size: 2.125rem;
+}
+.p27 #the-test .track {
+  margin-top: 24px;
+  height: 52px;
+  border-radius: 16px;
+  background: rgba(28, 26, 39, 0.07);
+  overflow: hidden;
+}
+.p27 #the-test .track i {
+  display: block;
+  height: 100%;
+  border-radius: 16px;
+  transform-origin: 0 50%;
+}
+.p27 #the-test .mz-q {
+  left: 66px;
+  top: 640px;
+}
+
+/* 18 shipped */
+.p27 .ph-top {
+  left: 64px;
+  top: 40px;
+  z-index: 2;
+}
+.p27 #shipped .screens {
+  position: absolute;
+  left: 80px;
+  right: 80px;
+  top: 110px;
+  display: flex;
+  gap: 26px;
+}
+.p27 #shipped .scr {
+  position: relative;
+  flex: 1;
+  border-radius: 34px;
+}
+
+/* 20 built */
+.p27 #built-not-drawn .proto {
+  left: 290px;
+  top: 104px;
+  width: 700px;
+  border-radius: 36px;
+}
+
+/* 22 team */
+.p27 #the-team .coins {
+  display: grid;
+  grid-template-columns: repeat(4, 72px);
+  gap: 16px 18px;
+  position: absolute;
+  left: 0;
+  bottom: 10px;
+}
+.p27 #the-team .coins i {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  --c: var(--sav);
+  transform: scale(0);
+  transition: transform 0.7s var(--spring);
+  box-shadow: inset 0 -6px 0 rgba(0, 0, 0, 0.08), 0 14px 20px -12px rgba(40, 30, 90, 0.45);
+}
+.p27 #the-team .coins i:nth-child(odd) {
+  --c: var(--violet);
+}
+.p27 #the-team .coins i.is-on {
+  transform: scale(1);
+}
+.p27 #the-team .card {
+  position: absolute;
+  left: 0;
+  right: 10px;
+  bottom: 30px;
+  height: 196px;
+  padding: 30px;
+  border-radius: 36px;
+  corner-shape: squircle;
+  background: #fff;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.03), 0 30px 60px -28px rgba(40, 30, 90, 0.4);
+}
+.p27 #the-team .card .k {
+  font-size: 1.375rem;
+  font-weight: 500;
+  color: var(--faint);
+}
+.p27 #the-team .seg {
+  display: flex;
+  gap: 8px;
+  height: 52px;
+  margin-top: 20px;
+}
+.p27 #the-team .seg i {
+  border-radius: 14px;
+  transform-origin: 0 50%;
+}
+.p27 #the-team .lg {
+  display: flex;
+  gap: 18px;
+  margin-top: 18px;
+  font-size: 1.0625rem;
+  font-weight: 500;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.p27 #the-team .lg em {
+  margin-right: 5px;
+  font-style: normal;
+  font-weight: 600;
+  font-family: var(--num);
+  font-feature-settings: "tnum";
+  color: var(--ink);
+}
+.p27 #the-team .days-r {
+  left: 0;
+  right: 20px;
+  top: 0;
+}
+.p27 #the-team .days {
+  position: absolute;
+  left: 0;
+  right: 20px;
+  bottom: 24px;
+}
+.p27 #the-team .days .n {
+  font-size: 9.375rem;
+}
+.p27 #the-team .days .lab {
+  margin-top: 10px;
+  font-size: 1.875rem;
+}
+
+/* 23 craft reel: drifts slowly while you narrate */
+.p27 #craft .reel {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 120px;
+  height: 480px;
+}
+.p27 #craft .reel-t {
+  position: absolute;
+  left: 64px;
+  top: 0;
+  display: flex;
+  gap: 24px;
+  height: 480px;
+}
+.p27 #craft.is-play .reel-t {
+  animation: 70s cubic-bezier(0.45, 0, 0.55, 1) 1.5s infinite alternate p27-drift;
+}
+@keyframes p27-drift {
+  to {
+    transform: translateX(calc(-100% + 1152px));
+  }
+}
+.p27 #craft .reel-i {
+  position: relative;
+  height: 480px;
+  flex: none;
+  border-radius: 32px;
+}
+.p27 #craft .reel-i :is(img, video) {
+  width: auto;
+  height: 100%;
+}
+
+/* 24 miss */
+.p27 #a-miss .miss {
+  left: 300px;
+  top: 56px;
+  width: 916px;
+  border-radius: 36px;
+}
+.p27 #a-miss .miss-mag {
+  left: 64px;
+  top: 432px;
+  padding: 40px 64px 46px;
+  border-radius: 44px;
+}
+
+/* 25 next */
+.p27 #whats-next .cura {
+  left: 120px;
+  top: 64px;
+  width: 1040px;
+  border-radius: 36px;
+}
+.p27 #whats-next .cura-p {
+  position: absolute;
+  left: 146px;
+  top: 92px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .p27 #craft .reel-t {
+    animation: none !important;
+  }
+}

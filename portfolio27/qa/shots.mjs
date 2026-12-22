@@ -16,7 +16,6 @@ await ctx.addInitScript(() => {
   /* A returning, already-authorised session: the grant for this gate plus the site's follow flag. */
   sessionStorage.setItem("portfolio27AccessGranted", "1");
   sessionStorage.setItem("vipulFollow", "1");
-  sessionStorage.setItem("p27.depth", "60");
 });
 const page = await ctx.newPage();
 const problems = [];
@@ -24,17 +23,17 @@ page.on("console", (m) => (m.type() === "error" || m.type() === "warning") && pr
 page.on("pageerror", (e) => problems.push(`pageerror: ${e.message}`));
 page.on("response", (r) => r.status() >= 400 && problems.push(`HTTP ${r.status()} ${r.url()}`));
 
-await page.goto("http://127.0.0.1:4173/portfolio27/?d=60");
+await page.goto("http://127.0.0.1:4173/portfolio27/");
 await page.waitForFunction(() => window.P27 && window.P27.state && window.P27.state().id);
 const slides = await page.evaluate(() => window.P27.getSlides().map((s) => ({ id: s.id, steps: s.steps })));
 
 for (const s of slides) {
   if (only && !only.test(s.id)) continue;
   for (let k = 0; k <= s.steps; k++) {
-    await page.evaluate(([id, step]) => window.P27.go("#/" + id + "/" + step, { instant: true }), [s.id, k]);
+    await page.evaluate(([id, step]) => window.P27.go(window.P27.getSlides().find((x) => x.id === id).index, step), [s.id, k]);
     await page.waitForTimeout(350);
     const overflow = await page.evaluate(() => {
-      const st = document.getElementById("stage").getBoundingClientRect();
+      const st = document.getElementById("deck").getBoundingClientRect();
       const act = document.querySelector(".slide.is-active");
       const bad = [];
       if (!act) return bad;

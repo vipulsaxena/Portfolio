@@ -1,5 +1,20 @@
 # Portfolio27 continuation context
 
+## Status on 2026-12-22 (read this first)
+
+The rebuild described below has happened. Gates 1 (story), 2 (visual style) and 3 (screen vs voice) are approved; the gate pages live in Vipul's private Notion knowledge base, not in this repo.
+
+- **Deck:** 26 slides in `src/slides/`, one per Gate 3 entry, about 39 minutes spoken. Built with `node portfolio27/build.mjs`.
+- **Style:** locked keynote style, see `design/keynote-style-samples.html`. Pastel gradient stages (`data-tone="lav|peach|mist"`), Newsreader headlines, Jost text, Inter numbers, bare UI heroes, a frosted magnifier, dotted fills, rulers, spring motion. Fonts are self-hosted in `fonts/`.
+- **Engine:** `src/js/10-nav.js` (canvas, steps, hash), `20-motion.js` (declarative `data-in` entrances and `data-fx` effects: count, ring, ruler, coins, bar, regroup, swipe), `30-presenter.js` (N notes, P notes window, T timer, G jump, F fullscreen, ? help). The gate, core and lazy-media modules are unchanged.
+- **Placeholders:** shown on screen as "To add: …" chips (class `ph`); the build lists the slides that still have one. Speaker notes mark open items as [Vipul to add: …].
+- **QA:** `qa/deck.spec.mjs` (22 tests) and `qa/shots.mjs`.
+- Nothing deploys to `gh-pages` until Vipul approves the build.
+
+Everything below is the earlier history, kept for context.
+
+---
+
 Last updated: 2026-12-21
 Purpose: give the next agent enough context to continue without the private chat transcript. This file is deliberately candid about what is built, what is verified, what is unconfirmed, and what direction has since changed.
 

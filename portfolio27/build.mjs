@@ -10,7 +10,8 @@
  * Inputs
  *   src/shell.html          head, gate, stage, chrome, presenter containers. <!--SLIDES--> marks the injection point
  *                           inside <main id="deck">. {{V_CSS}} {{V_JS}} {{V_FACTS}} become ?v=<sha256 first 8>.
- *   src/slides/NN-*.html    one <section class="slide" ...> per file, sorted by filename.
+ *   src/slides/NN-*.html    one <section class="slide" ...> per file, sorted by filename. data-tone=lav|peach|mist.
+ *                           Visible placeholders use class="ph" ("To add: ..."); the build lists the slides that still have one.
  *   src/css/*.css           sorted. 00-15 shell (tokens..audit), 2x interactions, 3x presenter.
  *   src/js/*.js             sorted. 00-15 shell, 2x interactions, 3x presenter. No nested template literals.
  *   facts.js                shipped as is (hand edited by Vipul), counted in the budget.
@@ -143,11 +144,10 @@ function validateSlide(file, src) {
   for (const m2 of bare.matchAll(/data-fact="([^"]*)"/g))
     for (const id of m2[1].split(/\s+/)) if (!FACT_IDS.has(id)) err(`${f}: unknown fact id "${id}"`);
 
-  const marks = (bare.match(/class="[^"]*\bmk(--full)?\b/g) || []).length;
-  const isApx = "data-appendix" in a || /slide--appendix/.test(a.class || "");
-  if (isApx ? marks > 1 : marks !== 1) warn(`${f}: ${marks} accent marks (rule: one per core slide)`);
   if (!/<h[1-3]\b/i.test(bare)) warn(`${f}: no headline element`);
   if (!/class="[^"]*\bnotes\b/.test(bare)) warn(`${f}: no speaker notes (.notes)`);
+  const isApx = "data-appendix" in a;
+  const ph = (bare.match(/class="ph\b/g) || []).length;
 
   const h = bare.match(/<h[1-3]\b[^>]*>([\s\S]*?)<\/h[1-3]>/i);
   const decode = (s) => s.replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'");
@@ -163,6 +163,7 @@ function validateSlide(file, src) {
     facts,
     images: (bare.match(/<img\b/gi) || []).length,
     videos: (bare.match(/<video\b/gi) || []).length,
+    placeholders: ph,
     headline: h ? decode(h[1].replace(/<[^>]+>/g, "")).replace(/\s+/g, " ").trim() : "",
   };
 }
@@ -424,6 +425,8 @@ console.log("  file".padEnd(20) + "raw".padStart(11) + "gzip".padStart(12));
 for (const s of sizes) console.log("  " + s.name.padEnd(18) + kb(s.raw) + kb(s.gz));
 console.log("  " + "TOTAL".padEnd(18) + kb(totalRaw) + kb(totalGz));
 console.log(`  budget: ${kb(totalGz).trim()} of ${kb(BUDGET).trim()} gzip (${((totalGz / BUDGET) * 100).toFixed(1)}%)`);
+const open = slides.filter((s) => s.placeholders);
+if (open.length) console.log(`  placeholders still open on ${open.length} slide(s): ${open.map((s) => s.id).join(", ")}`);
 console.log(`  versions: css ?v=${vCss}  js ?v=${vJs}  facts ?v=${vFacts}`);
 if (totalGz > BUDGET) err(`over budget: ${totalGz} > ${BUDGET} gzipped bytes`);
 if (warnings.length) {

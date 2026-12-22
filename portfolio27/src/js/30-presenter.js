@@ -1,48 +1,88 @@
-/* Presenter tools. Everything is off screen until asked for, so the shared screen stays the deck.
-   N notes · T timer · G jump index · D talk length · ? help · F fullscreen · 0-9 call shortcuts · A then 1-4 appendix.
-   Containers (#p27-notes, #p27-jump, #p27-help, #p27-timer, #p27-depth, #p27-toast) are owned by the shell and filled here. */
+/* Presenter tools. Nothing shows until asked for, so a shared screen stays the deck.
+   N notes · P notes in a separate window (for screen sharing) · T timer · G jump to slide · F fullscreen · ? help · Esc closes. */
 (function (w, d) {
   "use strict";
 
   var P = w.P27;
-  /* Minutes of talking per cut. The rest of the slot is buffer for questions. */
-  var TARGET = { 30: 25, 45: 37, 60: 50 };
-  var CALLS = { 0: "cold-open", 1: "call-1", 2: "call-2", 3: "call-3", 4: "call-4", 5: "call-5", 6: "call-6", 7: "misses", 8: "cura", 9: "close" };
-
+  var TARGET = 39 * 60; /* the Gate 3 talk, in seconds */
   var el = {};
-  var notesBody, notesHead, timerT, timerOf, timerPace, timerSlide, timerToggle;
   var running = false;
   var startedAt = 0;
   var elapsed = 0;
   var tick = 0;
   var toastT = 0;
-  var armed = 0;
   var modalEl = null;
   var returnFocus = null;
+  var pop = null;
 
-  /* ---------- toast ---------- */
   P.toast = function (msg) {
     el.toast.textContent = msg;
     el.toast.hidden = false;
-    P.announce(msg);
     w.clearTimeout(toastT);
     toastT = w.setTimeout(function () {
       el.toast.hidden = true;
-    }, 2200);
+    }, 1800);
   };
 
   /* ---------- notes ---------- */
+  function noteHead(s) {
+    return "Slide " + (s.index + 1) + " of " + s.total + (s.steps ? " · click " + s.step + " of " + s.steps : "") + " · " + fmt(s.budget);
+  }
   function renderNotes() {
-    if (el.notes.hidden) return;
     var s = P.state();
-    var pos = s.index >= 0 ? "Slide " + (s.index + 1) + " of " + s.total : "Appendix";
-    notesHead.textContent = pos + (s.call ? " · Call " + s.call + " of 6" : "") + (s.steps ? " · Step " + s.step + " of " + s.steps : "");
-    notesBody.textContent = s.notes || "No notes on this slide.";
+    if (!el.notes.hidden) {
+      el.notesHead.textContent = noteHead(s);
+      el.notesBody.textContent = s.notes || "No notes on this slide.";
+    }
+    renderPop();
   }
 
-  function toggle(panel, on) {
-    panel.hidden = on == null ? !panel.hidden : !on;
-    return !panel.hidden;
+  /* ---------- presenter window ---------- */
+  function renderPop() {
+    if (!pop || pop.closed) return;
+    var s = P.state();
+    var nx = P.getSlides()[s.index + 1];
+    var doc = pop.document;
+    doc.getElementById("h").textContent = noteHead(s);
+    doc.getElementById("t").textContent = s.title;
+    doc.getElementById("n").textContent = s.notes || "No notes on this slide.";
+    doc.getElementById("x").textContent = nx ? "Next: " + nx.title : "Last slide";
+    doc.getElementById("c").textContent = fmt(seconds()) + " of " + fmt(TARGET);
+  }
+  function openPop() {
+    if (pop && !pop.closed) {
+      pop.focus();
+      return;
+    }
+    pop = w.open("", "p27-presenter", "width=760,height=560");
+    if (!pop) {
+      P.toast("Allow pop-ups to open the notes window");
+      return;
+    }
+    var doc = pop.document;
+    doc.title = "Presenter notes";
+    doc.body.style.cssText = "margin:0;padding:28px 32px;font:17px/1.5 system-ui,sans-serif;background:#1c1a27;color:#f4f2f7";
+    [
+      ["h", "color:#a9a3b5;font-size:14px"],
+      ["t", "font-size:26px;font-weight:600;margin:6px 0 14px"],
+      ["n", "white-space:pre-wrap;font-size:20px;line-height:1.55"],
+      ["x", "margin-top:22px;color:#a9a3b5"],
+      ["c", "position:fixed;right:24px;top:20px;font:600 22px system-ui;font-variant-numeric:tabular-nums"],
+    ].forEach(function (a) {
+      var e = doc.createElement("div");
+      e.id = a[0];
+      e.style.cssText = a[1];
+      doc.body.appendChild(e);
+    });
+    doc.addEventListener("keydown", function (e) {
+      var k = e.key;
+      if (k === "ArrowRight" || k === " " || k === "PageDown") P.next();
+      else if (k === "ArrowLeft" || k === "PageUp") P.prev();
+      else if (k === "t" || k === "T") toggleRun();
+      else return;
+      e.preventDefault();
+    });
+    renderPop();
   }
 
   /* ---------- timer ---------- */
@@ -53,283 +93,170 @@
   function seconds() {
     return (elapsed + (running ? w.performance.now() - startedAt : 0)) / 1000;
   }
-  function plan() {
-    var flow = P.getFlow();
+  function planned() {
     var s = P.state();
-    var depth = P.getDepth();
-    var total = TARGET[depth] * 60;
     var sum = 0;
-    var before = 0;
-    flow.forEach(function (f) {
-      sum += f.budget || 0;
-      if (f.index < s.index) before += f.budget || 0;
+    P.getSlides().forEach(function (x) {
+      if (x.index <= s.index) sum += x.budget;
     });
-    var k = sum ? total / sum : 1;
-    return { total: total, end: s.index >= 0 ? (before + (s.budget || 0)) * k : null, slide: (s.budget || 0) * k };
+    return sum;
   }
   function renderTimer() {
+    renderPop();
     if (el.timer.hidden) return;
     var t = seconds();
-    var p = plan();
-    timerT.textContent = fmt(t);
-    timerOf.textContent = "of " + fmt(p.total);
-    timerToggle.textContent = running ? "Pause" : "Start";
-    timerToggle.setAttribute("aria-pressed", String(running));
-    if (p.end == null) {
-      timerPace.textContent = "Appendix: off the clock plan";
-      timerSlide.textContent = "";
+    var diff = Math.round(t - planned());
+    el.timerT.textContent = fmt(t);
+    el.timerOf.textContent = "of " + fmt(TARGET);
+    el.timerPace.textContent = Math.abs(diff) < 20 ? "On pace" : diff > 0 ? fmt(diff) + " behind" : fmt(-diff) + " ahead";
+    el.timerBtn.textContent = running ? "Pause" : "Start";
+    el.timerBtn.setAttribute("aria-pressed", String(running));
+  }
+  function toggleRun() {
+    if (running) {
+      elapsed += w.performance.now() - startedAt;
+      running = false;
+      w.clearInterval(tick);
     } else {
-      var diff = t - p.end;
-      timerPace.textContent = diff > 20 ? "Behind by " + fmt(diff) : diff < -40 ? "Ahead by " + fmt(-diff) : "On pace";
-      timerPace.setAttribute("data-pace", diff > 20 ? "behind" : diff < -40 ? "ahead" : "on");
-      timerSlide.textContent = "This slide: about " + fmt(p.slide);
+      startedAt = w.performance.now();
+      running = true;
+      tick = w.setInterval(renderTimer, 500);
     }
-  }
-  function loop() {
-    w.clearTimeout(tick);
     renderTimer();
-    if (running && !el.timer.hidden) tick = w.setTimeout(loop, 500);
-  }
-  function setRunning(on) {
-    if (on === running) return;
-    if (on) startedAt = w.performance.now();
-    else elapsed += w.performance.now() - startedAt;
-    running = on;
-    loop();
   }
 
-  /* ---------- modal panels (jump, help) ---------- */
-  function openModal(panel) {
+  /* ---------- modals: jump, help ---------- */
+  function openModal(m) {
     closeModal();
     returnFocus = d.activeElement;
-    modalEl = panel;
-    panel.hidden = false;
-    P.setModal(true);
-    var f = P.$("button, a[href]", panel);
+    modalEl = m;
+    m.hidden = false;
+    P.setModal(m);
+    var f = P.$("button, [tabindex]", m);
     if (f) f.focus();
   }
   function closeModal() {
     if (!modalEl) return false;
     modalEl.hidden = true;
     modalEl = null;
-    P.setModal(false);
-    if (returnFocus && returnFocus.focus && d.contains(returnFocus)) returnFocus.focus({ preventScroll: true });
-    returnFocus = null;
+    P.setModal(null);
+    if (returnFocus && returnFocus.focus) returnFocus.focus({ preventScroll: true });
     return true;
   }
-
   function buildJump() {
-    el.jump.textContent = "";
-    var head = P.h("div", { class: "pnl__head" }, [P.h("h2", { class: "h3", text: "Jump to a slide" }), P.h("button", { type: "button", class: "pnl__x", text: "Close (Esc)" })]);
-    head.lastChild.addEventListener("click", closeModal);
-    el.jump.appendChild(head);
-    el.jump.appendChild(P.h("p", { class: "cap", text: "0 opens, 1 to 6 jump to a call, 7 misses, 8 next steps, 9 close. A then 1 to 4 for the appendix." }));
-
-    function list(title, items) {
-      if (!items.length) return;
-      el.jump.appendChild(P.h("h3", { class: "kicker pnl__h", text: title }));
-      var ol = P.h("ol", { class: "pnl__list" });
-      items.forEach(function (s) {
-        var label = (s.index >= 0 ? P.pad(s.index + 1) : "A") + (s.call ? " · Call " + s.call : "");
-        var b = P.h("button", { type: "button" }, [P.h("span", { class: "meta", text: label }), P.h("span", { text: s.headline })]);
-        b.addEventListener("click", function () {
-          closeModal();
-          P.go(s.id);
-        });
-        ol.appendChild(P.h("li", {}, [b]));
+    var list = P.h("ol", { class: "jump__list" });
+    var cur = P.state().index;
+    P.getSlides().forEach(function (s) {
+      var b = P.h("button", { type: "button", class: "jump__item", "aria-current": s.index === cur ? "true" : null }, [
+        P.h("span", { class: "jump__no", text: P.pad(s.index + 1) }),
+        P.h("span", { class: "jump__t", text: s.title }),
+      ]);
+      b.addEventListener("click", function () {
+        closeModal();
+        P.go(s.index, 0);
       });
-      el.jump.appendChild(ol);
-    }
-    var all = P.getSlides();
-    list("In this cut (" + P.getDepth() + " min)", P.getFlow());
-    list(
-      "Held back in this cut",
-      all.filter(function (s) {
-        return !s.inFlow && !s.appendix;
-      })
-    );
-    list(
-      "Appendix",
-      all.filter(function (s) {
-        return s.appendix && !s.inFlow;
-      })
-    );
+      list.appendChild(P.h("li", {}, [b]));
+    });
+    el.jump.textContent = "";
+    el.jump.appendChild(P.h("p", { class: "p27-ui__h", text: "Jump to slide" }));
+    el.jump.appendChild(list);
   }
-
   function buildHelp() {
     var rows = [
-      ["→ ↓ Space Enter", "Next step, then next slide"],
-      ["← ↑ Backspace", "Previous step, then previous slide"],
-      ["Shift + arrow", "Whole slide at a time"],
-      ["Home / End", "First slide / last slide, fully shown"],
-      ["0 to 9", "Jump: 0 opens, 1 to 6 calls, 7 misses, 8 next steps, 9 close"],
-      ["A, then 1 to 4", "Appendix slide"],
-      ["G", "Jump index"],
+      ["→ / Space / click", "Next step or slide"],
+      ["← / Backspace", "Back"],
+      ["R", "Replay this slide"],
       ["N", "Speaker notes"],
-      ["T", "Timer, with pace against the plan"],
-      ["D", "Talk length: 30, 45 or 60 minute cut"],
-      ["Z", "Open the visible image full size"],
-      ["V", "Replay the videos on this slide"],
+      ["P", "Notes in a separate window"],
+      ["T", "Timer"],
+      ["G", "Jump to slide"],
       ["F", "Fullscreen"],
-      ["?", "This help"],
-      ["Esc", "Close whatever is open"],
+      ["Esc", "Close"],
     ];
     el.help.textContent = "";
-    var head = P.h("div", { class: "pnl__head" }, [P.h("h2", { class: "h3", text: "Keyboard" }), P.h("button", { type: "button", class: "pnl__x", text: "Close (Esc)" })]);
-    head.lastChild.addEventListener("click", closeModal);
-    el.help.appendChild(head);
-    var dl = P.h("dl", { class: "pnl__keys" });
+    el.help.appendChild(P.h("p", { class: "p27-ui__h", text: "Keys" }));
+    var dl = P.h("dl", { class: "help__list" });
     rows.forEach(function (r) {
-      dl.appendChild(P.h("div", {}, [P.h("dt", { text: r[0] }), P.h("dd", { text: r[1] })]));
+      dl.appendChild(P.h("dt", { text: r[0] }));
+      dl.appendChild(P.h("dd", { text: r[1] }));
     });
     el.help.appendChild(dl);
+    el.help.appendChild(P.h("button", { type: "button", class: "p27-ui__x", text: "Close" }));
+    P.$(".p27-ui__x", el.help).addEventListener("click", closeModal);
   }
 
-  function buildDepth() {
-    el.depth.textContent = "";
-    el.depth.appendChild(P.h("span", { class: "meta", text: "Talk length" }));
-    [30, 45, 60].forEach(function (n) {
-      var b = P.h("button", { type: "button", role: "radio", "aria-checked": String(n === P.getDepth()), "data-set-depth": String(n), text: n + " min" });
-      el.depth.appendChild(b);
-    });
-  }
-
-  function buildTimer() {
-    el.timer.textContent = "";
-    timerT = P.h("span", { class: "timer__t", text: "00:00" });
-    timerOf = P.h("span", { class: "meta" });
-    timerPace = P.h("span", { class: "timer__pace" });
-    timerSlide = P.h("span", { class: "meta" });
-    timerToggle = P.h("button", { type: "button", "aria-pressed": "false", text: "Start" });
-    var reset = P.h("button", { type: "button", text: "Reset" });
-    timerToggle.addEventListener("click", function () {
-      setRunning(!running);
-    });
-    reset.addEventListener("click", function () {
-      elapsed = 0;
-      startedAt = w.performance.now();
-      loop();
-    });
-    el.timer.appendChild(P.h("div", { class: "timer__row" }, [timerT, timerOf]));
-    el.timer.appendChild(P.h("div", { class: "timer__row" }, [timerPace, timerSlide]));
-    el.timer.appendChild(P.h("div", { class: "timer__row" }, [timerToggle, reset]));
-  }
-
-  function buildNotes() {
-    el.notes.textContent = "";
-    notesHead = P.h("p", { class: "kicker" });
-    notesBody = P.h("p", { class: "notes__body" });
-    var x = P.h("button", { type: "button", class: "pnl__x", text: "Hide (N)" });
-    x.addEventListener("click", function () {
-      el.notes.hidden = true;
-    });
-    el.notes.appendChild(P.h("div", { class: "pnl__head" }, [notesHead, x]));
-    el.notes.appendChild(notesBody);
-  }
-
-  /* ---------- keys ---------- */
-  function go(id) {
-    if (!P.go(id)) return;
-    return true;
-  }
-
-  function onKey(e) {
-    var k = e.detail.key || "";
-    var low = k.toLowerCase();
-    var ev = e.detail.event;
-    if (P.lightboxOpen) return;
-    var handled = true;
-
-    if (modalEl) {
-      if (k === "Escape" || low === "g" || k === "?") closeModal();
-      else handled = false;
-      if (handled) {
-        e.preventDefault();
-        if (ev) ev.preventDefault();
-      }
-      return;
-    }
-
-    if (armed) {
-      w.clearTimeout(armed);
-      armed = 0;
-      var n = P.int(k, 0);
-      var apx = P.getSlides().filter(function (s) {
-        return s.appendix;
-      });
-      if (n >= 1 && n <= apx.length) {
-        P.go(apx[n - 1].id);
-        P.toast("Appendix " + n + " of " + apx.length);
-      } else P.toast("Appendix cancelled");
-      e.preventDefault();
-      if (ev) ev.preventDefault();
-      return;
-    }
-
-    if (k === "Escape") {
-      var any = !el.notes.hidden || !el.timer.hidden || !el.depth.hidden;
-      el.notes.hidden = el.timer.hidden = el.depth.hidden = true;
-      if (!any) handled = false;
-    } else if (low === "n") toggle(el.notes) && renderNotes();
-    else if (low === "t") {
-      if (toggle(el.timer)) {
-        if (!running && seconds() === 0) setRunning(true);
-        loop();
-      }
-    } else if (low === "d") {
-      if (toggle(el.depth)) buildDepth();
-    } else if (low === "g") {
-      buildJump();
-      openModal(el.jump);
-    } else if (k === "?" || low === "h") {
-      openModal(el.help);
-    } else if (low === "f") {
-      var de = d.documentElement;
-      if (d.fullscreenElement) d.exitFullscreen();
-      else if (de.requestFullscreen) de.requestFullscreen();
-    } else if (low === "a") {
-      armed = w.setTimeout(function () {
-        armed = 0;
-      }, 3000);
-      P.toast("Appendix: press 1 to 4");
-    } else if (/^[0-9]$/.test(k) && !e.detail.shift) {
-      var id = CALLS[k];
-      var before = P.getDepth();
-      go(id);
-      if (P.getDepth() !== before) P.toast("Switched to the " + P.getDepth() + " minute cut to show this slide");
-    } else handled = false;
-
-    if (handled) {
-      e.preventDefault();
-      if (ev) ev.preventDefault();
-    }
+  function fullscreen() {
+    var r = d.documentElement;
+    if (d.fullscreenElement) d.exitFullscreen();
+    else if (r.requestFullscreen) r.requestFullscreen().catch(function () {});
   }
 
   P.register("presenter", function () {
-    el.notes = P.$("#p27-notes");
-    el.jump = P.$("#p27-jump");
-    el.help = P.$("#p27-help");
-    el.timer = P.$("#p27-timer");
-    el.depth = P.$("#p27-depth");
-    el.toast = P.$("#p27-toast");
-    if (!el.notes || !el.jump || !el.help || !el.timer || !el.depth || !el.toast) return;
-    buildNotes();
-    buildTimer();
-    buildHelp();
-    buildDepth();
+    ["notes", "jump", "help", "timer", "toast"].forEach(function (k) {
+      el[k] = d.getElementById("p27-" + k);
+    });
+    el.notesHead = P.h("p", { class: "notes__head" });
+    el.notesBody = P.h("p", { class: "notes__body" });
+    el.notes.appendChild(el.notesHead);
+    el.notes.appendChild(el.notesBody);
+    el.timerT = P.h("span", { class: "timer__t" });
+    el.timerOf = P.h("span", { class: "timer__of" });
+    el.timerPace = P.h("span", { class: "timer__pace" });
+    el.timerBtn = P.h("button", { type: "button", class: "timer__btn", "aria-pressed": "false" });
+    el.timerBtn.addEventListener("click", toggleRun);
+    [el.timerT, el.timerOf, el.timerPace, el.timerBtn].forEach(function (x) {
+      el.timer.appendChild(x);
+    });
 
-    P.on("p27:key", onKey);
     P.on("p27:slidechange", function () {
       renderNotes();
       renderTimer();
+      if (modalEl === el.jump) buildJump();
     });
-    P.on("p27:stepchange", function () {
-      renderNotes();
+    P.on("p27:stepchange", renderNotes);
+
+    P.on("p27:key", function (e) {
+      var k = e.detail.key;
+      var ev = e.detail.event;
+      if (k === "Escape") {
+        if (closeModal()) e.preventDefault();
+        return;
+      }
+      if (modalEl) {
+        if (k === "Tab") {
+          var f = P.$$("button", modalEl);
+          if (f.length) {
+            var i = f.indexOf(d.activeElement);
+            var n = ev.shiftKey ? (i <= 0 ? f.length - 1 : i - 1) : (i + 1) % f.length;
+            f[n].focus();
+            e.preventDefault();
+          }
+        }
+        return;
+      }
+      var lk = k.length === 1 ? k.toLowerCase() : k;
+      if (lk === "n") {
+        el.notes.hidden = !el.notes.hidden;
+        renderNotes();
+      } else if (lk === "p") openPop();
+      else if (lk === "t") {
+        if (el.timer.hidden) {
+          el.timer.hidden = false;
+          if (!running) toggleRun();
+        } else el.timer.hidden = true;
+        renderTimer();
+      } else if (lk === "g") {
+        buildJump();
+        openModal(el.jump);
+      } else if (k === "?") {
+        buildHelp();
+        openModal(el.help);
+      } else if (lk === "f") fullscreen();
+      else return;
+      e.preventDefault();
     });
-    P.on("p27:depthchange", function (e) {
-      buildDepth();
-      renderTimer();
-      P.toast(e.detail.depth + " minute cut: " + e.detail.total + " slides");
+    w.addEventListener("beforeunload", function () {
+      if (pop && !pop.closed) pop.close();
     });
   });
 })(window, document);

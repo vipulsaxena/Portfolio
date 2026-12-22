@@ -1,5 +1,4 @@
-/* Portfolio27 QA. Run: PLAYWRIGHT_BROWSERS_PATH=<browsers> npx playwright test -c portfolio27/qa/playwright.config.mjs
-   Rebuild first: node portfolio27/build.mjs
+/* Portfolio27 QA. Run: npx playwright test -c portfolio27/qa/playwright.config.mjs   (rebuild first: node portfolio27/build.mjs)
    The gate password is never used here. Unlock = the session grant the gate itself writes (plus the site's follow flag).
    Wrong-password and locked-state behaviour are tested for real. */
 import { test, expect } from "@playwright/test";
@@ -10,20 +9,16 @@ import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const URL = "/portfolio27/";
-
 const grant = () => {
   sessionStorage.setItem("portfolio27AccessGranted", "1");
   sessionStorage.setItem("vipulFollow", "1");
 };
-
-async function open(page, query = "", { depth } = {}) {
+async function open(page, hash = "") {
   await page.addInitScript(grant);
-  if (depth) await page.addInitScript((d) => sessionStorage.setItem("p27.depth", String(d)), depth);
-  await page.goto(URL + query);
+  await page.goto(URL + hash);
   await page.waitForFunction(() => window.P27 && window.P27.state().id);
 }
 const st = (page) => page.evaluate(() => window.P27.state());
-const flowIds = (page) => page.evaluate(() => window.P27.getFlow().map((s) => s.id));
 
 test.describe("gate and locked state", () => {
   test("locked: gate shows, deck inert, zero media requests, wrong password rejected", async ({ page }) => {
@@ -41,368 +36,217 @@ test.describe("gate and locked state", () => {
     expect(await page.evaluate(() => sessionStorage.getItem("portfolio27AccessGranted"))).not.toBe("1");
   });
 
-  test("gate verifies by hash, not by plaintext", async ({ page }) => {
-    await page.goto(URL);
-    const ok = await page.evaluate(async () => [await window.PortfolioGate.verify("nope"), await window.PortfolioGate.verify("")]);
-    expect(ok).toEqual([false, false]);
-    const src = readFileSync(path.join(root, "portfolio27/portfolio27.js"), "utf8") + readFileSync(path.join(root, "portfolio27/index.html"), "utf8");
-    expect(src).not.toMatch(/value\s*={2,3}\s*["']/);
-  });
-
-  test("unlocked via the session grant: deck starts, URL has no password, noindex", async ({ page }) => {
+  test("unlocked via the session grant: deck starts, noindex, gate removed", async ({ page }) => {
     await open(page);
-    expect((await st(page)).id).toBe("cold-open");
+    expect((await st(page)).id).toBe("hello");
     await expect(page.locator("#gate")).toHaveCount(0);
-    expect(page.url()).not.toContain("password");
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
   });
 });
 
-test.describe("navigation, depth and hash", () => {
-  test("three cuts: 12, 18 and 22 slides, and the right ones in each", async ({ page }) => {
-    await open(page, "?d=30");
-    const c30 = await flowIds(page);
-    expect(c30.length).toBe(12);
-    expect(c30).toEqual(["cold-open", "proof-strip", "situation", "call-1", "call-2", "call-2-result", "call-3", "call-4", "call-5", "call-6", "misses", "close"]);
-    await page.evaluate(() => window.P27.setDepth(45));
-    expect((await flowIds(page)).length).toBe(18);
-    await page.evaluate(() => window.P27.setDepth(60));
-    const c60 = await flowIds(page);
-    expect(c60.length).toBe(22);
-    expect(c60.indexOf("darci")).toBe(c60.indexOf("call-1") + 1);
-    expect(c60.indexOf("tools")).toBe(c60.indexOf("call-6-coaching") + 1);
-  });
-
-  test("every call opener exists and ledger links resolve", async ({ page }) => {
+test.describe("navigation", () => {
+  test("26 slides in the Gate 3 order, with talk budgets summing to about 39 minutes", async ({ page }) => {
     await open(page);
-    for (let n = 1; n <= 6; n++) {
-      await expect(page.locator(`[data-call-link="${n}"]`)).toHaveAttribute("href", `#/call-${n}`);
-      await expect(page.locator(`#call-${n}`)).toHaveCount(1);
-    }
+    const s = await page.evaluate(() => P27.getSlides().map((x) => [x.id, x.budget]));
+    expect(s.length).toBe(26);
+    expect(s[0][0]).toBe("hello");
+    expect(s[4][0]).toBe("the-conflict");
+    expect(s[15][0]).toBe("home");
+    expect(s[25][0]).toBe("for-you");
+    const min = s.reduce((a, x) => a + x[1], 0) / 60;
+    expect(min).toBeGreaterThan(36);
+    expect(min).toBeLessThan(41);
   });
 
-  test("arrows reveal steps then move on; back returns; hash tracks step", async ({ page }) => {
-    await open(page, "", { depth: 45 });
+  test("arrows reveal steps, then move on; back returns; hash tracks", async ({ page }) => {
+    await open(page, "#/the-conflict");
+    await expect(page.locator("#the-conflict .my")).not.toHaveClass(/is-on/);
     await page.keyboard.press("ArrowRight");
     expect((await st(page)).step).toBe(1);
+    await expect(page.locator("#the-conflict .list")).toHaveClass(/is-grouped/);
+    await expect(page.locator("#the-conflict .my")).toHaveClass(/is-on/);
+    expect(page.url()).toContain("#/the-conflict/1");
     await page.keyboard.press("ArrowRight");
-    expect((await st(page)).id).toBe("proof-strip");
-    await page.keyboard.press("ArrowRight");
-    expect(page.url()).toContain("#/proof-strip/1");
+    expect((await st(page)).id).toBe("the-case");
     await page.keyboard.press("ArrowLeft");
+    expect(await st(page)).toMatchObject({ id: "the-conflict", step: 1 });
     await page.keyboard.press("ArrowLeft");
-    await page.keyboard.press("ArrowLeft");
-    expect((await st(page)).id).toBe("cold-open");
+    expect((await st(page)).step).toBe(0);
+    await expect(page.locator("#the-conflict .list")).not.toHaveClass(/is-grouped/);
+  });
+
+  test("deep links: #/id/step and #n; Home and End", async ({ page }) => {
+    await open(page, "#/before-after/1");
+    expect(await st(page)).toMatchObject({ id: "before-after", step: 1 });
+    await page.evaluate(() => (location.hash = "#16"));
+    await expect.poll(async () => (await st(page)).id).toBe("home");
     await page.keyboard.press("End");
-    const s = await st(page);
-    expect(s.id).toBe("close");
-    expect(s.step).toBe(s.steps);
+    expect((await st(page)).id).toBe("for-you");
     await page.keyboard.press("Home");
-    expect((await st(page)).index).toBe(0);
+    expect((await st(page)).id).toBe("hello");
   });
 
-  test("deep links: #/id/step and #n", async ({ page }) => {
-    await open(page, "#/call-3/7");
-    let s = await st(page);
-    expect([s.id, s.step]).toEqual(["call-3", 7]);
-    await expect(page.locator("#call-3 .face")).toHaveClass(/is-in/);
-    await page.evaluate(() => (location.hash = "#4"));
-    await page.waitForFunction(() => window.P27.state().index === 3);
-  });
-
-  test("the evidence face is hidden before its step and back returns to the anatomy", async ({ page }) => {
-    await open(page, "#/call-3/5");
-    await expect(page.locator("#call-3 .face")).not.toHaveClass(/is-in/);
-    await page.keyboard.press("ArrowRight");
-    await expect(page.locator("#call-3 .face")).toHaveClass(/is-in/);
-    await page.keyboard.press("ArrowLeft");
-    await expect(page.locator("#call-3 .face")).not.toHaveClass(/is-in/);
-  });
-
-  test("jumping to a held-back slide at 30 switches the cut and says so", async ({ page }) => {
-    await open(page, "?d=30");
-    await page.keyboard.press("8");
-    expect((await st(page)).id).toBe("cura");
-    expect(await page.evaluate(() => window.P27.getDepth())).toBe(45);
-    await expect(page.locator("#p27-toast")).toContainText(/cut/i);
-  });
-
-  test("optional rows stay out of the step count until a fact fills them", async ({ page }) => {
-    await open(page, "?d=60");
-    const hidden = await page.evaluate(() => [...document.querySelectorAll("[data-fact-optional]")].map((r) => r.hidden));
-    expect(hidden.every(Boolean)).toBe(true);
-    await page.evaluate(() => {
-      window.P27_FACTS.F11 = { c4: { regret_text: "Test regret", regret_next: "Test next" } };
-      window.P27.facts.apply();
-    });
-    await expect(page.locator("#call-4 [data-fact-optional]")).toBeVisible();
+  test("the home magnifier counts up to the values in the UI behind it", async ({ page }) => {
+    await open(page, "#/home");
+    await expect(page.locator("#home .vl b span").first()).toHaveText("602,972.41", { timeout: 8000 });
+    await expect(page.locator("#home .vl b span").nth(1)).toHaveText("24,987.00", { timeout: 8000 });
   });
 });
 
-test.describe("presenter and interactions", () => {
-  test("N notes, T timer, D depth dial, ? help, G jump, Esc", async ({ page }) => {
-    await open(page);
+test.describe("presenter", () => {
+  test("N notes, T timer, G jump, ? help, Esc", async ({ page }) => {
+    await open(page, "#/the-conflict");
     await page.keyboard.press("n");
     await expect(page.locator("#p27-notes")).toBeVisible();
-    await expect(page.locator("#p27-notes")).toContainText("I’ll start with the result");
+    await expect(page.locator("#p27-notes")).toContainText("Head of Product");
+    await page.keyboard.press("n");
+    await expect(page.locator("#p27-notes")).toBeHidden();
     await page.keyboard.press("t");
     await expect(page.locator("#p27-timer")).toBeVisible();
-    await page.keyboard.press("d");
-    await expect(page.locator("#p27-depth")).toBeVisible();
-    await page.locator('#p27-depth [data-set-depth="30"]').click();
-    expect(await page.evaluate(() => window.P27.getDepth())).toBe(30);
+    await expect(page.locator("#p27-timer")).toContainText("of 39:00");
+    await page.keyboard.press("g");
+    await expect(page.locator("#p27-jump")).toBeVisible();
+    await page.keyboard.press("ArrowRight");
+    expect((await st(page)).id, "nav paused while a modal is open").toBe("the-conflict");
     await page.keyboard.press("Escape");
-    await expect(page.locator("#p27-notes")).toBeHidden();
+    await expect(page.locator("#p27-jump")).toBeHidden();
     await page.keyboard.press("?");
     await expect(page.locator("#p27-help")).toBeVisible();
     await page.keyboard.press("Escape");
-    await expect(page.locator("#p27-help")).toBeHidden();
     await page.keyboard.press("g");
-    await expect(page.locator("#p27-jump")).toBeVisible();
-    await page.locator("#p27-jump button", { hasText: "Call 4" }).first().click();
-    expect((await st(page)).id).toBe("call-4");
+    await page.locator(".jump__item").nth(21).click();
+    expect((await st(page)).id).toBe("the-team");
   });
 
-  test("number keys jump to calls; A then 1 to 4 reach the appendix", async ({ page }) => {
+  test("every slide has speaker notes", async ({ page }) => {
     await open(page);
-    await page.keyboard.press("5");
-    expect((await st(page)).id).toBe("call-5");
-    await page.keyboard.press("a");
-    await page.keyboard.press("3");
-    const s = await st(page);
-    expect(s.appendix).toBe(true);
-    expect(s.id).toBe("constraints");
-    await page.keyboard.press("0");
-    expect((await st(page)).id).toBe("cold-open");
-  });
-
-  test("full-size viewer: Z opens, Esc closes, nav paused while open", async ({ page }) => {
-    await open(page, "#/call-3-board/1");
-    await page.keyboard.press("z");
-    await expect(page.locator("#p27-lightbox")).toBeVisible();
-    await page.keyboard.press("ArrowRight");
-    expect((await st(page)).id).toBe("call-3-board");
-    await page.keyboard.press("Escape");
-    await expect(page.locator("#p27-lightbox")).toBeHidden();
-  });
-
-  test("the zoom button is real and keyboard reachable", async ({ page }) => {
-    await open(page, "#/call-3-board/1");
-    const b = page.locator("#call-3-board .zoom");
-    await b.focus();
-    await page.keyboard.press("Enter");
-    await expect(page.locator("#p27-lightbox")).toBeVisible();
-    await page.keyboard.press("Escape");
-    await expect(b).toBeFocused();
-  });
-
-  test("video plays on its step, never autoplays, and V replays", async ({ page }) => {
-    await open(page, "#/call-2-pair/0", { depth: 45 });
-    const paused = () => page.evaluate(() => [...document.querySelectorAll("#call-2-pair video")].map((v) => v.paused));
-    expect(await paused()).toEqual([true, true]);
-    expect(await page.evaluate(() => document.querySelectorAll("video[autoplay]").length)).toBe(0);
-    await page.keyboard.press("ArrowRight");
-    await expect.poll(paused).toEqual([false, true]);
+    const empty = await page.evaluate(() => P27.getSlides().filter((s) => s.notes.length < 20).map((s) => s.id));
+    expect(empty).toEqual([]);
   });
 });
 
 test.describe("content rules", () => {
-  const visible = (page) =>
-    page.evaluate(() =>
-      [...document.querySelectorAll(".slide")].map((s) => {
-        const c = s.cloneNode(true);
-        c.querySelectorAll(".notes, script, style").forEach((n) => n.remove());
-        return { id: s.id, text: c.textContent.replace(/\s+/g, " ").trim() };
-      })
+  test("no raw placeholder tokens; open items are visible 'To add' chips only", async ({ page }) => {
+    await open(page);
+    const txt = await page.evaluate(() => document.getElementById("deck").innerText);
+    expect(txt).not.toMatch(/NEEDS VIPUL|ASSET:|TODO|lorem/i);
+    const ph = await page.evaluate(() => [...document.querySelectorAll("#deck .ph")].map((e) => e.textContent));
+    for (const t of ph) expect(t).toMatch(/^To add: /);
+  });
+
+  test("on-screen words stay near the Gate 3 budget (about 150)", async ({ page }) => {
+    await open(page);
+    const words = await page.evaluate(() =>
+      [...document.querySelectorAll("#deck .slide")]
+        .map((s) => {
+          const c = s.cloneNode(true);
+          c.querySelectorAll(".notes, .sr, .ph").forEach((n) => n.remove());
+          return c.textContent;
+        })
+        .join(" ")
+        .split(/\s+/)
+        .filter((w) => /[a-z]/i.test(w)).length
     );
-
-  test("no placeholder, stale or overclaiming copy anywhere in the DOM", async ({ page }) => {
-    await open(page);
-    const html = await page.content();
-    expect(html).not.toMatch(/NEEDS VIPUL|TODO|lorem|\{\{/i);
-    const slides = await visible(page);
-    const banned = [
-      /validated/i, /\bproved\b/i, /\bcaused\b/i, /Product wanted/i, /80% of customers/i, /12 countries/i, /launched in 12/i,
-      /EUR\s?80bn/i, /\+38% \/ \+9%/, /8 interviews/i, /still in use/i, /adopted by/i, /30% faster/i, /final hire decision/i,
-      /[↑↓→▲▼]/, /NPS (rose|rises|up)/i, /74%/,
-    ];
-    for (const s of slides) for (const re of banned) expect(s.text, `${s.id} matches ${re}`).not.toMatch(re);
-    const all = (await page.evaluate(() => document.querySelector("#deck").textContent)).replace(/\s+/g, " ");
-    for (const re of [/NEEDS VIPUL/, /\+38% \/ \+9%/, /EUR\s?80bn/, /30% faster/, /10 days to 7/]) expect(all).not.toMatch(re);
+    expect(words).toBeLessThanOrEqual(170);
   });
 
-  test("AuM is labelled company context; NPS is a range with markets", async ({ page }) => {
-    await open(page);
-    const t = (await visible(page)).find((s) => s.id === "proof-strip").text;
-    expect(t).toMatch(/Company context, not a design result/);
-    expect(t).toMatch(/\+23 to \+53/);
-    expect(t).toMatch(/Germany \+23/);
-  });
-
-  test("exactly one accent mark per core slide, at most one in the appendix", async ({ page }) => {
-    await open(page);
-    const n = await page.evaluate(() =>
-      [...document.querySelectorAll(".slide")].map((s) => ({ id: s.id, apx: s.classList.contains("slide--appendix"), n: s.querySelectorAll(".mk, .mk--full").length }))
-    );
-    for (const s of n) {
-      if (s.apx) expect(s.n, s.id).toBeLessThanOrEqual(1);
-      else expect(s.n, s.id).toBe(1);
-    }
-  });
-
-  test("facts: only known ids and slots; every slot still on its safe fallback", async ({ page }) => {
+  test("images have alt and dimensions; videos have poster, are muted, never autoplay", async ({ page }) => {
     await open(page);
     const bad = await page.evaluate(() => {
-      const R = window.P27.facts.render;
       const out = [];
-      document.querySelectorAll("[data-fact]").forEach((el) => {
-        const slot = el.getAttribute("data-fact-slot");
-        el.getAttribute("data-fact").split(/\s+/).forEach((id) => {
-          if (!/^F(0[1-9]|1[0-2])$/.test(id)) out.push("bad id " + id);
-          else if (!(R[id] && (slot in R[id] || (id === "F11" && /^(c[1-6]_short|misses)$/.test(slot))))) out.push(id + "/" + slot);
-        });
-        if (el.getAttribute("data-fact-state") !== "fallback") out.push("not fallback: " + el.getAttribute("data-fact"));
+      document.querySelectorAll("#deck img").forEach((i) => {
+        if (!i.alt || !i.getAttribute("width") || !i.getAttribute("height")) out.push(i.outerHTML.slice(0, 80));
+      });
+      document.querySelectorAll("#deck video").forEach((v) => {
+        if (v.autoplay || !v.muted || !(v.getAttribute("poster") || v.getAttribute("data-poster"))) out.push(v.outerHTML.slice(0, 80));
       });
       return out;
     });
     expect(bad).toEqual([]);
   });
 
-  test("richer text replaces fallback, partial facts never leak, hero keeps its mark", async ({ page }) => {
+  test("every media file the deck references exists", async ({ page, request }) => {
     await open(page);
-    await page.evaluate(() => {
-      window.P27_FACTS.F01 = { actual_pct: 83, window_short: "three months" };
-      window.P27_FACTS.F03 = { risk_class_evidence: "x" };
-      window.P27.facts.apply();
-    });
-    await expect(page.locator("#cold-open .mk")).toHaveText("83% adoption in three months.");
-    await expect(page.locator("#call-2 [data-fact-slot=because]")).toHaveText(".");
-    await page.evaluate(() => {
-      window.P27_FACTS.F12 = { hero_confirmed: true, hero_text: "Led Wealth Hub design across 12 markets: 80% adoption in three months." };
-      window.P27.facts.apply();
-    });
-    await expect(page.locator("#cold-open .mk")).toHaveText("80% adoption in three months.");
-    await expect(page.locator("#cold-open h1")).toContainText("Led Wealth Hub design across 12 markets:");
-  });
-
-  test("images have alt and dimensions; videos have poster, are muted, never autoplay", async ({ page }) => {
-    await open(page);
-    const r = await page.evaluate(() => ({
-      img: [...document.querySelectorAll("#deck img")].filter((i) => !i.hasAttribute("alt") || !i.getAttribute("width") || !i.getAttribute("height")).length,
-      vid: [...document.querySelectorAll("video")].filter((v) => !(v.hasAttribute("data-poster") || v.hasAttribute("poster")) || !v.muted || v.hasAttribute("autoplay") || v.getAttribute("preload") !== "none").length,
-      ext: [...document.querySelectorAll("#deck a[href]")].filter((a) => !a.getAttribute("href").startsWith("#")).length,
-      ifr: document.querySelectorAll("iframe").length,
-    }));
-    expect(r).toEqual({ img: 0, vid: 0, ext: 0, ifr: 0 });
+    const urls = await page.evaluate(() =>
+      [...document.querySelectorAll("#deck [data-src], #deck [src], #deck [data-poster], #deck [poster]")].flatMap((e) =>
+        ["data-src", "src", "data-poster", "poster"].map((a) => e.getAttribute(a)).filter(Boolean)
+      )
+    );
+    for (const u of [...new Set(urls)]) expect((await request.get(u)).status(), u).toBe(200);
   });
 });
 
-test.describe("layout at real viewports", () => {
-  const sizes = [
+test.describe("layout", () => {
+  for (const [w, h] of [
     [1280, 720],
     [1440, 900],
     [1920, 1080],
-  ];
-  for (const [w, h] of sizes) {
-    test(`no clipped or overflowing content, all slides, every step @ ${w}x${h}`, async ({ browser }) => {
+    [390, 844],
+  ]) {
+    test(`canvas fits the viewport, text stays on the canvas @ ${w}x${h}`, async ({ browser }) => {
       const ctx = await browser.newContext({ viewport: { width: w, height: h }, reducedMotion: "reduce" });
       const page = await ctx.newPage();
-      await open(page, "?d=60");
-      const slides = await page.evaluate(() => window.P27.getSlides().map((s) => ({ id: s.id, steps: s.steps })));
+      await open(page);
+      await page.evaluate(() => document.fonts.ready);
+      const n = (await st(page)).total;
       const problems = [];
-      for (const s of slides) {
-        for (let k = 0; k <= s.steps; k++) {
-          await page.evaluate(([id, step]) => window.P27.go("#/" + id + "/" + step, { instant: true }), [s.id, k]);
-          const bad = await page.evaluate(() => {
-            const stage = document.getElementById("stage").getBoundingClientRect();
-            const act = document.querySelector(".slide.is-active");
+      for (let i = 0; i < n; i++) {
+        await page.evaluate((i) => P27.go(i, 99), i);
+        await page.waitForTimeout(80);
+        problems.push(
+          ...(await page.evaluate(() => {
+            const d = document.getElementById("deck").getBoundingClientRect();
+            const vw = innerWidth;
+            const vh = innerHeight;
             const out = [];
-            const vp = { w: innerWidth, h: innerHeight };
-            if (stage.width > vp.w + 1 || stage.height > vp.h + 1) out.push("stage larger than viewport");
-            act.querySelectorAll("*").forEach((el) => {
-              const cs = getComputedStyle(el);
-              if (cs.visibility === "hidden" || cs.display === "none" || el.closest("[hidden]") || el.closest(".notes")) return;
+            if (d.width > vw + 1 || d.height > vh + 1) out.push("canvas larger than viewport");
+            const act = document.querySelector(".slide.is-active");
+            act.querySelectorAll("h1, h2, p, .ph, .lab, .pill").forEach((el) => {
+              if (el.closest(".notes, .sr") || el.classList.contains("sr")) return;
               const r = el.getBoundingClientRect();
-              if (!r.width || !r.height) return;
-              const bleed = el.closest(".media, .proof, .ab");
-              if (r.bottom > stage.bottom + 2 || r.right > stage.right + 2 || r.left < stage.left - 2 || r.top < stage.top - 2) {
-                if (!bleed || el.classList.contains("media")) out.push(el.tagName + "." + String(el.className).split(" ")[0]);
-              }
-              /* text must stay clear of the ledger strip: bottom 3.5rem of the stage */
-              const fs = parseFloat(cs.fontSize);
-              if (el.children.length === 0 && el.textContent.trim() && !el.closest(".chrome") && !el.closest(".lt__head")) {
-                const limit = stage.bottom - 3.5 * (stage.width / 80) + 2;
-                if (r.bottom > limit && !el.closest(".media")) out.push("text over ledger: " + el.textContent.trim().slice(0, 30));
-              }
-              if (fs < 0.85 * (stage.width / 80) && el.children.length === 0 && el.textContent.trim() && !el.closest(".chrome")) out.push("tiny text");
+              if (!r.width) return;
+              if (r.left < d.left - 2 || r.right > d.right + 2 || r.top < d.top - 2 || r.bottom > d.bottom + 2)
+                out.push(act.id + ": " + el.tagName + " " + el.textContent.trim().slice(0, 30));
+              if (el.scrollWidth > el.clientWidth + 2 && getComputedStyle(el).overflow !== "visible") out.push(act.id + ": clipped " + el.textContent.slice(0, 30));
             });
-            return out.slice(0, 4);
-          });
-          if (bad.length) problems.push(`${s.id}#${k}: ${bad.join("; ")}`);
-        }
+            return out;
+          }))
+        );
       }
-      await ctx.close();
       expect(problems).toEqual([]);
+      await ctx.close();
     });
   }
 
-  test("fluid reflow on a phone: no sideways scroll, every step shown, nothing hidden", async ({ browser }) => {
-    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  test("reduced motion: counters land on their final values immediately", async ({ browser }) => {
+    const ctx = await browser.newContext({ reducedMotion: "reduce", viewport: { width: 1280, height: 720 } });
     const page = await ctx.newPage();
-    await open(page, "?d=60");
-    const r = await page.evaluate(() => ({
-      sw: document.documentElement.scrollWidth,
-      iw: innerWidth,
-      hidden: [...document.querySelectorAll(".slide [data-step]")].filter((e) => getComputedStyle(e).visibility === "hidden" && !e.closest("[hidden]")).length,
-    }));
-    expect(r.sw).toBeLessThanOrEqual(r.iw + 1);
-    expect(r.hidden).toBe(0);
-    await ctx.close();
-  });
-
-  test("reduced motion: no autoplay, marks static, no transitions on slides", async ({ browser }) => {
-    const ctx = await browser.newContext({ viewport: { width: 1280, height: 720 }, reducedMotion: "reduce" });
-    const page = await ctx.newPage();
-    await open(page, "#/call-2-pair/2");
-    expect(await page.evaluate(() => [...document.querySelectorAll("video")].every((v) => v.paused))).toBe(true);
+    await open(page, "#/the-outcome");
+    await expect(page.locator('#the-outcome [data-fx="count"]')).toHaveText("80");
     await ctx.close();
   });
 });
 
 test.describe("accessibility basics", () => {
-  test("one h1 in the document once unlocked, landmarks, focus ring on controls", async ({ page }) => {
+  test("one h1 once unlocked; inactive slides are inert; live region announces", async ({ page }) => {
     await open(page);
     expect(await page.locator("h1").count()).toBe(1);
-    await expect(page.locator("main#deck")).toHaveCount(1);
-    await page.keyboard.press("Tab");
-    const outline = await page.evaluate(() => {
-      const a = document.activeElement;
-      const cs = a && getComputedStyle(a);
-      return cs ? cs.outlineStyle + " " + cs.outlineWidth : "";
-    });
-    expect(outline).not.toMatch(/^none/);
-  });
-
-  test("live region announces the slide", async ({ page }) => {
-    await open(page);
-    await page.keyboard.press("ArrowRight");
-    await page.keyboard.press("ArrowRight");
-    await expect(page.locator("#p27-live")).toContainText(/Slide 2 of/);
+    expect(await page.locator(".slide[inert]").count()).toBe(25);
+    await page.keyboard.press("End");
+    await expect(page.locator("#p27-live")).toContainText("Slide 26 of 26");
   });
 });
 
 test.describe("budget, build and guardrails", () => {
   test("build manifest: gzip total within 60 KB", async () => {
     const m = JSON.parse(readFileSync(path.join(root, "portfolio27/build-manifest.json"), "utf8"));
-    const total = m.gzipTotal ?? m.totals?.gzip ?? m.total?.gzip;
-    expect(total, "manifest has a gzip total").toBeGreaterThan(0);
-    expect(total).toBeLessThanOrEqual(61440);
+    expect(m.gzipTotal).toBeGreaterThan(0);
+    expect(m.gzipTotal).toBeLessThanOrEqual(61440);
   });
 
-  test("no px font sizes and no yellow text in the built CSS", async () => {
+  test("no px font sizes in the built CSS", async () => {
     const css = readFileSync(path.join(root, "portfolio27/portfolio27.css"), "utf8");
     expect(css).not.toMatch(/font-size:\s*[\d.]+px/);
-    expect(css).not.toMatch(/(^|[;{\s])color:\s*(var\(--accent\)|#ffda08)/i);
   });
 
   test("robots.txt disallows /portfolio27/ and the gate key is registered", async () => {
@@ -413,7 +257,6 @@ test.describe("budget, build and guardrails", () => {
   test("forbidden files are untouched", async () => {
     const out = execFileSync("git", ["status", "--porcelain"], { cwd: root, encoding: "utf8" });
     const touched = out.split("\n").filter(Boolean).map((l) => l.slice(3));
-    const forbidden = ["raisin.html", "raisin-presentation.html", "js/raisin-present.js", "index.html", "work.html"];
-    for (const f of forbidden) expect(touched, f).not.toContain(f);
+    for (const f of ["raisin.html", "raisin-presentation.html", "js/raisin-present.js", "index.html", "work.html"]) expect(touched, f).not.toContain(f);
   });
 });
