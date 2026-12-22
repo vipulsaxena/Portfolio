@@ -7,12 +7,12 @@
     "facts": "d455c106"
   },
   "gzipBytes": {
-    "index.html": 10778,
+    "index.html": 10787,
     "portfolio27.css": 6977,
     "portfolio27.js": 8153,
     "facts.js": 934
   },
-  "gzipTotal": 26842,
+  "gzipTotal": 26851,
   "budgetBySeconds": {
     "30": 0,
     "45": 2355,
