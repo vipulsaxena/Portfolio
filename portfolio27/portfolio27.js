@@ -651,6 +651,36 @@ P.$(".end", el).style.transform = "translateY(" + (y - 20) + "px)";
 });
 },
 },
+cycle: {
+parts: function (el) {
+var s = el.closest(".slide");
+return { fr: P.$$(":scope > .fr", el), lb: P.$$(".cyc-l > li", s) };
+},
+show: function (el, i) {
+var p = FX.cycle.parts(el);
+p.fr.forEach(function (f, j) {
+f.classList.toggle("is-cur", j === i);
+});
+p.lb.forEach(function (l, j) {
+l.classList.toggle("is-cur", j === i);
+});
+},
+reset: function (el) {
+FX.cycle.show(el, 0);
+},
+run: function (el) {
+if (reduce()) return;
+var n = FX.cycle.parts(el).fr.length;
+var gap = num(el, "data-gap", 2600);
+var i = 0;
+function next() {
+i = (i + 1) % n;
+FX.cycle.show(el, i);
+timers.push(w.setTimeout(next, gap));
+}
+timers.push(w.setTimeout(next, num(el, "data-t", 0) + gap));
+},
+},
 swipe: {
 reset: function (el) {
 el.style.setProperty("--x", el.getAttribute("data-from") || "50");

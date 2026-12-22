@@ -6,6 +6,7 @@
      data-fx="bar"     data-to (0-1) data-dur data-t               scaleX from 0
      data-fx="regroup"                                             the conflict list regroups by risk
      data-fx="swipe"   data-to (0-100) data-t                      before/after divider moves
+     data-fx="cycle"   data-gap data-t                             one .fr frame at a time; the slide's .cyc-l labels follow
    An effect runs when its step is reached: data-fx-step, else the closest [data-step], else 0 (on entry).
    Reduced motion: every effect jumps to its end state. */
 (function (w, d) {
@@ -217,6 +218,36 @@
           });
           P.$(".end", el).style.transform = "translateY(" + (y - 20) + "px)";
         });
+      },
+    },
+    cycle: {
+      parts: function (el) {
+        var s = el.closest(".slide");
+        return { fr: P.$$(":scope > .fr", el), lb: P.$$(".cyc-l > li", s) };
+      },
+      show: function (el, i) {
+        var p = FX.cycle.parts(el);
+        p.fr.forEach(function (f, j) {
+          f.classList.toggle("is-cur", j === i);
+        });
+        p.lb.forEach(function (l, j) {
+          l.classList.toggle("is-cur", j === i);
+        });
+      },
+      reset: function (el) {
+        FX.cycle.show(el, 0);
+      },
+      run: function (el) {
+        if (reduce()) return;
+        var n = FX.cycle.parts(el).fr.length;
+        var gap = num(el, "data-gap", 2600);
+        var i = 0;
+        function next() {
+          i = (i + 1) % n;
+          FX.cycle.show(el, i);
+          timers.push(w.setTimeout(next, gap));
+        }
+        timers.push(w.setTimeout(next, num(el, "data-t", 0) + gap));
       },
     },
     swipe: {

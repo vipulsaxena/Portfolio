@@ -22,52 +22,6 @@
   height: 14px;
 }
 
-/* 01 hello */
-.p27 #hello .portrait {
-  left: 772px;
-  top: 64px;
-  width: 444px;
-  height: 592px;
-  border-radius: 44px;
-}
-.p27 #hello .name {
-  position: absolute;
-  left: 64px;
-  bottom: 72px;
-}
-
-/* 02 twelve years */
-.p27 #twelve-years .years {
-  left: 56px;
-  top: 40px;
-  display: flex;
-  align-items: baseline;
-  gap: 18px;
-}
-.p27 #twelve-years .big {
-  font-size: 18.75rem;
-}
-.p27 #twelve-years .lab {
-  font-size: 2.75rem;
-}
-.p27 #twelve-years .r2 {
-  left: 72px;
-  width: 1060px;
-  top: 470px;
-}
-.p27 #twelve-years .r2-base {
-  left: 72px;
-  width: 1062px;
-  top: 469px;
-  transform-origin: 0 50%;
-}
-
-/* 03 outside */
-.p27 #outside-work .photo {
-  position: absolute;
-  inset: 20px 10px 0 0;
-}
-
 /* 04 problem */
 .p27 #the-problem .old {
   left: 664px;
@@ -204,50 +158,6 @@
   border-radius: 125px 125px 28px 28px;
 }
 
-/* 07 range */
-.p27 #the-range .grid6 {
-  position: absolute;
-  left: 56px;
-  top: 64px;
-  display: grid;
-  grid-template-columns: repeat(3, 376px);
-  grid-template-rows: repeat(2, 280px);
-  gap: 24px 20px;
-}
-.p27 #the-range .tile {
-  position: relative;
-  border-radius: 28px;
-}
-.p27 #the-range .tile img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: top left;
-}
-
-/* 08 tested */
-.p27 #tested .pair {
-  top: 286px;
-  width: 560px;
-  border-radius: 32px;
-}
-.p27 #tested .pair.a {
-  left: 64px;
-}
-.p27 #tested .pair.b {
-  left: 656px;
-}
-.p27 #tested .cap {
-  position: absolute;
-  top: 244px;
-}
-.p27 #tested .c-a {
-  left: 68px;
-}
-.p27 #tested .c-b {
-  left: 660px;
-}
-
 /* 09 final */
 .p27 #winning-the-room .final {
   left: 64px;
@@ -365,12 +275,6 @@
   color: var(--ink);
   font-size: 2.125rem;
 }
-.p27 #the-outcome .r14 {
-  left: 66px;
-  right: 66px;
-  top: 560px;
-}
-
 /* 16 home: UI hero + magnifier lifted from the cards (FLIP from the cards' rect) */
 .p27 #home .phone {
   left: 420px;
@@ -493,34 +397,6 @@
   top: 640px;
 }
 
-/* 18 shipped */
-.p27 .ph-top {
-  left: 64px;
-  top: 40px;
-  z-index: 2;
-}
-.p27 #shipped .screens {
-  position: absolute;
-  left: 80px;
-  right: 80px;
-  top: 110px;
-  display: flex;
-  gap: 26px;
-}
-.p27 #shipped .scr {
-  position: relative;
-  flex: 1;
-  border-radius: 34px;
-}
-
-/* 20 built */
-.p27 #built-not-drawn .proto {
-  left: 290px;
-  top: 104px;
-  width: 700px;
-  border-radius: 36px;
-}
-
 /* 22 team */
 .p27 #the-team .coins {
   display: grid;
@@ -608,41 +484,6 @@
   font-size: 1.875rem;
 }
 
-/* 23 craft reel: drifts slowly while you narrate */
-.p27 #craft .reel {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 120px;
-  height: 480px;
-}
-.p27 #craft .reel-t {
-  position: absolute;
-  left: 64px;
-  top: 0;
-  display: flex;
-  gap: 24px;
-  height: 480px;
-}
-.p27 #craft.is-play .reel-t {
-  animation: 70s cubic-bezier(0.45, 0, 0.55, 1) 1.5s infinite alternate p27-drift;
-}
-@keyframes p27-drift {
-  to {
-    transform: translateX(calc(-100% + 1152px));
-  }
-}
-.p27 #craft .reel-i {
-  position: relative;
-  height: 480px;
-  flex: none;
-  border-radius: 32px;
-}
-.p27 #craft .reel-i :is(img, video) {
-  width: auto;
-  height: 100%;
-}
-
 /* 24 miss */
 .p27 #a-miss .miss {
   left: 300px;
@@ -657,21 +498,429 @@
   border-radius: 44px;
 }
 
-/* 25 next */
-.p27 #whats-next .cura {
-  left: 120px;
-  top: 64px;
-  width: 1040px;
-  border-radius: 36px;
+
+
+/* ---------- round 2 ---------- */
+
+/* hairline list, shared by key jobs and the one-at-a-time carousels */
+.p27 .hlist li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 64px;
+  border-top: 1.5px solid var(--hair);
+  font-size: 1.75rem;
+  font-weight: 450;
+  letter-spacing: -0.012em;
 }
-.p27 #whats-next .cura-p {
-  position: absolute;
-  left: 146px;
-  top: 92px;
+.p27 .hlist li:last-child {
+  border-bottom: 1.5px solid var(--hair);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .p27 #craft .reel-t {
-    animation: none !important;
+/* 01 hello: coverflow of featured work, Raisin in front */
+.p27 #hello .name {
+  position: absolute;
+  left: 64px;
+  top: 48px;
+  white-space: nowrap;
+}
+.p27 #hello .flow {
+  position: absolute;
+  inset: 0;
+  perspective: 1600px;
+}
+.p27 #hello .cf {
+  left: 360px;
+  top: 262px;
+  width: 560px;
+  height: 376px;
+  border-radius: 28px;
+}
+.p27 #hello .cf img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.p27 #hello .cf:nth-child(1) { transform: translateX(-720px) scale(0.56) rotateY(22deg); z-index: 1; filter: brightness(0.94); }
+.p27 #hello .cf:nth-child(2) { transform: translateX(-540px) scale(0.68) rotateY(22deg); z-index: 2; filter: brightness(0.96); }
+.p27 #hello .cf:nth-child(3) { transform: translateX(-310px) scale(0.82) rotateY(18deg); z-index: 3; }
+.p27 #hello .cf:nth-child(4) { transform: translateX(540px) scale(0.68) rotateY(-22deg); z-index: 2; filter: brightness(0.96); }
+.p27 #hello .cf:nth-child(5) { transform: translateX(310px) scale(0.82) rotateY(-18deg); z-index: 3; }
+.p27 #hello .cf:nth-child(6) { z-index: 5; box-shadow: 0 50px 90px -40px rgba(40, 30, 90, 0.6); }
+.p27 .is-play [data-in="deal"] {
+  animation: 1.2s var(--spring) calc(var(--t, 0) * 1ms) both p27-deal;
+}
+@keyframes p27-deal {
+  from {
+    opacity: 0;
+    transform: translateY(520px) scale(0.6);
   }
+}
+
+/* 02 raisin */
+.p27 #raisin .r-title {
+  position: absolute;
+  left: 64px;
+  top: 210px;
+}
+.p27 #raisin .r-sub {
+  position: absolute;
+  left: 68px;
+  top: 340px;
+  line-height: 1.3;
+}
+.p27 #raisin .bento {
+  position: absolute;
+  left: 470px;
+  top: 48px;
+  display: grid;
+  grid-template-columns: 250px 250px 222px;
+  grid-template-rows: repeat(3, 200px);
+  gap: 12px;
+}
+.p27 #raisin .bt {
+  position: relative;
+  border-radius: 24px;
+}
+.p27 #raisin .bt img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.p27 #raisin .bt-a { grid-column: 1 / 3; grid-row: 1; }
+.p27 #raisin .bt-b { grid-column: 3; grid-row: 1 / 4; }
+.p27 #raisin .bt-c { grid-column: 1; grid-row: 2; }
+.p27 #raisin .bt-d { grid-column: 2; grid-row: 2; }
+.p27 #raisin .bt-e { grid-column: 1 / 3; grid-row: 3; }
+
+/* 03 wealth hub: two drifting rows of real components around the title */
+.p27 #wealth-hub .mq {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 186px;
+  overflow: visible;
+}
+.p27 #wealth-hub .mq-top {
+  top: 28px;
+}
+.p27 #wealth-hub .mq-bot {
+  top: 506px;
+}
+.p27 #wealth-hub .mq-t {
+  display: flex;
+  width: max-content;
+  height: 100%;
+}
+.p27 #wealth-hub.is-active .mq-t {
+  animation: 80s linear infinite p27-mq;
+}
+.p27 #wealth-hub.is-active .mq-bot .mq-t {
+  animation-direction: reverse;
+  animation-duration: 70s;
+}
+@keyframes p27-mq {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.p27 #wealth-hub .wc {
+  height: 100%;
+  margin-right: 20px;
+  overflow: hidden;
+  border-radius: 22px;
+  corner-shape: squircle;
+  background: #fff;
+  box-shadow: 0 24px 50px -30px rgba(40, 30, 90, 0.45);
+}
+.p27 #wealth-hub .wc img {
+  width: auto;
+  height: 100%;
+}
+.p27 #wealth-hub .wh-c {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 252px;
+  text-align: center;
+}
+.p27 #wealth-hub .wh-c .lab {
+  margin-top: 10px;
+  color: var(--ink);
+}
+
+/* 05 key jobs */
+.p27 #key-jobs .kj-k {
+  position: absolute;
+  left: 66px;
+  top: 420px;
+}
+.p27 #key-jobs .kj {
+  position: absolute;
+  left: 700px;
+  right: 64px;
+  top: 64px;
+}
+.p27 #key-jobs .kj li {
+  height: 76px;
+}
+
+/* 06 block model */
+.p27 #block-model .bm-h {
+  position: absolute;
+  left: 64px;
+  top: 64px;
+}
+.p27 #block-model .blocks {
+  position: absolute;
+  left: 64px;
+  right: 64px;
+  top: 290px;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 16px;
+}
+.p27 #block-model .blk {
+  position: relative;
+  height: 172px;
+  border-radius: 28px;
+  corner-shape: squircle;
+}
+.p27 #block-model .blk span {
+  position: absolute;
+  left: 20px;
+  right: 16px;
+  bottom: 16px;
+  font-size: 1.3125rem;
+  font-weight: 500;
+  line-height: 1.15;
+}
+
+/* one-at-a-time carousel: labels on the left, one frame on the right */
+.p27 .cyc-l {
+  position: absolute;
+  left: 64px;
+  top: 96px;
+  width: 320px;
+}
+.p27 .cyc-l li {
+  color: var(--faint);
+  transition: color 0.4s var(--ease);
+}
+.p27 .cyc-l li::before {
+  content: "";
+  width: 0;
+  height: 12px;
+  margin-right: 0;
+  border-radius: 50%;
+  background: var(--ink);
+  transition: width 0.4s var(--spring), margin 0.4s var(--spring);
+}
+.p27 .cyc-l li.is-cur {
+  color: var(--ink);
+}
+.p27 .cyc-l li.is-cur::before {
+  width: 12px;
+  margin-right: 14px;
+}
+.p27 .cyc {
+  left: 440px;
+  top: 64px;
+  width: 776px;
+  height: 592px;
+  border-radius: 32px;
+}
+.p27 .cyc .fr {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.7s var(--ease);
+}
+.p27 .cyc .fr.is-cur {
+  opacity: 1;
+}
+.p27 .cyc .fr img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+.p27 .cyc-phone {
+  left: 560px;
+  top: 40px;
+  width: 340px;
+  height: 700px;
+  border-radius: 44px;
+}
+.p27 .ph-bot {
+  left: 64px;
+  bottom: 40px;
+}
+
+/* 10 tested */
+.p27 #tested .t-l {
+  position: absolute;
+  left: 64px;
+  top: 230px;
+  width: 300px;
+}
+.p27 #tested .t-l li {
+  color: var(--ink);
+}
+.p27 #tested.st-1 .t-l li:first-child {
+  color: var(--faint);
+}
+.p27 #tested .t-f {
+  left: 420px;
+  top: 200px;
+  width: 796px;
+  border-radius: 32px;
+}
+.p27 #tested .t-b {
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  transform: none;
+}
+.p27 #tested .t-b:not(.is-on) {
+  opacity: 0;
+}
+
+/* 16 outcome extras */
+.p27 #the-outcome .o-phone {
+  left: 830px;
+  top: 250px;
+  width: 340px;
+  border-radius: 44px;
+}
+.p27 #the-outcome .o-note {
+  left: 700px;
+  top: 120px;
+  width: 520px;
+  align-items: center;
+  gap: 18px;
+  padding: 22px 28px;
+  border-radius: 32px;
+  z-index: 2;
+}
+.p27 #the-outcome .o-ic {
+  flex: none;
+  width: 58px;
+  height: 58px;
+}
+.p27 #the-outcome .o-n1 {
+  display: flex;
+  justify-content: space-between;
+  font-size: 1.25rem;
+}
+.p27 #the-outcome .o-n1 span {
+  color: var(--faint);
+  font-size: 1rem;
+}
+.p27 #the-outcome .o-n2 {
+  margin-top: 4px;
+  font-size: 1.25rem;
+  line-height: 1.3;
+}
+.p27 #the-outcome .tl {
+  position: absolute;
+  left: 66px;
+  top: 470px;
+  width: 620px;
+  height: 150px;
+}
+.p27 #the-outcome .tl-line {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  top: 13px;
+  height: 3px;
+  background: var(--ink);
+}
+.p27 #the-outcome .tl-n {
+  position: absolute;
+  top: 0;
+  width: 220px;
+  display: flex;
+  flex-direction: column;
+}
+.p27 #the-outcome .tl-n:nth-child(2) { left: 0; align-items: flex-start; }
+.p27 #the-outcome .tl-n:nth-child(3) { left: 200px; align-items: center; }
+.p27 #the-outcome .tl-n:nth-child(4) { right: 0; align-items: flex-end; }
+.p27 #the-outcome .tl-n i {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 3px solid var(--ink);
+  background: #d29d80;
+}
+.p27 #the-outcome .tl-met i {
+  background: var(--ink);
+  box-shadow: 0 0 0 8px rgba(28, 26, 39, 0.12);
+}
+.p27 #the-outcome .tl-n b {
+  margin-top: 16px;
+  font-size: 1.625rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+.p27 #the-outcome .tl-n span {
+  margin-top: 2px;
+  font-size: 1.0625rem;
+  color: rgba(28, 26, 39, 0.65);
+}
+
+/* 22 built */
+.p27 #built-not-drawn .proto {
+  left: 64px;
+  top: 48px;
+  width: 1152px;
+  border-radius: 32px;
+}
+
+/* 23 orchestrate */
+.p27 #orchestrate .or-h {
+  position: absolute;
+  left: 64px;
+  top: 52px;
+}
+.p27 #orchestrate .or-s {
+  position: absolute;
+  left: 68px;
+  top: 128px;
+}
+.p27 #orchestrate .or-ui {
+  left: 64px;
+  top: 200px;
+  width: 1152px;
+  border-radius: 32px;
+}
+
+/* 28 cura */
+.p27 #whats-next .cu-h {
+  position: absolute;
+  left: 64px;
+  top: 64px;
+  width: 560px;
+}
+.p27 #whats-next .cu-p {
+  position: absolute;
+  left: 66px;
+  top: 330px;
+}
+.p27 #whats-next .cu-phone {
+  left: 620px;
+  top: 40px;
+  width: 380px;
+  border-radius: 44px;
+}
+.p27 #whats-next .cu-brief {
+  left: 700px;
+  top: 300px;
+  width: 520px;
+  border-radius: 34px;
+  box-shadow: 0 50px 90px -40px rgba(40, 30, 90, 0.55);
+}
+.p27 #wealth-hub .mq-d {
+  display: contents;
 }

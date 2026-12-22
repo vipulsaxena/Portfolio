@@ -45,14 +45,15 @@ test.describe("gate and locked state", () => {
 });
 
 test.describe("navigation", () => {
-  test("26 slides in the Gate 3 order, with talk budgets summing to about 39 minutes", async ({ page }) => {
+  test("29 slides in the approved order, with talk budgets summing to about 39 minutes", async ({ page }) => {
     await open(page);
     const s = await page.evaluate(() => P27.getSlides().map((x) => [x.id, x.budget]));
-    expect(s.length).toBe(26);
+    expect(s.length).toBe(29);
     expect(s[0][0]).toBe("hello");
-    expect(s[4][0]).toBe("the-conflict");
-    expect(s[15][0]).toBe("home");
-    expect(s[25][0]).toBe("for-you");
+    expect(s[1][0]).toBe("raisin");
+    expect(s[6][0]).toBe("the-conflict");
+    expect(s[17][0]).toBe("home");
+    expect(s[28][0]).toBe("for-you");
     const min = s.reduce((a, x) => a + x[1], 0) / 60;
     expect(min).toBeGreaterThan(36);
     expect(min).toBeLessThan(41);
@@ -78,7 +79,7 @@ test.describe("navigation", () => {
   test("deep links: #/id/step and #n; Home and End", async ({ page }) => {
     await open(page, "#/before-after/1");
     expect(await st(page)).toMatchObject({ id: "before-after", step: 1 });
-    await page.evaluate(() => (location.hash = "#16"));
+    await page.evaluate(() => (location.hash = "#18"));
     await expect.poll(async () => (await st(page)).id).toBe("home");
     await page.keyboard.press("End");
     expect((await st(page)).id).toBe("for-you");
@@ -114,7 +115,7 @@ test.describe("presenter", () => {
     await expect(page.locator("#p27-help")).toBeVisible();
     await page.keyboard.press("Escape");
     await page.keyboard.press("g");
-    await page.locator(".jump__item").nth(21).click();
+    await page.locator(".jump__item").nth(24).click();
     expect((await st(page)).id).toBe("the-team");
   });
 
@@ -134,20 +135,21 @@ test.describe("content rules", () => {
     for (const t of ph) expect(t).toMatch(/^To add: /);
   });
 
-  test("on-screen words stay near the Gate 3 budget (about 150)", async ({ page }) => {
+  test("on-screen words stay lean (Gate 3 budget plus the round-2 additions)", async ({ page }) => {
     await open(page);
     const words = await page.evaluate(() =>
       [...document.querySelectorAll("#deck .slide")]
         .map((s) => {
           const c = s.cloneNode(true);
-          c.querySelectorAll(".notes, .sr, .ph").forEach((n) => n.remove());
+          c.querySelectorAll(".notes, .sr, .ph, [aria-hidden=\"true\"]").forEach((n) => n.remove());
           return c.textContent;
         })
         .join(" ")
         .split(/\s+/)
         .filter((w) => /[a-z]/i.test(w)).length
     );
-    expect(words).toBeLessThanOrEqual(170);
+    console.log("on-screen words:", words);
+    expect(words).toBeLessThanOrEqual(240);
   });
 
   test("images have alt and dimensions; videos have poster, are muted, never autoplay", async ({ page }) => {
@@ -155,7 +157,7 @@ test.describe("content rules", () => {
     const bad = await page.evaluate(() => {
       const out = [];
       document.querySelectorAll("#deck img").forEach((i) => {
-        if (!i.alt || !i.getAttribute("width") || !i.getAttribute("height")) out.push(i.outerHTML.slice(0, 80));
+        if ((!i.alt && !i.closest('[aria-hidden="true"]')) || !i.getAttribute("width") || !i.getAttribute("height")) out.push(i.outerHTML.slice(0, 80));
       });
       document.querySelectorAll("#deck video").forEach((v) => {
         if (v.autoplay || !v.muted || !(v.getAttribute("poster") || v.getAttribute("data-poster"))) out.push(v.outerHTML.slice(0, 80));
@@ -163,6 +165,35 @@ test.describe("content rules", () => {
       return out;
     });
     expect(bad).toEqual([]);
+  });
+
+  test("never more than one screenshot visible at a time on a slide", async ({ browser }) => {
+    const ctx = await browser.newContext({ reducedMotion: "reduce", viewport: { width: 1280, height: 720 } });
+    const page = await ctx.newPage();
+    await open(page);
+    const n = (await st(page)).total;
+    const bad = [];
+    /* Allowed: intro coverflow, Raisin mockup photos, the Wealth Hub component carousel, before/after, and a UI with its lifted component. */
+    const allow = new Set(["hello", "raisin", "wealth-hub", "before-after", "home", "the-outcome", "whats-next"]);
+    for (let i = 0; i < n; i++) {
+      await page.evaluate((i) => P27.go(i, 99), i);
+      const r = await page.evaluate(() => {
+        const a = document.querySelector(".slide.is-active");
+        const vis = [...a.querySelectorAll("img, video")].filter((m) => {
+          let e = m;
+          while (e && e !== a) {
+            const cs = getComputedStyle(e);
+            if (cs.opacity === "0" || cs.display === "none") return false;
+            e = e.parentElement;
+          }
+          return true;
+        });
+        return [a.id, vis.length];
+      });
+      if (!allow.has(r[0]) && r[1] > 1) bad.push(r.join(": "));
+    }
+    expect(bad).toEqual([]);
+    await ctx.close();
   });
 
   test("every media file the deck references exists", async ({ page, request }) => {
@@ -231,9 +262,9 @@ test.describe("accessibility basics", () => {
   test("one h1 once unlocked; inactive slides are inert; live region announces", async ({ page }) => {
     await open(page);
     expect(await page.locator("h1").count()).toBe(1);
-    expect(await page.locator(".slide[inert]").count()).toBe(25);
+    expect(await page.locator(".slide[inert]").count()).toBe(28);
     await page.keyboard.press("End");
-    await expect(page.locator("#p27-live")).toContainText("Slide 26 of 26");
+    await expect(page.locator("#p27-live")).toContainText("Slide 29 of 29");
   });
 });
 
