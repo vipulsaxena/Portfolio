@@ -78,7 +78,7 @@
   margin: -22px 0 0 -22px;
   border-radius: 50%;
   background: #fff;
-  box-shadow: 0 8px 24px -8px rgba(28, 26, 39, 0.5);
+  box-shadow: var(--sh-card);
 }
 .p27 #before-after .pill {
   position: absolute;
@@ -266,7 +266,7 @@
   border-radius: 36px;
   corner-shape: squircle;
   background: #fff;
-  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.03), 0 30px 60px -28px rgba(40, 30, 90, 0.4);
+  box-shadow: var(--rim), var(--sh-card);
 }
 .p27 #the-team .card .k {
   font-size: 1.375rem;
@@ -381,7 +381,7 @@
 .p27 #hello .cf:nth-child(3) { transform: translateX(-310px) scale(0.82) rotateY(18deg); z-index: 3; }
 .p27 #hello .cf:nth-child(4) { transform: translateX(540px) scale(0.68) rotateY(-22deg); z-index: 2; filter: brightness(0.96); }
 .p27 #hello .cf:nth-child(5) { transform: translateX(310px) scale(0.82) rotateY(-18deg); z-index: 3; }
-.p27 #hello .cf:nth-child(6) { z-index: 5; box-shadow: 0 50px 90px -40px rgba(40, 30, 90, 0.6); }
+.p27 #hello .cf:nth-child(6) { z-index: 5; box-shadow: var(--rim), var(--sh-lift); }
 .p27 .is-play [data-in="deal"] {
   animation: 1.2s var(--spring) calc(var(--t, 0) * 1ms) both p27-deal;
 }
@@ -466,7 +466,7 @@
   border-radius: 22px;
   corner-shape: squircle;
   background: #fff;
-  box-shadow: 0 24px 50px -30px rgba(40, 30, 90, 0.45);
+  box-shadow: var(--rim), var(--sh-card);
 }
 .p27 #wealth-hub .wc img {
   width: auto;
@@ -567,7 +567,7 @@
 }
 .p27 .cyc .fr {
   position: absolute;
-  inset: 0;
+  inset: var(--bz);
   opacity: 0;
   transition: opacity 0.7s var(--ease);
 }
@@ -658,7 +658,7 @@
   height: 28px;
   border-radius: 50%;
   border: 3px solid var(--ink);
-  background: #d29d80;
+  background: #e8cab7;
 }
 .p27 #the-outcome .tl-met i {
   background: var(--ink);
@@ -833,7 +833,7 @@
   border-radius: 36px;
   corner-shape: squircle;
   background: rgba(255, 255, 255, 0.72);
-  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.03), 0 40px 80px -50px rgba(40, 30, 90, 0.45);
+  box-shadow: var(--rim), var(--sh-card);
 }
 .p27 #the-structure .tile {
   width: 132px;
@@ -1090,4 +1090,7 @@
   position: absolute;
   left: 66px;
   top: 620px;
+}
+.p27 #before-after .cmp {
+  box-shadow: var(--rim), var(--sh-ui);
 }
