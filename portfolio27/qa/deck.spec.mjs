@@ -45,15 +45,15 @@ test.describe("gate and locked state", () => {
 });
 
 test.describe("navigation", () => {
-  test("29 slides in the approved order, with talk budgets summing to about 39 minutes", async ({ page }) => {
+  test("28 slides in the approved order, with talk budgets summing to about 38 minutes", async ({ page }) => {
     await open(page);
     const s = await page.evaluate(() => P27.getSlides().map((x) => [x.id, x.budget]));
-    expect(s.length).toBe(29);
+    expect(s.length).toBe(28);
     expect(s[0][0]).toBe("hello");
     expect(s[1][0]).toBe("raisin");
     expect(s[5][0]).toBe("the-structure");
     expect(s[15][0]).toBe("home");
-    expect(s[28][0]).toBe("for-you");
+    expect(s[27][0]).toBe("thanks");
     const min = s.reduce((a, x) => a + x[1], 0) / 60;
     expect(min).toBeGreaterThan(36);
     expect(min).toBeLessThan(41);
@@ -82,7 +82,7 @@ test.describe("navigation", () => {
     await page.evaluate(() => (location.hash = "#16"));
     await expect.poll(async () => (await st(page)).id).toBe("home");
     await page.keyboard.press("End");
-    expect((await st(page)).id).toBe("for-you");
+    expect((await st(page)).id).toBe("thanks");
     await page.keyboard.press("Home");
     expect((await st(page)).id).toBe("hello");
   });
@@ -263,9 +263,9 @@ test.describe("accessibility basics", () => {
   test("one h1 once unlocked; inactive slides are inert; live region announces", async ({ page }) => {
     await open(page);
     expect(await page.locator("h1").count()).toBe(1);
-    expect(await page.locator(".slide[inert]").count()).toBe(28);
+    expect(await page.locator(".slide[inert]").count()).toBe(27);
     await page.keyboard.press("End");
-    await expect(page.locator("#p27-live")).toContainText("Slide 29 of 29");
+    await expect(page.locator("#p27-live")).toContainText("Slide 28 of 28");
   });
 });
 
