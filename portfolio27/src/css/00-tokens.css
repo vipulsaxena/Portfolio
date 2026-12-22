@@ -13,6 +13,19 @@
   font-display: swap;
 }
 @font-face {
+  font-family: "P27 News Italic";
+  src: url("fonts/news-i.woff2") format("woff2");
+  font-weight: 300 500;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "P27 Mono";
+  src: url("fonts/mono.woff2") format("woff2");
+  font-weight: 400 500;
+  font-display: swap;
+}
+@font-face {
   font-family: "P27 Inter";
   src: url("fonts/inter.woff2") format("woff2");
   font-weight: 100 900;
@@ -23,6 +36,10 @@
   --font: "P27 Jost", "Jost", system-ui, sans-serif;
   --serif: "P27 News", "Newsreader", Georgia, serif;
   --num: "P27 Inter", "Inter", system-ui, sans-serif;
+  /* display: Inter at its display optical size; accent: one italic serif word; mono: labels */
+  --display: "P27 Inter", "Inter", system-ui, sans-serif;
+  --accent: "P27 News Italic", "Newsreader", Georgia, serif;
+  --mono: "P27 Mono", ui-monospace, "SF Mono", Menlo, monospace;
 
   --ink: #1c1a27;
   --muted: #6d6779;

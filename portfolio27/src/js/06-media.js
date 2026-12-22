@@ -48,9 +48,27 @@
     });
   };
 
-  function stepPlay(s) {
-    P.$$("video[data-play-step]", s.el).forEach(function (v) {
-      if (P.int(v.getAttribute("data-play-step"), -1) === s.step) P.playVideo(v);
+  /* On entry, a video waits for the slide's entrance to settle, as a Keynote build would. */
+  var entryTimer = 0;
+  function stepPlay(s, entry) {
+    w.clearTimeout(entryTimer);
+    var go = function () {
+      P.$$("video[data-play-step]", s.el).forEach(function (v) {
+        if (P.int(v.getAttribute("data-play-step"), -1) === s.step) P.playVideo(v);
+      });
+    };
+    if (entry) entryTimer = w.setTimeout(go, 1000);
+    else go();
+  }
+  /* Warm the next slide: decode its images and buffer its videos before they are needed. */
+  function warm(el) {
+    P.hydrate(el);
+    P.$$("img", el).forEach(function (im) {
+      if (im.decode) im.decode().catch(function () {});
+    });
+    P.$$("video", el).forEach(function (v) {
+      P.armVideo(v);
+      v.preload = "auto";
     });
   }
 
@@ -60,15 +78,17 @@
       if (s.fromEl) P.resetVideos(s.fromEl);
       P.hydrate(s.el);
       P.$$("video", s.el).forEach(P.armVideo);
-      stepPlay(s);
+      stepPlay(s, true);
       P.idle(function () {
         var flow = P.getFlow();
         var n = flow[s.index + 1];
-        if (n) P.hydrate(n.el);
+        var b = flow[s.index - 1];
+        if (n) warm(n.el);
+        if (b) P.hydrate(b.el);
       });
     });
     P.on("p27:stepchange", function (e) {
-      stepPlay(e.detail);
+      stepPlay(e.detail, false);
     });
   });
 })(window, document);
