@@ -141,7 +141,8 @@ test.describe("content rules", () => {
       [...document.querySelectorAll("#deck .slide")]
         .map((s) => {
           const c = s.cloneNode(true);
-          c.querySelectorAll(".notes, .sr, .ph, [aria-hidden=\"true\"]").forEach((n) => n.remove());
+          /* .is-ui: rebuilt product UI (like a screenshot), not slide copy */
+          c.querySelectorAll(".notes, .sr, .ph, .is-ui, [aria-hidden=\"true\"]").forEach((n) => n.remove());
           return c.textContent;
         })
         .join(" ")
@@ -149,7 +150,7 @@ test.describe("content rules", () => {
         .filter((w) => /[a-z]/i.test(w)).length
     );
     console.log("on-screen words:", words);
-    expect(words).toBeLessThanOrEqual(240);
+    expect(words).toBeLessThanOrEqual(250); // +10 for the round-6 mono eyebrows
   });
 
   test("images have alt and dimensions; videos have poster, are muted, never autoplay", async ({ page }) => {

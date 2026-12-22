@@ -33,8 +33,18 @@
     });
   }
 
+  /* Fit inside the visible viewport, clear of notches and the home indicator. */
   function fit() {
-    var k = Math.min(w.innerWidth / 1280, w.innerHeight / 720);
+    var vv = w.visualViewport;
+    var W = vv ? vv.width : w.innerWidth;
+    var H = vv ? vv.height : w.innerHeight;
+    var sf = d.getElementById("p27-safe");
+    if (sf) {
+      var cs = w.getComputedStyle(sf);
+      W -= (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0);
+      H -= (parseFloat(cs.paddingTop) || 0) + (parseFloat(cs.paddingBottom) || 0);
+    }
+    var k = Math.min(W / 1280, H / 720);
     deck.style.setProperty("--k", k.toFixed(4));
   }
 
@@ -189,6 +199,7 @@
       read();
       fit();
       w.addEventListener("resize", fit);
+      if (w.visualViewport) w.visualViewport.addEventListener("resize", fit);
       d.addEventListener("keydown", onKey);
       stage.addEventListener("click", onClick);
       stage.addEventListener("touchstart", onTouchStart, { passive: true });

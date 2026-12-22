@@ -253,9 +253,25 @@ v.currentTime = 0;
 }
 });
 };
-function stepPlay(s) {
+var entryTimer = 0;
+function stepPlay(s, entry) {
+w.clearTimeout(entryTimer);
+var go = function () {
 P.$$("video[data-play-step]", s.el).forEach(function (v) {
 if (P.int(v.getAttribute("data-play-step"), -1) === s.step) P.playVideo(v);
+});
+};
+if (entry) entryTimer = w.setTimeout(go, 1000);
+else go();
+}
+function warm(el) {
+P.hydrate(el);
+P.$$("img", el).forEach(function (im) {
+if (im.decode) im.decode().catch(function () {});
+});
+P.$$("video", el).forEach(function (v) {
+P.armVideo(v);
+v.preload = "auto";
 });
 }
 P.register("media", function () {
@@ -264,15 +280,17 @@ var s = e.detail;
 if (s.fromEl) P.resetVideos(s.fromEl);
 P.hydrate(s.el);
 P.$$("video", s.el).forEach(P.armVideo);
-stepPlay(s);
+stepPlay(s, true);
 P.idle(function () {
 var flow = P.getFlow();
 var n = flow[s.index + 1];
-if (n) P.hydrate(n.el);
+var b = flow[s.index - 1];
+if (n) warm(n.el);
+if (b) P.hydrate(b.el);
 });
 });
 P.on("p27:stepchange", function (e) {
-stepPlay(e.detail);
+stepPlay(e.detail, false);
 });
 });
 })(window, document);
@@ -306,7 +324,16 @@ notes: n ? n.textContent.replace(/[ \t]+/g, " ").replace(/\n\s*\n+/g, "\n\n").tr
 });
 }
 function fit() {
-var k = Math.min(w.innerWidth / 1280, w.innerHeight / 720);
+var vv = w.visualViewport;
+var W = vv ? vv.width : w.innerWidth;
+var H = vv ? vv.height : w.innerHeight;
+var sf = d.getElementById("p27-safe");
+if (sf) {
+var cs = w.getComputedStyle(sf);
+W -= (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0);
+H -= (parseFloat(cs.paddingTop) || 0) + (parseFloat(cs.paddingBottom) || 0);
+}
+var k = Math.min(W / 1280, H / 720);
 deck.style.setProperty("--k", k.toFixed(4));
 }
 function detail(fromEl) {
@@ -447,6 +474,7 @@ counter = d.getElementById("p27-counter");
 read();
 fit();
 w.addEventListener("resize", fit);
+if (w.visualViewport) w.visualViewport.addEventListener("resize", fit);
 d.addEventListener("keydown", onKey);
 stage.addEventListener("click", onClick);
 stage.addEventListener("touchstart", onTouchStart, { passive: true });
