@@ -13,6 +13,7 @@
     "olxAccessGranted",
     "n26AccessGranted",
     "gomartAccessGranted",
+    "portfolio27AccessGranted",
   ];
   var EXPECTED_SHA256 = "28f0ee33f463deb755ce881ff9987ab2e6cf13844f03246eaf775680d2ca0f92";
 

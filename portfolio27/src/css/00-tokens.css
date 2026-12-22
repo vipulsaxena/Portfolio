@@ -1,0 +1,56 @@
+/* Tokens. Locked Gate 2 system: flat pastel stages, Jost text, Newsreader headlines, Inter numbers.
+   The stage is a 1280 x 720 canvas scaled to fit; lengths are design pixels, font sizes are rem (1rem = 16 design px). */
+@font-face {
+  font-family: "P27 Jost";
+  src: url("fonts/jost.woff2") format("woff2");
+  font-weight: 300 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "P27 News";
+  src: url("fonts/news.woff2") format("woff2");
+  font-weight: 300 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "P27 Inter";
+  src: url("fonts/inter.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  --font: "P27 Jost", "Jost", system-ui, sans-serif;
+  --serif: "P27 News", "Newsreader", Georgia, serif;
+  --num: "P27 Inter", "Inter", system-ui, sans-serif;
+
+  --ink: #1c1a27;
+  --muted: #6d6779;
+  --faint: #8c8796;
+  --hair: rgba(28, 26, 39, 0.32);
+  --hair-soft: rgba(28, 26, 39, 0.12);
+  --paper: #f4f2f7;
+  --glass: rgba(255, 255, 255, 0.84);
+
+  /* Raisin risk colours, sampled from the shipped app */
+  --sav: #61aeff;
+  --inv: #fec16a;
+  --ret: #74bb6c;
+  --wal: #5f7287;
+  --track: #e4e7ed;
+  --violet: #9a7be0;
+
+  --tone-lav: linear-gradient(180deg, #eceaf2 0%, #e2ddec 100%);
+  --tone-peach: linear-gradient(180deg, #ecd3c3 0%, #e4c2ae 100%);
+  --tone-mist: linear-gradient(180deg, #eeecf3 0%, #e4e0ec 100%);
+
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --wipe: cubic-bezier(0.6, 0, 0.2, 1);
+  /* Overwritten at boot by a sampled spring (see 20-motion.js). */
+  --spring: cubic-bezier(0.25, 1.15, 0.4, 1);
+
+  --z-stage: 1;
+  --z-chrome: 10;
+  --z-ui: 40;
+  --z-overlay: 100;
+}

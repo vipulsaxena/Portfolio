@@ -1,0 +1,18 @@
+# Generated visual QA output — reproduce with `node qa/shots.mjs <width> <height>`.
+qa/.shots/
+qa/artifacts/
+qa/test-results/
+
+# One-off local QA helpers and text dumps.
+qa/.ui.mjs
+qa/.dump.mjs
+qa/.deck-text.md
+qa/.probe.mjs
+
+.DS_Store
+
+# Private notes (interview feedback). Never commit: the repo is public.
+knowledge/private/
+
+# Handoff notes live in Notion, never in this public repo.
+CONTINUATION.md

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en" class="portfolio27-locked">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="color-scheme" content="light">
+<title>Vipul Saxena · Portfolio</title>
+<link rel="icon" href="/fav.png" sizes="32x32" type="image/png">
+<style>.gate{display:none}html.portfolio27-locked{overflow:hidden;background:#fff}html.portfolio27-locked body>:not(.gate){display:none!important}html.portfolio27-locked .gate{display:flex}html.p27-checking .gate{visibility:hidden}</style>
+<link rel="preload" href="/portfolio27/fonts/news.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/portfolio27/fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/portfolio27/portfolio27.css?v={{V_CSS}}">
+<script src="/js/portfolio-gate.js"></script>
+<script src="/js/portfolio-access-bootstrap.js"></script>
+<script>
+(function () {
+  "use strict";
+  var K = "portfolio27AccessGranted", L = "portfolio27-locked";
+  var G = window.PortfolioGate, root = document.documentElement;
+  var had = false, follow = false;
+  try {
+    had = sessionStorage.getItem(K) === "1";
+    follow = !!(sessionStorage.getItem("vipulFollow") || sessionStorage.getItem("vipulPresent"));
+  } catch (_) {}
+  PortfolioAccessBootstrap.run({ key: "portfolio27AccessGranted", lockedClass: "portfolio27-locked" });
+  var urlOk = !!(G && G.hasUrlAccess && G.hasUrlAccess());
+  if (window.__gateAllow && !urlOk && !had && follow) {
+    try { sessionStorage.removeItem(K); } catch (_) {}
+    window.__gateAllow = false;
+    root.classList.add(L);
+  }
+  if (urlOk) { G.grant(K); window.__gateAllow = true; root.classList.remove(L); }
+  try {
+    var u = new URL(location.href);
+    if (u.searchParams.has("password")) {
+      window.__p27Key = u.searchParams.get("password");
+      u.searchParams.delete("password");
+      history.replaceState(history.state, "", u.pathname + u.search + u.hash);
+    }
+  } catch (_) {}
+})();
+</script>
+<script src="/portfolio27/facts.js?v={{V_FACTS}}" defer></script>
+<script src="/portfolio27/portfolio27.js?v={{V_JS}}" defer></script>
+</head>
+<body class="p27">
+<a class="skip" href="#deck">Skip to slide</a>
+
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle" aria-describedby="gateHint">
+  <div class="pw-card" role="document">
+    <p class="pw-eyebrow"><span aria-hidden="true">🔒</span> Protected presentation</p>
+    <h1 class="pw-title" id="gateTitle">Enter password to view</h1>
+    <p class="pw-desc" id="gateHint">This presentation is unlisted and password-protected. Enter the password to continue.</p>
+    <form id="gateForm" novalidate>
+      <input id="gateInput" class="pw-input" name="password" type="password" placeholder="Password" aria-label="Password" autofocus required autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-describedby="gateError">
+      <p id="gateError" class="pw-error" role="alert" aria-live="assertive"></p>
+      <div class="pw-actions">
+        <a class="pw-back" href="/">&larr; Back home</a>
+        <button type="submit" class="pw-btn" id="gateSubmit">Unlock</button>
+      </div>
+    </form>
+    <noscript><p class="pw-desc">JavaScript is required to open this page.</p></noscript>
+  </div>
+</div>
+
+<div class="stage" id="stage" data-tone="lav">
+  <div class="tones" aria-hidden="true"><i class="t-lav"></i><i class="t-peach"></i><i class="t-mist"></i></div>
+  <p class="sr">Portfolio presentation by Vipul Saxena. Use the arrow keys to move through it; press question mark for keys.</p>
+  <main id="deck" aria-label="Slides" aria-roledescription="presentation" tabindex="-1">
+<!--SLIDES-->
+  </main>
+</div>
+<div class="progress" aria-hidden="true"><i id="p27-bar"></i></div>
+<p class="counter" id="p27-counter" aria-hidden="true">00 / 00</p>
+
+<div class="sr" id="p27-live" role="status" aria-live="polite" aria-atomic="true"></div>
+
+<!-- Presenter UI containers: empty and hidden until asked for. 30-presenter.js fills them. -->
+<aside class="p27-ui" id="p27-notes" role="complementary" aria-label="Speaker notes" hidden></aside>
+<div class="p27-ui" id="p27-jump" role="dialog" aria-modal="true" aria-label="Jump to slide" hidden></div>
+<div class="p27-ui" id="p27-help" role="dialog" aria-modal="true" aria-label="Keyboard help" hidden></div>
+<div class="p27-ui" id="p27-timer" aria-label="Timer" hidden></div>
+<div class="p27-ui" id="p27-toast" aria-hidden="true" hidden></div>
+</body>
+</html>

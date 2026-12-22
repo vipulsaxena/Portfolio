@@ -1,0 +1,161 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Portfolio27 — samples, keynote style</title>
+<style>
+@font-face{font-family:Jost;src:url({{jost}}) format("woff2");font-weight:300 700}
+@font-face{font-family:News;src:url({{news}}) format("woff2");font-weight:300 600}
+@font-face{font-family:InterV;src:url({{inter}}) format("woff2");font-weight:100 900}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#0e0e10;overflow:hidden}
+#fit{position:absolute;left:50%;top:calc(50% - 24px);width:1280px;height:720px;cursor:pointer}
+.s{position:absolute;inset:0;overflow:hidden;display:none;font-family:Jost,sans-serif;color:#1c1a27;-webkit-font-smoothing:antialiased;
+  --ink:#1c1a27;--mut:#6d6779;--hair:rgba(28,26,39,.32);--blue:#4f8ff2;--sav:#61aeff;--inv:#fec16a;--ret:#74bb6c}
+.s.on{display:block}
+#bar{position:fixed;left:0;right:0;bottom:0;height:48px;display:flex;align-items:center;justify-content:center;gap:6px;font:13px/1 system-ui,sans-serif}
+#bar button{font:inherit;color:#ddd;background:#2a2a2d;border:0;border-radius:6px;padding:9px 13px;cursor:pointer}#bar button.on{background:#f2f2f2;color:#111}#bar i{width:12px}
+.serif{font-family:News,Georgia,serif;font-variation-settings:"opsz" 60;font-weight:400;letter-spacing:-.012em}
+.dotfill{background-color:var(--blue);background-image:radial-gradient(circle,rgba(255,255,255,.38) .9px,transparent 1.3px);background-size:4px 4px}
+@keyframes fade{from{opacity:0}}@keyframes up{from{opacity:0;transform:translateY(26px)}}
+@keyframes rise{from{transform:translateY(760px)}}
+
+/* ===== 1 · list slide ===== */
+.a{background:linear-gradient(180deg,#eceaf2 0%,#e2ddec 100%)}
+.a h1{position:absolute;left:60px;top:70px;width:560px;font-size:68px;line-height:1.08}
+.a .my{position:absolute;left:62px;top:400px;font-size:28px;font-weight:450;color:var(--mut);letter-spacing:-.01em;opacity:0;transform:translateY(14px);transition:all .8s var(--spr)}
+.a .my.on{opacity:1;transform:none}
+.a .list{position:absolute;left:700px;right:64px;top:64px;height:600px}
+.a .row{position:absolute;left:0;right:0;top:0;height:74px;display:flex;align-items:center;font-size:33px;font-weight:450;letter-spacing:-.012em;transition:transform 1s var(--spr)}
+.a .row::before{content:"";position:absolute;left:0;right:0;top:0;height:1.5px;background:var(--hair);transform-origin:0 50%}
+.a .row .d{width:0;height:14px;border-radius:50%;margin-right:0;transition:width .5s var(--spr),margin .5s var(--spr)}
+.a .list.g .row .d{width:14px;margin-right:18px}
+.a .row[data-c=sav] .d{background:var(--sav)}.a .row[data-c=inv] .d{background:var(--inv)}.a .row[data-c=ret] .d{background:var(--ret)}
+.a .grp{position:absolute;left:0;top:0;font-size:19px;font-weight:500;letter-spacing:.01em;color:var(--mut);opacity:0;transition:opacity .5s ease .25s,transform 1s var(--spr)}
+.a .list.g .grp{opacity:1}
+.a .end{position:absolute;left:0;right:0;height:1.5px;background:var(--hair);transition:transform 1s var(--spr)}
+.play.a h1{animation:up 1s var(--spr) both}
+.play.a .row{animation:up .8s var(--spr) both}.play.a .row::before{animation:wipe .9s cubic-bezier(.6,0,.2,1) both}
+@keyframes wipe{from{transform:scaleX(0)}}
+
+/* ===== 2 · UI hero + magnified component ===== */
+.b{background:linear-gradient(180deg,#d6a487,#cf977b)}
+.b .ui{position:absolute;left:420px;top:10px;width:440px;height:930px;border-radius:44px;overflow:hidden;background:#fff;box-shadow:0 30px 80px -30px rgba(90,40,15,.35)}
+.b .ui img{display:block;width:100%}
+.b .mag{position:absolute;left:72px;top:300px;width:1136px;height:236px;border-radius:52px;
+  background:rgba(255,255,255,.84);backdrop-filter:blur(34px) saturate(1.3);-webkit-backdrop-filter:blur(30px) saturate(1.4);
+  box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.75),0 30px 70px -30px rgba(90,40,15,.35);display:flex;opacity:0;transform-origin:0 0}
+.b .half{flex:1;position:relative;padding:48px 40px 0 186px}
+.b .half+.half::before{content:"";position:absolute;left:0;top:40px;bottom:40px;width:1.5px;background:rgba(28,26,39,.1)}
+.b .lb{font-size:34px;font-weight:500;color:#8c8796;letter-spacing:-.01em}
+.b .vl{margin-top:12px;display:flex;align-items:baseline;gap:12px;font-family:InterV;font-feature-settings:"tnum"}
+.b .vl b{font-size:48px;font-weight:600;letter-spacing:-.04em;color:var(--ink)}
+.b .vl span{font-size:28px;font-weight:500;color:#9a95a3;letter-spacing:-.02em}
+.b .ring{position:absolute;left:44px;top:50%;width:118px;height:118px;margin-top:-59px}
+.b .ring circle{fill:none;stroke-width:15;stroke-linecap:round}
+.b .ring .trk{stroke:#e4e7ed}
+.play.b .ui{animation:rise 1.2s var(--spr) both}
+
+/* ===== 3 · three columns ===== */
+.c{background:linear-gradient(180deg,#eeecf3,#e4e0ec)}
+.c .col{position:absolute;top:0;bottom:0;width:426px}
+.c .col::before{content:"";position:absolute;left:0;top:-10px;bottom:-10px;width:1.5px;background:var(--hair);transform-origin:50% 0}
+.c .c1{left:20px}.c .c2{left:446px}.c .c3{left:872px}
+.c h2{position:absolute;left:40px;top:44px;width:330px;font-size:44px;font-weight:450;line-height:1.08;letter-spacing:-.018em}
+.c .obj{position:absolute;left:40px;right:30px;bottom:56px;height:330px}
+.c .coins{display:grid;grid-template-columns:repeat(4,72px);gap:16px 18px;position:absolute;left:0;bottom:10px}
+.c .coins i{width:72px;height:72px;border-radius:50%;transform:scale(0);box-shadow:inset 0 -6px 0 rgba(0,0,0,.08),0 14px 20px -12px rgba(40,30,90,.45)}
+.c .coins i:nth-child(odd){background-color:#9a7be0}
+.c .coins i.on{transform:scale(1);transition:transform .7s var(--spr)}
+.c .card{position:absolute;left:0;right:10px;bottom:30px;height:196px;border-radius:36px;background:#fff;padding:30px 30px;
+  box-shadow:0 1px 0 rgba(0,0,0,.03),0 30px 60px -28px rgba(40,30,90,.4);opacity:0}
+.c .card .k{font-size:22px;font-weight:500;color:#8c8796}
+.c .card .seg{display:flex;gap:8px;height:52px;margin-top:20px}
+.c .card .seg b{border-radius:14px;transform-origin:0 50%}
+.c .card .lg{display:flex;gap:18px;margin-top:18px;font-size:17px;white-space:nowrap;font-weight:500;color:var(--mut)}
+.c .card .lg em{font-style:normal;color:var(--ink);font-weight:600;font-family:InterV;font-feature-settings:"tnum";margin-right:5px}
+.c .days{position:absolute;left:0;bottom:24px;right:20px}
+.c .days .n{font-size:150px;font-weight:500;letter-spacing:-.05em;line-height:.9;font-feature-settings:"tnum"}
+.c .days .u{font-size:30px;font-weight:450;color:var(--mut);margin-top:10px}
+.c .ticks{position:absolute;left:0;right:20px;top:0;height:60px;display:flex;justify-content:space-between;align-items:flex-start}
+.c .ticks i{width:1.5px;height:22px;background:var(--ink);opacity:.35;transition:height .4s var(--spr),opacity .3s}
+.c .ticks i.on{height:58px;opacity:1}
+.play.c .col::before{animation:grow 1s cubic-bezier(.6,0,.2,1) both}.play.c .c2::before{animation-delay:.1s}.play.c .c3::before{animation-delay:.2s}
+.play.c h2{animation:up .9s var(--spr) .25s both}.play.c .c2 h2{animation-delay:.38s}.play.c .c3 h2{animation-delay:.51s}
+@keyframes grow{from{transform:scaleY(0)}}
+@media (prefers-reduced-motion:reduce){.play,.play *{animation:none!important;transition:none!important}}
+</style></head><body>
+<div id="fit">
+
+<section class="s a">
+ <h1 class="serif">List what we sell, or show what you hold?</h1>
+ <div class="my">My call: group it by risk.</div>
+ <div class="list">
+  <div class="grp" data-g="sav">Savings</div><div class="grp" data-g="inv">Investments</div><div class="grp" data-g="ret">Retirement</div>
+  <div class="row" data-c="sav" data-k="2"><span class="d"></span>Overnight deposit</div>
+  <div class="row" data-c="inv" data-k="1"><span class="d"></span>Wealth management</div>
+  <div class="row" data-c="sav" data-k="1"><span class="d"></span>Fixed term deposit</div>
+  <div class="row" data-c="ret" data-k="1"><span class="d"></span>Pension</div>
+  <div class="row" data-c="sav" data-k="3"><span class="d"></span>Notice account</div>
+  <div class="end"></div>
+ </div>
+</section>
+
+<section class="s b">
+ <div class="ui"><img src="{{home}}" alt="Wealth Hub home"></div>
+ <div class="mag">
+  <div class="half"><div class="lb">Portfolio</div><div class="vl"><b>€<span class="v" style="font-size:inherit;color:inherit;font-weight:inherit">0.00</span></b><span><span class="p">0</span>%</span></div>
+   <svg class="ring" viewBox="0 0 132 132"><g transform="rotate(-90 66 66)"><circle class="sg" data-c="#74bb6c" cx="66" cy="66" r="56"/><circle class="sg" data-c="#fec16a" cx="66" cy="66" r="56"/><circle class="sg" data-c="#61aeff" cx="66" cy="66" r="56"/></g></svg></div>
+  <div class="half"><div class="lb">Wallet</div><div class="vl"><b>€<span class="v" style="font-size:inherit;color:inherit;font-weight:inherit">0.00</span></b><span><span class="p">0</span>%</span></div>
+   <svg class="ring" viewBox="0 0 132 132"><g transform="rotate(-90 66 66)"><circle class="trk" cx="66" cy="66" r="56"/><circle class="sg" data-c="#5f7287" cx="66" cy="66" r="56"/></g></svg></div>
+ </div>
+</section>
+
+<section class="s c">
+ <div class="col c1"><h2>Coaching eight designers on Cursor</h2><div class="obj"><div class="coins">{{COINS}}</div></div></div>
+ <div class="col c2"><h2>Building the tools design uses every day</h2><div class="obj">
+  <div class="card"><div class="k">Orchestrate · plan stage</div>
+   <div class="seg"><b class="dotfill" style="flex:8;background-color:#3fbf6a"></b><b class="dotfill" style="flex:2;background-color:#f5a524"></b><b class="dotfill" style="flex:2;background-color:#c9c5d3"></b></div>
+   <div class="lg"><span><em data-to="8">0</em>Live</span><span><em data-to="2">0</em>In progress</span><span><em data-to="2">0</em>Planned</span></div></div></div></div>
+ <div class="col c3"><h2>Writing design’s operating plan</h2><div class="obj"><div class="ticks">{{TICKS}}</div><div class="days"><div class="n">0</div><div class="u">days</div></div></div></div>
+</section>
+</div>
+<nav id="bar"><button data-i="0">1 · The conflict</button><button data-i="1">2 · Home</button><button data-i="2">3 · Building</button><i></i><button id="rp">↻ Replay</button></nav>
+<script>
+const fit=document.getElementById('fit'),S=[...document.querySelectorAll('.s')],B=[...document.querySelectorAll('#bar [data-i]')];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;let cur=0,timers=[],rafs=[];
+function spring(k=160,c=18){let x=0,v=0,p=[],dt=1/240;for(let i=0;i<300;i++){const a=-k*(x-1)-c*v;v+=a*dt;x+=v*dt;if(i%4===0)p.push(+x.toFixed(4))}p.push(1);return`linear(${p.join(',')})`}
+S.forEach(s=>s.style.setProperty('--spr',spring()));
+function scale(){const s=Math.min(innerWidth/1280,(innerHeight-56)/720);fit.style.transform=`translate(-50%,-50%) scale(${s})`}
+const at=(ms,f)=>timers.push(setTimeout(f,reduce?0:ms));
+const eo=t=>t>=1?1:1-Math.pow(2,-10*t);
+function tween(dur,f,delay=0){at(delay,()=>{const t0=performance.now();const st=()=>{const t=reduce?1:Math.min(1,(performance.now()-t0)/dur);f(eo(t));if(t<1)rafs.push(requestAnimationFrame(st))};st()})}
+const fmt=(v,d)=>v.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+
+function conflict(){const s=S[0],L=s.querySelector('.list'),rows=[...s.querySelectorAll('.row')],grps=[...s.querySelectorAll('.grp')],end=s.querySelector('.end'),my=s.querySelector('.my');
+ L.classList.remove('g');my.classList.remove('on');
+ rows.forEach((r,i)=>{r.style.transform=`translateY(${i*74}px)`;r.style.animationDelay=(.35+i*.1)+'s'});grps.forEach(g=>g.style.transform='translateY(0)');end.style.transform=`translateY(${5*74}px)`;
+ at(2500,()=>{L.classList.add('g');let y=0;['sav','inv','ret'].forEach(c=>{s.querySelector(`.grp[data-g=${c}]`).style.transform=`translateY(${y+8}px)`;y+=44;
+   rows.filter(r=>r.dataset.c===c).sort((a,b)=>a.dataset.k-b.dataset.k).forEach(r=>{r.style.transform=`translateY(${y}px)`;y+=74});y+=20});end.style.transform=`translateY(${y-20}px)`});
+ at(3300,()=>my.classList.add('on'))}
+
+function ring(svg,parts,p){const C=2*Math.PI*56,sw=15,gap=parts.length>1?7:0;let start=0;[...svg.querySelectorAll('.sg')].forEach((el,i)=>{const len=parts[i]*C,vis=Math.min(Math.max(p*C-start,0),len)-gap;
+ const v=Math.max(0,vis-sw);el.style.stroke=el.dataset.c;el.setAttribute('stroke-width',sw);el.style.opacity=vis>1?1:0;el.style.strokeDasharray=`${Math.max(v,.01)} ${C}`;el.style.strokeDashoffset=`${-(start+sw/2)}`;start+=len})}
+function home(){const s=S[1],m=s.querySelector('.mag'),h=[...s.querySelectorAll('.half')];m.getAnimations().forEach(a=>a.cancel());m.style.opacity=0;
+ const D=[{parts:[.08,.34,.58],p:96,v:602972.41},{parts:[.04],p:4,v:24987}];
+ h.forEach((x,i)=>{ring(x.querySelector('svg'),D[i].parts,0);x.querySelector('.v').textContent='0.00';x.querySelector('.p').textContent='0'});
+ const k=440/507,ox=420+20*k,oy=10+380*k,ow=475*k,sc=ow/1136;
+ at(1400,()=>{m.style.opacity=1;m.animate([{transform:`translate(${ox-72}px,${oy-300}px) scale(${sc})`,opacity:.4},{transform:'none',opacity:1}],{duration:reduce?0:1200,easing:spring(140,17),fill:'both'})});
+ h.forEach((x,i)=>tween(2100,e=>{ring(x.querySelector('svg'),D[i].parts,e);x.querySelector('.v').textContent=fmt(e*D[i].v,2);x.querySelector('.p').textContent=Math.round(e*D[i].p)},2100+i*150))}
+
+function build(){const s=S[2],co=[...s.querySelectorAll('.coins i')];co.forEach(c=>c.classList.remove('on'));co.forEach((c,i)=>at(1000+i*110,()=>c.classList.add('on')));
+ const card=s.querySelector('.card');card.getAnimations().forEach(a=>a.cancel());card.style.opacity=0;
+ at(1200,()=>{card.style.opacity=1;card.animate([{transform:'translateY(60px) scale(.85)',opacity:0},{transform:'none',opacity:1}],{duration:reduce?0:1000,easing:spring(150,16),fill:'both'})});
+ const bs=[...card.querySelectorAll('.seg b')];bs.forEach(b=>b.style.transform='scaleX(0)');bs.forEach((b,i)=>tween(1000,e=>b.style.transform=`scaleX(${e})`,1600+i*200));
+ card.querySelectorAll('em').forEach((em,i)=>{em.textContent=0;tween(1000,e=>em.textContent=Math.round(e*em.dataset.to),1600+i*200)});
+ const n=s.querySelector('.days .n'),tk=[...s.querySelectorAll('.ticks i')];tk.forEach(t=>t.classList.remove('on'));n.textContent=0;
+ tween(1800,e=>{n.textContent=Math.round(e*180);const on=Math.round(e*(tk.length-1));tk.forEach((t,j)=>t.classList.toggle('on',j===on))},1400)}
+
+function play(i){timers.forEach(clearTimeout);rafs.forEach(cancelAnimationFrame);timers=[];rafs=[];cur=i;S.forEach((s,j)=>{s.classList.remove('play');s.classList.toggle('on',j===i)});B.forEach((b,j)=>b.classList.toggle('on',j===i));
+ void S[i].offsetWidth;S[i].classList.add('play');[conflict,home,build][i]();history.replaceState(null,'','#'+(i+1))}
+B.forEach(b=>b.onclick=()=>play(+b.dataset.i));document.getElementById('rp').onclick=()=>play(cur);fit.onclick=()=>play(cur);
+addEventListener('keydown',e=>{if('123'.includes(e.key))play(+e.key-1);if(e.key==='ArrowRight'||e.key===' ')play((cur+1)%3);if(e.key==='ArrowLeft')play((cur+2)%3);if(e.key==='r')play(cur)});
+addEventListener('resize',scale);scale();document.fonts.ready.then(()=>play(Math.max(0,Math.min(2,(parseInt(location.hash.slice(1))||1)-1))));
+</script></body></html>

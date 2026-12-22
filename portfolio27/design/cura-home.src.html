@@ -1,0 +1,54 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+/* Wealth Hub app Overview with Cura: same layout, type and components as the shipped Raisin app home */
+@font-face{font-family:J;src:url(../fonts/jost.woff2);font-weight:300 700}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:390px;height:800px;overflow:hidden;font-family:J;color:#0d1b3e;-webkit-font-smoothing:antialiased;position:relative;
+ background:linear-gradient(180deg,#d9eafc 0%,#e7f1fc 22%,#f3f4f6 44%,#f3f3f3 100%)}
+.top{display:flex;align-items:center;padding:14px 20px 0}
+.top h1{font-weight:400;font-size:26px;letter-spacing:-.01em;flex:1}
+.ic{width:36px;height:36px;display:grid;place-items:center;margin-left:14px}
+.ic svg{width:23px;height:23px;stroke:#0d1b3e;fill:none;stroke-width:1.8}
+.av{width:38px;height:38px;border-radius:50%;background:#b9d8fb;display:grid;place-items:center;font-size:16px;margin-left:14px;color:#0d1b3e}
+.tw{text-align:center;margin-top:52px;font-size:15px;color:#3d4a66}
+.tot{text-align:center;font-size:46px;font-weight:400;letter-spacing:-.03em;margin-top:2px}
+.card{background:#fff;border-radius:22px;margin:0 10px}
+.cura{margin-top:44px;padding:18px 18px 18px}
+.cura .h{display:flex;align-items:center;gap:10px}
+.orb{width:30px;height:30px;border-radius:50%;flex:none;background:radial-gradient(circle at 34% 30%,#fff 0,#d7ebff 14%,#7fb9f6 44%,#2f6fd6 78%,#1b3f8f 100%)}
+.cura .t{font-size:17px;font-weight:500;flex:1}
+.cura .k{font-size:13px;color:#6b7690}
+.cura p.m{margin-top:12px;font-size:16px;line-height:1.4;color:#0d1b3e}
+.cura .a{display:inline-block;margin-top:12px;font-size:16px;color:#2a77c9;font-weight:500}
+.sec{display:flex;align-items:baseline;margin:26px 20px 12px}.sec h2{font-size:20px;font-weight:500;flex:1}.sec a{font-size:17px;color:#2a77c9}
+.two{display:flex;gap:10px;margin:0 10px}
+.sm{flex:1;background:#fff;border-radius:22px;padding:16px 16px 18px;position:relative}
+.sm svg{width:46px;height:46px}
+.sm .p{position:absolute;right:18px;top:16px;font-size:16px;color:#3d4a66}
+.sm .n{margin-top:14px;font-size:16px;color:#3d4a66}
+.sm .v{font-size:16px;font-weight:600}
+.nav{position:absolute;left:10px;right:10px;bottom:10px;height:72px;border-radius:36px;background:#fff;border:1px solid #d9dce3;display:flex;align-items:center}
+.nav div{flex:1;text-align:center;font-size:13px;color:#3d4a66}.nav div svg{display:block;margin:0 auto 4px;width:22px;height:22px;fill:none;stroke:#0d1b3e;stroke-width:1.7}
+.nav .on{color:#2a77c9}.nav .on svg{fill:#2a77c9;stroke:#2a77c9}
+.nav .co .orb{width:22px;height:22px;margin:0 auto 4px}
+</style></head><body>
+<div class="top"><h1>Overview</h1>
+ <div class="ic"><svg viewBox="0 0 24 24"><path d="M3 9l9-5 9 5v10H3z"/><path d="m3 9 9 6 9-6"/></svg></div>
+ <div class="ic"><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></div>
+ <div class="av">EL</div></div>
+<p class="tw">Total Wealth</p>
+<p class="tot">€ 2,500,000.00</p>
+<div class="card cura"><div class="h"><div class="orb"></div><p class="t">Cura</p><span class="k">Morning briefing</span></div>
+ <p class="m">Your next 12 months are covered. A deposit ladder across five banks is ready for your review.</p>
+ <span class="a">Review plan ›</span></div>
+<div class="sec"><h2>Life domains</h2><a>See more</a></div>
+<div class="two">
+ <div class="sm"><svg viewBox="0 0 46 46"><circle cx="23" cy="23" r="18" stroke="#e4e7ed" stroke-width="5" fill="none"/><circle cx="23" cy="23" r="18" stroke="#61aeff" stroke-width="5" fill="none" stroke-dasharray="86 113" transform="rotate(-90 23 23)"/></svg><span class="p">76%</span><p class="n">Liquidity</p><p class="v">Covered</p></div>
+ <div class="sm"><svg viewBox="0 0 46 46"><circle cx="23" cy="23" r="18" stroke="#e4e7ed" stroke-width="5" fill="none"/><circle cx="23" cy="23" r="18" stroke="#fec16a" stroke-width="5" fill="none" stroke-dasharray="68 113" transform="rotate(-90 23 23)"/></svg><span class="p">60%</span><p class="n">Growth</p><p class="v">On plan</p></div>
+</div>
+<div class="nav">
+ <div class="on"><svg viewBox="0 0 24 24"><path d="M4 11l8-6 8 6v9H4z"/></svg>Overview</div>
+ <div><svg viewBox="0 0 24 24" stroke-dasharray="3 2"><circle cx="12" cy="12" r="8"/></svg>Portfolio</div>
+ <div class="co"><div class="orb"></div>Cura</div>
+ <div><svg viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="12" rx="3"/><path d="M6 7l1-2h10l1 2"/></svg>Wallet</div>
+</div>
+</body></html>
