@@ -8,10 +8,10 @@
 <meta name="color-scheme" content="light">
 <title>Vipul Saxena · Portfolio</title>
 <link rel="icon" href="/fav.png" sizes="32x32" type="image/png">
-<style>.gate{display:none}html.portfolio27-locked{overflow:hidden;background:#fff}html.portfolio27-locked body>:not(.gate){display:none!important}html.portfolio27-locked .gate{display:flex}</style>
+<style>.gate{display:none}html.portfolio27-locked{overflow:hidden;background:#fff}html.portfolio27-locked body>:not(.gate){display:none!important}html.portfolio27-locked .gate{display:flex}html.p27-checking .gate{visibility:hidden}</style>
 <link rel="preload" href="/portfolio27/fonts/news.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/portfolio27/fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/portfolio27/portfolio27.css?v=2b129cac">
+<link rel="stylesheet" href="/portfolio27/portfolio27.css?v=d9560a15">
 <script src="/js/portfolio-gate.js"></script>
 <script src="/js/portfolio-access-bootstrap.js"></script>
 <script>
@@ -35,6 +35,7 @@
   try {
     var u = new URL(location.href);
     if (u.searchParams.has("password")) {
+      window.__p27Key = u.searchParams.get("password");
       u.searchParams.delete("password");
       history.replaceState(history.state, "", u.pathname + u.search + u.hash);
     }
@@ -42,24 +43,24 @@
 })();
 </script>
 <script src="/portfolio27/facts.js?v=d455c106" defer></script>
-<script src="/portfolio27/portfolio27.js?v=a5e8d76c" defer></script>
+<script src="/portfolio27/portfolio27.js?v=52276e0e" defer></script>
 </head>
 <body class="p27">
 <a class="skip" href="#deck">Skip to slide</a>
 <div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle" aria-describedby="gateHint">
-<div class="gate__card">
-<p class="kicker">Portfolio</p>
-<h1 id="gateTitle">Enter password to view</h1>
-<p id="gateHint">This page is unlisted. The check runs in your browser for this session.</p>
+<div class="pw-card" role="document">
+<p class="pw-eyebrow"><span aria-hidden="true">🔒</span> Protected presentation</p>
+<h1 class="pw-title" id="gateTitle">Enter password to view</h1>
+<p class="pw-desc" id="gateHint">This presentation is unlisted and password-protected. Enter the password to continue.</p>
 <form id="gateForm" novalidate>
-<label for="gateInput" class="gate__label">Password</label>
-<input id="gateInput" name="password" type="password" autofocus required autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-describedby="gateError">
-<p id="gateError" class="gate__error" role="alert" aria-live="assertive"></p>
-<div class="gate__actions">
-<button type="submit" class="submit" id="gateSubmit">Continue</button>
+<input id="gateInput" class="pw-input" name="password" type="password" placeholder="Password" aria-label="Password" autofocus required autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-describedby="gateError">
+<p id="gateError" class="pw-error" role="alert" aria-live="assertive"></p>
+<div class="pw-actions">
+<a class="pw-back" href="/">&larr; Back home</a>
+<button type="submit" class="pw-btn" id="gateSubmit">Unlock</button>
 </div>
 </form>
-<noscript><p>JavaScript is required to open this page.</p></noscript>
+<noscript><p class="pw-desc">JavaScript is required to open this page.</p></noscript>
 </div>
 </div>
 <div class="stage" id="stage" data-tone="lav">
@@ -86,7 +87,7 @@ Raisin was evolving its brand across product, mobile and email, without an opera
 <div class="wh-s wh-l"><div class="wc" data-in="pop" style="--t:500"><img data-src="/portfolio27/media/wh/m-categories.webp" alt="Wealth Hub component" width="479" height="287"></div><div class="wc" data-in="pop" style="--t:650"><img data-src="/portfolio27/media/wh/a-kyc.webp" alt="Wealth Hub component" width="716" height="280"></div></div>
 <div class="wh-c"><h2 class="hl hl--xl" data-in>Wealth Hub</h2><p class="lab" data-in style="--t:250">Financial peace of mind</p></div>
 <div class="wh-s wh-r"><div class="wc" data-in="pop" style="--t:500"><img data-src="/portfolio27/media/wh/w-account.webp" alt="Wealth Hub component" width="808" height="540"></div><div class="wc" data-in="pop" style="--t:650"><img data-src="/portfolio27/media/wh/w-attention.webp" alt="Wealth Hub component" width="808" height="824"></div></div>
-<div class="mq mq-bot" data-in="fade" style="--t:450"><div class="mq-t"><div class="wc"><img data-src="/portfolio27/media/wh/a-deposits.webp" alt="Wealth Hub component" width="716" height="234"></div><div class="wc"><img data-src="/portfolio27/media/wh/m-balance.webp" alt="Wealth Hub component" width="477" height="195"></div><div class="wc"><img data-src="/portfolio27/media/wh/p-progetto.webp" alt="Wealth Hub component" width="424" height="414"></div><div class="wc"><img data-src="/portfolio27/media/wh/m-wm.webp" alt="Wealth Hub component" width="213" height="218"></div><div class="wc"><img data-src="/portfolio27/media/wh/m-earnings.webp" alt="Wealth Hub component" width="476" height="253"></div><div class="wc"><img data-src="/portfolio27/media/wh/k-avd.webp" alt="Wealth Hub component" width="458" height="478"></div><div class="mq-d" aria-hidden="true"><div class="wc"><img data-src="/portfolio27/media/wh/a-deposits.webp" alt="" width="716" height="234"></div><div class="wc"><img data-src="/portfolio27/media/wh/m-balance.webp" alt="" width="477" height="195"></div><div class="wc"><img data-src="/portfolio27/media/wh/p-progetto.webp" alt="" width="424" height="414"></div><div class="wc"><img data-src="/portfolio27/media/wh/m-wm.webp" alt="" width="213" height="218"></div><div class="wc"><img data-src="/portfolio27/media/wh/m-earnings.webp" alt="" width="476" height="253"></div><div class="wc"><img data-src="/portfolio27/media/wh/k-avd.webp" alt="" width="458" height="478"></div></div></div></div>
+<div class="mq mq-bot" data-in="fade" style="--t:450"><div class="mq-t"><div class="wc"><img data-src="/portfolio27/media/wh/m-balance.webp" alt="Wealth Hub component" width="477" height="195"></div><div class="wc"><img data-src="/portfolio27/media/wh/p-progetto.webp" alt="Wealth Hub component" width="424" height="414"></div><div class="wc"><img data-src="/portfolio27/media/wh/m-wm.webp" alt="Wealth Hub component" width="213" height="218"></div><div class="wc"><img data-src="/portfolio27/media/wh/m-earnings.webp" alt="Wealth Hub component" width="476" height="253"></div><div class="wc"><img data-src="/portfolio27/media/wh/k-avd.webp" alt="Wealth Hub component" width="458" height="478"></div><div class="mq-d" aria-hidden="true"><div class="wc"><img data-src="/portfolio27/media/wh/m-balance.webp" alt="" width="477" height="195"></div><div class="wc"><img data-src="/portfolio27/media/wh/p-progetto.webp" alt="" width="424" height="414"></div><div class="wc"><img data-src="/portfolio27/media/wh/m-wm.webp" alt="" width="213" height="218"></div><div class="wc"><img data-src="/portfolio27/media/wh/m-earnings.webp" alt="" width="476" height="253"></div><div class="wc"><img data-src="/portfolio27/media/wh/k-avd.webp" alt="" width="458" height="478"></div></div></div></div>
 <aside class="notes">The product I'll talk about is Wealth Hub: one home for your wealth after login, on web and in the app. Everything around the title is a real component from it.
 Our north star, co-written with our VP Design: help customers understand and manage their wealth after login, discover what fits them, take action they trust, and bring financial peace of mind.</aside>
 </section>

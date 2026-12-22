@@ -3,8 +3,9 @@
 .p27 .hl-left {
   position: absolute;
   left: 64px;
-  top: 64px;
-  width: 560px;
+  top: 56px;
+  width: 520px;
+  font-size: 3.5rem;
 }
 .p27 .hl-top {
   position: absolute;
@@ -1094,3 +1095,98 @@
 .p27 #before-after .cmp {
   box-shadow: var(--rim), var(--sh-ui);
 }
+
+/* ---------- pixel pass: one grid ----------
+   Margins 64. Top headlines at y 56. Captions at x 66 (optical), bottom captions at y 640.
+   Tabs sit 48 below their headline. Frames end at x 1216. */
+.p27 #hello .name { top: 56px; }
+.p27 #block-model .bm-h,
+.p27 #the-structure .st-h,
+.p27 #critique .cr-h,
+.p27 #final-components .hu-h,
+.p27 #direction .dr-h,
+.p27 #orchestrate .or-h,
+.p27 #whats-next .cu-h { top: 56px; }
+.p27 #raisin .r-sub,
+.p27 #orchestrate .or-s { left: 66px; }
+.p27 #orchestrate .or-s { top: 132px; }
+.p27 #final-components .hu-s { top: 132px; }
+
+/* left-column headline + caption / tabs */
+.p27 #key-jobs .kj-k { top: 208px; }
+.p27 #key-jobs .kj { top: 56px; }
+.p27 #the-problem .pb-l { top: 232px; }
+.p27 #critique .cr-h { width: 330px; }
+.p27 #critique .cr-l { top: 280px; }
+.p27 #whats-next .cu-h { width: 520px; font-size: 3.5rem; }
+.p27 #whats-next .cu-p { top: 208px; }
+.p27 #whats-next .cu-phone { left: 836px; }
+
+/* frames respect the right margin */
+.p27 #final-components .hu-v { left: 400px; width: 816px; top: 56px; }
+
+/* structure: cards end above the bottom caption */
+.p27 #the-structure .cats { top: 156px; }
+.p27 #the-structure .cat { height: 460px; }
+.p27 #the-structure .st-n { top: 640px; }
+
+/* colour map: frame hugs the artwork, headline moves to a left column */
+.p27 #direction .dr-h.is-on,
+.p27 #direction .dr-h[data-step] { width: 340px; }
+.p27 #direction .dr-b {
+  left: 452px;
+  top: 56px;
+  width: 764px;
+  height: auto;
+  background: rgba(255, 255, 255, 0.4);
+}
+.p27 #direction .dr-b img {
+  width: 100%;
+  height: auto;
+}
+
+/* big-number slides share one label size and a centred block */
+.p27 #the-test .lab { font-size: 2.125rem; top: 40px; }
+.p27 #the-test .mz-r { top: 80px; }
+.p27 #orders .or-w { top: 190px; }
+.p27 #orders .or-q { top: 640px; }
+
+/* before/after: labels sit on the bottom edge, clear of the logo; the handle invites a drag */
+.p27 #before-after .pill { top: auto; bottom: 22px; }
+.p27 #before-after .cmp .div::after {
+  width: 52px;
+  height: 52px;
+  margin: -26px 0 0 -26px;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 52 52' fill='none' stroke='%231c1a27' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 19l-6 7 6 7M31 19l6 7-6 7'/%3E%3C/svg%3E") center / 52px no-repeat;
+  box-shadow: var(--rim), var(--sh-card);
+}
+.p27 #before-after.is-play .cmp .div::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 52px;
+  height: 52px;
+  margin: -26px 0 0 -26px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.9);
+  animation: 1.6s var(--ease) 1.2s 2 p27-ping;
+}
+@keyframes p27-ping {
+  to {
+    box-shadow: 0 0 0 22px rgba(255, 255, 255, 0);
+  }
+}
+
+/* glass tiles and component cards get the same light source */
+.p27 #the-structure .tile {
+  position: relative;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.32) 0%, rgba(255, 255, 255, 0) 46%), var(--c);
+}
+.p27 #wealth-hub .wc {
+  box-shadow: var(--rim), var(--sh-card);
+}
+/* landed overlays: sheen timing follows each entrance */
+.p27 #the-outcome .o-note { --sheen: 2s; }
+.p27 #home .home-mag { --sheen: 2.8s; }
+.p27 #a-miss .miss-mag { --sheen: 1.9s; }

@@ -196,7 +196,7 @@
 /* Statement slides: one serif line, centred low-left like a keynote title card. */
 .p27 .statement {
   position: absolute;
-  left: 80px;
+  left: 64px;
   right: 120px;
   bottom: 110px;
 }
@@ -395,4 +395,46 @@
   --muted: #5a4a44;
   --faint: #8a7369;
   --hair: rgba(60, 34, 22, 0.3);
+}
+
+/* ---------- gloss: one light source, top-left, for every glass surface ---------- */
+.p27 .mag::before,
+.p27 .pill::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(172deg, rgba(255, 255, 255, 0.6) 0%, rgba(255, 255, 255, 0.12) 38%, rgba(255, 255, 255, 0) 60%);
+  pointer-events: none;
+}
+.p27 .pill {
+  position: relative;
+}
+/* A single sheen pass once a lifted overlay has landed. */
+.p27 .mag {
+  overflow: hidden;
+}
+.p27 .mag::after {
+  content: "";
+  position: absolute;
+  top: -20%;
+  bottom: -20%;
+  left: 0;
+  width: 38%;
+  background: linear-gradient(100deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.55) 50%, rgba(255, 255, 255, 0) 100%);
+  transform: translateX(-120%) skewX(-16deg);
+  pointer-events: none;
+}
+.p27 .is-play .mag::after {
+  animation: 1.3s var(--ease) var(--sheen, 2.2s) both p27-sheen;
+}
+@keyframes p27-sheen {
+  to {
+    transform: translateX(360%) skewX(-16deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .p27 .is-play .mag::after {
+    animation: none;
+  }
 }

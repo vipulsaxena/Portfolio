@@ -1,4 +1,5 @@
-/* Gate overlay in the locked style. Selectors carry #gate so slide styles cannot reach it. */
+/* Gate overlay in the vipulsaxena.com style: the same card, type and yellow action as the
+   case-study gates (raisin.html). Selectors carry #gate so slide styles cannot reach it. */
 .p27 #gate {
   position: fixed;
   inset: 0;
@@ -6,8 +7,10 @@
   display: none;
   align-items: center;
   justify-content: center;
-  padding: 24px;
-  background: var(--tone-lav);
+  padding: 5vw;
+  background: #fff;
+  font-family: var(--num);
+  color: #262626;
 }
 html.portfolio27-locked .p27 #gate {
   display: flex;
@@ -16,82 +19,116 @@ html.portfolio27-locked,
 html.portfolio27-locked body {
   overflow: hidden;
 }
-.p27 #gate .gate__card {
-  width: min(30rem, 100%);
+.p27 #gate .pw-card {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
   padding: 40px;
-  border-radius: 36px;
-  background: var(--glass);
-  -webkit-backdrop-filter: blur(30px);
-  backdrop-filter: blur(30px);
-  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.75), 0 30px 70px -30px rgba(40, 30, 90, 0.3);
+  border: 1px solid #e7e7e7;
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.25);
 }
-.p27 #gate .kicker {
-  margin: 0 0 16px;
-  font-size: 0.9375rem;
-  font-weight: 500;
-  color: var(--muted);
+.p27 #gate .pw-eyebrow {
+  margin: 0 0 10px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #6e6e6e;
 }
-.p27 #gate h1 {
-  margin: 0;
-  font-family: var(--serif);
-  font-size: 2.25rem;
-  font-weight: 400;
-  line-height: 1.08;
-  letter-spacing: -0.012em;
-}
-.p27 #gate #gateHint {
-  margin: 12px 0 28px;
-  font-size: 0.9375rem;
-  line-height: 1.45;
-  color: var(--muted);
-}
-.p27 #gate .gate__label {
-  display: block;
+.p27 #gate .pw-title {
   margin: 0 0 8px;
-  font-size: 0.875rem;
-  font-weight: 500;
-  color: var(--ink);
+  font-family: var(--num);
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: #262626;
 }
-.p27 #gate input {
+.p27 #gate .pw-desc {
+  margin: 0 0 20px;
+  font-size: 1.08rem;
+  line-height: 1.5;
+  color: #6e6e6e;
+}
+.p27 #gate .pw-input {
   display: block;
+  box-sizing: border-box;
   width: 100%;
   margin: 0;
-  padding: 14px 16px;
-  border: 1.5px solid var(--hair);
+  padding: 16px 18px;
+  border: 1px solid #e7e7e7;
   border-radius: 14px;
   background: #fff;
-  font-size: 1.0625rem;
+  font: inherit;
+  font-size: 1.05rem;
+  color: #262626;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
 }
-.p27 #gate input:focus {
-  border-color: var(--ink);
-  outline: 0;
+.p27 #gate .pw-input:focus-visible {
+  border-color: #ffda08;
+  box-shadow: 0 0 0 3px rgba(255, 218, 8, 0.35);
 }
-.p27 #gate input[aria-invalid="true"] {
-  border-color: #b4233c;
+.p27 #gate .pw-input[aria-invalid="true"] {
+  border-color: #e0362f;
 }
-.p27 #gate .gate__error {
-  min-height: 1.75rem;
+.p27 #gate .pw-error {
   margin: 10px 0 0;
-  font-size: 0.9375rem;
-  font-weight: 500;
-  color: #b4233c;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #e0362f;
 }
-.p27 #gate .gate__actions {
-  margin-top: 8px;
+.p27 #gate .pw-error:empty {
+  display: none;
 }
-.p27 #gate .submit {
+.p27 #gate .pw-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 20px;
+}
+.p27 #gate .pw-back {
+  margin-right: auto;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #6e6e6e;
+  text-decoration: none;
+}
+.p27 #gate .pw-back:hover {
+  color: #262626;
+}
+.p27 #gate .pw-btn {
   padding: 14px 28px;
+  border: 0;
   border-radius: 999px;
-  background: var(--ink);
-  color: #fff;
-  font-size: 0.9375rem;
-  font-weight: 500;
-  transition: background-color 0.2s var(--ease);
+  background: #ffda08;
+  font: inherit;
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: #262626;
+  cursor: pointer;
+  transition: filter 0.15s, transform 0.15s;
 }
-.p27 #gate .submit:hover {
-  background: #3a3646;
+.p27 #gate .pw-btn:hover {
+  filter: brightness(1.05);
+  transform: translateY(-1px);
 }
-.p27 #gate .submit[disabled] {
+.p27 #gate .pw-btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(255, 218, 8, 0.55);
+}
+.p27 #gate .pw-btn:disabled {
   opacity: 0.6;
   cursor: progress;
+}
+@media (max-width: 480px) {
+  .p27 #gate .pw-card {
+    padding: 28px 24px;
+  }
+  .p27 #gate .pw-title {
+    font-size: 1.6rem;
+  }
 }

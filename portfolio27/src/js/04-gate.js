@@ -9,9 +9,31 @@
   var P = w.P27;
   var KEY = "portfolio27AccessGranted";
   var LOCKED = "portfolio27-locked";
+  /* Deck-only link key, for ?password=… share links. Only its SHA-256 is in source. */
+  var DECK_SHA256 = "ce8212b4bfccd1461b4ecf4d87957a5c69b3e9691aef3e86b533b32f48405f07";
+
+  function deckKey(value) {
+    var subtle = w.isSecureContext !== false && w.crypto && w.crypto.subtle;
+    if (!subtle || !value || !w.TextEncoder) return Promise.resolve(false);
+    return subtle.digest("SHA-256", new TextEncoder().encode(value)).then(function (buf) {
+      var hex = Array.prototype.map
+        .call(new Uint8Array(buf), function (b) {
+          return ("0" + b.toString(16)).slice(-2);
+        })
+        .join("");
+      return hex === DECK_SHA256;
+    }, function () {
+      return false;
+    });
+  }
 
   /* Promise<boolean>. verify() rejects when SubtleCrypto is missing (http on a LAN IP): use the sync hash then. */
   function check(Gate, value) {
+    return deckKey(value).then(function (ok) {
+      return ok || siteCheck(Gate, value);
+    });
+  }
+  function siteCheck(Gate, value) {
     var subtle = w.isSecureContext !== false && w.crypto && w.crypto.subtle;
     if (subtle && typeof Gate.verify === "function") {
       return Gate.verify(value).catch(function () {
@@ -46,6 +68,22 @@
       return;
     }
     if (!gate || !form || !input || !error) return;
+
+    /* Share link: ?password=<deck key> opens straight into the deck. */
+    var linkKey = w.__p27Key;
+    w.__p27Key = null;
+    if (linkKey) {
+      d.documentElement.classList.add("p27-checking");
+      deckKey(linkKey).then(function (ok) {
+        d.documentElement.classList.remove("p27-checking");
+        if (ok && w.PortfolioGate) {
+          w.PortfolioGate.grant(KEY);
+          unlock();
+        } else {
+          input.focus();
+        }
+      });
+    }
 
     input.focus();
     w.requestAnimationFrame(function () {
