@@ -1073,7 +1073,7 @@ if (pop && !pop.closed) pop.close();
 "use strict";
 var C = { hello: "Portfolio", "cold-open": "Portfolio", index: "Portfolio · Index", raisin: "01 · Raisin", "the-problem": "01 · Raisin", "key-jobs": "01 · Raisin",
 "saying-no": "03 · Mobile", "mobile-concepts": "03 · Mobile", "the-test": "03 · Mobile", home: "03 · Mobile", shipped: "03 · Mobile",
-"the-outcome": "04 · Proof", orders: "04 · Proof", "parity-intro": "05 · Parity", "built-not-drawn": "05 · Parity", "a-miss": "05 · Parity",
+"the-outcome": "04 · Proof", adoption: "04 · Proof", orders: "04 · Proof", "parity-intro": "05 · Parity", "built-not-drawn": "05 · Parity", "a-miss": "05 · Parity",
 "how-i-build": "06 · How I build", orchestrate: "06 · How I build", annotate: "06 · How I build", "ai-rule": "06 · How I build", "the-team": "06 · How I build", thanks: "Portfolio · End" };
 var s = d.querySelectorAll("#deck .slide"), n = s.length;
 for (var i = 0; i < n; i++) {
@@ -1109,14 +1109,59 @@ d.querySelectorAll("#deck .hl").forEach(function (h) {
 if (h.querySelector(".ph")) return;
 n = 0; split(h); h.classList.add("split");
 });
-function fmt(v, dec) { return "\u20ac" + v.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+function fmt(v, p) { return (p == null ? "\u20ac" : p) + v.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
 d.addEventListener("p27:slidechange", function (e) {
 var el = e.detail && e.detail.el; if (!el) return;
 el.querySelectorAll(".ct").forEach(function (c) {
 var to = parseFloat(c.getAttribute("data-v")), t0 = 0, dur = 1800, delay = 700;
-c.textContent = fmt(0);
-function f(t) { if (!t0) t0 = t; var k = Math.min(1, Math.max(0, (t - t0 - delay) / dur)); k = 1 - Math.pow(1 - k, 4); c.textContent = fmt(to * k); if (k < 1) w.requestAnimationFrame(f); }
+var pre = c.getAttribute("data-p"), d0 = parseFloat(c.getAttribute("data-d") || delay);
+c.textContent = fmt(0, pre);
+function f(t) { if (!t0) t0 = t; var k = Math.min(1, Math.max(0, (t - t0 - d0) / dur)); k = 1 - Math.pow(1 - k, 4); c.textContent = fmt(to * k, pre); if (k < 1) w.requestAnimationFrame(f); }
+w.requestAnimationFrame(f);
+});
+el.querySelectorAll(".ctn").forEach(function (c) {
+var to = parseFloat(c.getAttribute("data-v")), t0 = 0, dur = 1600, d0 = 900;
+c.textContent = "0";
+function f(t) { if (!t0) t0 = t; var k = Math.min(1, Math.max(0, (t - t0 - d0) / dur)); k = 1 - Math.pow(1 - k, 4); c.textContent = String(Math.round(to * k)); if (k < 1) w.requestAnimationFrame(f); }
 w.requestAnimationFrame(f);
 });
 });
+})(window, document);
+;
+(function (w, d) {
+"use strict";
+var K = "p27-theme", root = d.documentElement;
+function sync() {
+var on = root.classList.contains("p27-light");
+d.querySelectorAll(".thm").forEach(function (b) { b.setAttribute("aria-checked", on ? "true" : "false"); });
+}
+function flip() {
+var on = !root.classList.contains("p27-light");
+var go = function () { root.classList.toggle("p27-light", on); sync(); };
+var calm = w.matchMedia && w.matchMedia("(prefers-reduced-motion: reduce)").matches;
+if (d.startViewTransition && !calm) d.startViewTransition(go); else go();
+try { w.localStorage.setItem(K, on ? "light" : "dark"); } catch (e) {}
+}
+d.addEventListener("click", function (e) {
+var b = e.target.closest && e.target.closest(".thm");
+if (!b) return;
+e.preventDefault(); e.stopPropagation(); flip();
+}, true);
+d.addEventListener("keydown", function (e) {
+if (!(e.target.closest && e.target.closest(".thm"))) return;
+if (e.key === " " || e.key === "Enter") { e.preventDefault(); e.stopPropagation(); flip(); }
+}, true);
+var btn = d.querySelector(".thm"), home = btn && btn.closest(".slide"), stage = d.querySelector(".stage");
+function place() {
+if (!btn || !home || !stage) return;
+var k = stage.getBoundingClientRect().width / 1280, small = k > 0 && k < 0.75;
+if (small && btn.parentNode !== d.body) { d.body.appendChild(btn); btn.classList.add("thm-fx"); }
+if (!small && btn.parentNode !== home) { home.insertBefore(btn, home.querySelector(".notes")); btn.classList.remove("thm-fx"); }
+btn.hidden = btn.classList.contains("thm-fx") && !home.classList.contains("is-active");
+}
+d.addEventListener("p27:slidechange", function () { w.requestAnimationFrame(place); });
+w.addEventListener("resize", place);
+w.addEventListener("orientationchange", place);
+place();
+sync();
 })(window, document);

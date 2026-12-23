@@ -1,0 +1,6 @@
+/* ===== type: the grotesk and the italic serif share one x-height and one baseline =====
+   Measured: at 1em the italic's x-height matches the grotesk's within 1px (52 vs 52.7 at 100px).
+   The word mask clips with overflow: clip, so each word box aligns on its text baseline,
+   not on its bottom edge (overflow: hidden moved the italic up by 0.15em). */
+.p27 .hl em { font-size: 1em; letter-spacing: -0.005em; }
+.p27 .hl.split .w { overflow: clip; overflow-clip-margin: 0; }
