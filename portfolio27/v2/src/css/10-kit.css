@@ -1,0 +1,494 @@
+/* Kit: the locked slide vocabulary. Every slide is built from these; 20-slides.css only positions. */
+
+/* ---------- type ---------- */
+.p27 .serif {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-optical-sizing: auto;
+  letter-spacing: -0.012em;
+}
+/* Display: a neo-grotesk set tight, one italic serif word as the accent, mono for labels. */
+.p27 .hl {
+  font-family: var(--display);
+  font-weight: 430;
+  font-size: 4.25rem;
+  line-height: 0.98;
+  letter-spacing: -0.038em;
+  font-optical-sizing: auto;
+  font-feature-settings: "kern", "ss01" 0, "cv11";
+  font-kerning: normal;
+  text-wrap: balance;
+  hanging-punctuation: first last;
+}
+.p27 .hl--xl {
+  font-size: 6.25rem;
+  line-height: 0.94;
+  letter-spacing: -0.046em;
+}
+.p27 .hl--m {
+  font-size: 3.5rem;
+  line-height: 1;
+  letter-spacing: -0.034em;
+}
+/* The italic serif has a smaller x-height than the grotesk: scale it up to meet the x-line,
+   loosen it (serifs need air at tight display tracking) and let the last glyph overhang. */
+.p27 .hl em {
+  font-family: var(--accent);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.1em;
+  line-height: 0;
+  letter-spacing: -0.012em;
+  padding-right: 0.03em;
+}
+.p27 .hl.name,
+.p27 .hl.r-title {
+  letter-spacing: -0.05em;
+}
+/* Eyebrow: bracketed mono label, top left. */
+.p27 .ey {
+  position: absolute;
+  left: 64px;
+  top: 52px;
+  font: 400 1rem / 1 var(--mono);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: pre;
+}
+/* Statement grid: two hairlines and a square where they cross, drawn on entry. */
+.p27 .grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.p27 .grid .gx,
+.p27 .grid .gy {
+  position: absolute;
+  background: rgba(28, 26, 39, 0.13);
+}
+.p27 .grid .gx { left: 0; right: 0; top: 132px; height: 1px; transform-origin: 0 50%; }
+.p27 .grid .gy { top: 0; bottom: 0; left: 968px; width: 1px; transform-origin: 50% 0; }
+.p27 .grid .gsq {
+  position: absolute;
+  left: 963px;
+  top: 127px;
+  width: 11px;
+  height: 11px;
+  background: var(--ink);
+}
+.p27 .is-play .grid .gx { animation: p27-wipe 1.3s cubic-bezier(0.7, 0, 0.2, 1) 0.1s both; }
+.p27 .is-play .grid .gy { animation: p27-grow 1.3s cubic-bezier(0.7, 0, 0.2, 1) 0.25s both; }
+.p27 .is-play .grid .gsq { animation: p27-pop 0.7s var(--spring) 1.05s both; }
+@media (prefers-reduced-motion: reduce) {
+  .p27 .grid * { animation: none !important; }
+}
+.p27 .h2 {
+  font-size: 2.75rem;
+  font-weight: 450;
+  line-height: 1.08;
+  letter-spacing: -0.018em;
+  text-wrap: balance;
+}
+.p27 .lab {
+  font-size: 1.75rem;
+  font-weight: 450;
+  letter-spacing: -0.01em;
+  color: var(--muted);
+}
+.p27 .small {
+  font-size: 1.1875rem;
+  font-weight: 500;
+  color: var(--muted);
+  letter-spacing: 0.005em;
+}
+.p27 .num {
+  font-family: var(--num);
+  font-feature-settings: "tnum";
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 0.9;
+}
+.p27 .jnum {
+  font-family: var(--font);
+  font-feature-settings: "tnum";
+  font-weight: 500;
+  letter-spacing: -0.05em;
+  line-height: 0.88;
+}
+
+/* ---------- entrance motion: [data-in] runs when the slide plays; --t is a delay in ms ---------- */
+.p27 .is-play [data-in] {
+  animation: 0.9s var(--spring) calc(var(--t, 0) * 1ms) both p27-rise;
+}
+.p27 .is-play [data-in="fade"] {
+  animation: 0.8s var(--ease) calc(var(--t, 0) * 1ms) both p27-fade;
+}
+.p27 .is-play [data-in="pop"] {
+  animation: 0.8s var(--spring) calc(var(--t, 0) * 1ms) both p27-pop;
+}
+.p27 .is-play [data-in="hero"] {
+  animation: 1.25s var(--spring) calc(var(--t, 0) * 1ms) both p27-hero;
+}
+.p27 .is-play [data-in="wipe"] {
+  animation: 0.9s var(--wipe) calc(var(--t, 0) * 1ms) both p27-wipe;
+  transform-origin: 0 50%;
+}
+.p27 .is-play [data-in="grow"] {
+  animation: 1s var(--wipe) calc(var(--t, 0) * 1ms) both p27-grow;
+  transform-origin: 50% 0;
+}
+.p27 .is-play [data-in="drop"] {
+  animation: 0.8s var(--spring) calc(var(--t, 0) * 1ms) both p27-drop;
+}
+@keyframes p27-rise {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+}
+@keyframes p27-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes p27-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+@keyframes p27-hero {
+  from {
+    transform: translateY(760px);
+  }
+}
+@keyframes p27-wipe {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes p27-grow {
+  from {
+    transform: scaleY(0);
+  }
+}
+@keyframes p27-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-22px);
+  }
+}
+
+/* ---------- steps: hidden until the presenter clicks ---------- */
+.p27 [data-step] {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.6s var(--ease), transform 0.9s var(--spring);
+}
+.p27 [data-step].is-on {
+  opacity: 1;
+  transform: none;
+  transition-delay: calc(var(--t, 0) * 1ms);
+}
+
+/* ---------- layout primitives ---------- */
+.p27 .abs {
+  position: absolute;
+}
+.p27 .hair {
+  height: 1.5px;
+  background: var(--hair);
+}
+.p27 .cols {
+  position: absolute;
+  inset: 0;
+}
+.p27 .col {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 426px;
+}
+.p27 .col::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: -10px;
+  bottom: -10px;
+  width: 1.5px;
+  background: var(--hair);
+  transform-origin: 50% 0;
+}
+.p27 .is-play .col::before {
+  animation: 1s var(--wipe) both p27-grow;
+}
+.p27 .is-play .col:nth-child(2)::before {
+  animation-delay: 0.1s;
+}
+.p27 .is-play .col:nth-child(3)::before {
+  animation-delay: 0.2s;
+}
+.p27 .col:nth-child(1) {
+  left: 20px;
+}
+.p27 .col:nth-child(2) {
+  left: 446px;
+}
+.p27 .col:nth-child(3) {
+  left: 872px;
+}
+.p27 .col > .h2 {
+  position: absolute;
+  left: 40px;
+  top: 44px;
+  width: 340px;
+}
+.p27 .col > .obj {
+  position: absolute;
+  left: 40px;
+  right: 30px;
+  bottom: 56px;
+  height: 330px;
+}
+
+/* Statement slides: one serif line, centred low-left like a keynote title card. */
+.p27 .statement {
+  position: absolute;
+  left: 60px;
+  width: 860px;
+  bottom: 92px;
+}
+.p27 .statement .rule {
+  width: 120px;
+  margin-bottom: 36px;
+  transform-origin: 0 50%;
+}
+
+/* ---------- UI heroes: bare screens, no device frame, bleeding off the canvas ---------- */
+.p27 .ui {
+  position: absolute;
+  overflow: hidden;
+  border-radius: 40px;
+  corner-shape: squircle;
+  background: #fff;
+  box-shadow: var(--sh-ui);
+}
+/* Glass bezel: screenshots sit inside a translucent rim that takes the slide's tint,
+   so white UI never reads as a pasted rectangle. */
+.p27 .ui:not(.cmp) {
+  padding: var(--bz);
+  /* static glass: the stage behind is a flat gradient, so a live blur adds cost, not look */
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.62) 0%, rgba(255, 255, 255, 0.4) 100%);
+  box-shadow: var(--rim), var(--sh-ui);
+}
+.p27 .ui:not(.cmp) > img,
+.p27 .ui:not(.cmp) > video,
+.p27 .ui:not(.cmp) > .fr {
+  border-radius: 30px;
+  corner-shape: squircle;
+  overflow: hidden;
+  box-shadow: 0 0 0 1px rgba(28, 26, 39, 0.06);
+}
+.p27 .ui.phone,
+.p27 .ui.cyc-phone,
+.p27 .ui.o-phone,
+.p27 .ui.cu-phone,
+.p27 .ui.pb-m {
+  --bz: 7px;
+}
+.p27 .ui.phone > img,
+.p27 .ui.cyc-phone > .fr,
+.p27 .ui.o-phone > img,
+.p27 .ui.cu-phone > img,
+.p27 .ui.pb-m > img {
+  border-radius: 38px;
+}
+.p27 .ui img,
+.p27 .ui video {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.p27 .ui--cover img,
+.p27 .ui--cover video {
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+/* Frosted magnifier bar (component lifted out of the UI). */
+.p27 .mag {
+  position: absolute;
+  display: flex;
+  border-radius: 52px;
+  corner-shape: squircle;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.8) 100%);
+  box-shadow: var(--rim), var(--sh-lift);
+  transform-origin: 0 0;
+}
+
+/* ---------- rings (segments drawn by 20-motion.js) ---------- */
+.p27 .ring {
+  display: block;
+  overflow: visible;
+}
+.p27 .ring circle {
+  fill: none;
+  stroke-width: 15;
+  stroke-linecap: round;
+}
+.p27 .ring .trk {
+  stroke: var(--track);
+}
+
+/* ---------- dotted fills ---------- */
+.p27 .dot {
+  background-color: var(--c, var(--sav));
+  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.4) 0.9px, transparent 1.3px);
+  background-size: 4px 4px;
+}
+
+/* ---------- tick ruler ---------- */
+.p27 .ruler {
+  position: absolute;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  height: 64px;
+}
+.p27 .ruler > i {
+  position: relative;
+  font-style: normal;
+  width: 1.5px;
+  height: 22px;
+  background: var(--ink);
+  opacity: 0.3;
+  transition: height 0.45s var(--spring), opacity 0.3s var(--ease);
+}
+.p27 .ruler > i.is-on {
+  height: 40px;
+  opacity: 1;
+}
+.p27 .ruler > i.is-head {
+  height: 62px;
+}
+.p27 .ruler > i > b {
+  position: absolute;
+  left: -2px;
+  top: 74px;
+  white-space: nowrap;
+  font-size: 1.375rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  opacity: 0;
+  transform: translateY(-14px);
+  transition: opacity 0.4s var(--ease), transform 0.8s var(--spring);
+}
+.p27 .ruler > i.is-on > b {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- placeholder: visible until Vipul supplies the item ---------- */
+.p27 .ph {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 16px 8px 12px;
+  border: 1.5px dashed rgba(28, 26, 39, 0.4);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.5);
+  font-family: var(--font);
+  font-size: 1.0625rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1.2;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.p27 .ph::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #e0565b;
+}
+.p27 .ph-box {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px dashed rgba(28, 26, 39, 0.28);
+  border-radius: 36px;
+  background: rgba(255, 255, 255, 0.35);
+}
+
+/* Small pill label on a hero (e.g. "Design vision"). */
+.p27 .pill {
+  display: inline-block;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.82);
+  font-size: 1.1875rem;
+  font-weight: 500;
+  box-shadow: var(--rim), var(--sh-card);
+}
+
+/* ---------- elevation and tint: one scale, shadows take the slide's tone ---------- */
+.p27 .slide {
+  --shc: 52, 40, 96;
+  --bz: 9px;
+  --rim: inset 0 0 0 1px rgba(255, 255, 255, 0.7), 0 0 0 1px rgba(28, 26, 39, 0.05);
+  --sh-card: 0 1px 2px rgba(var(--shc), 0.08), 0 22px 44px -26px rgba(var(--shc), 0.42);
+  --sh-ui: 0 1px 2px rgba(var(--shc), 0.08), 0 40px 90px -42px rgba(var(--shc), 0.5);
+  --sh-lift: 0 2px 6px rgba(var(--shc), 0.1), 0 50px 100px -38px rgba(var(--shc), 0.58);
+}
+.p27 .slide.tone-peach {
+  --shc: 112, 58, 30;
+  --muted: #5a4a44;
+  --faint: #8a7369;
+  --hair: rgba(60, 34, 22, 0.3);
+}
+
+/* ---------- gloss: one light source, top-left, for every glass surface ---------- */
+.p27 .mag::before,
+.p27 .pill::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(172deg, rgba(255, 255, 255, 0.6) 0%, rgba(255, 255, 255, 0.12) 38%, rgba(255, 255, 255, 0) 60%);
+  pointer-events: none;
+}
+.p27 .pill {
+  position: relative;
+}
+/* A single sheen pass once a lifted overlay has landed. */
+.p27 .mag {
+  overflow: hidden;
+}
+.p27 .mag::after {
+  content: "";
+  position: absolute;
+  top: -20%;
+  bottom: -20%;
+  left: 0;
+  width: 38%;
+  background: linear-gradient(100deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.55) 50%, rgba(255, 255, 255, 0) 100%);
+  transform: translateX(-120%) skewX(-16deg);
+  pointer-events: none;
+}
+.p27 .is-play .mag::after {
+  animation: 1.3s var(--ease) var(--sheen, 2.2s) both p27-sheen;
+}
+@keyframes p27-sheen {
+  to {
+    transform: translateX(360%) skewX(-16deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .p27 .is-play .mag::after {
+    animation: none;
+  }
+}
