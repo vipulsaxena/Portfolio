@@ -3,4 +3,11 @@
    The word mask clips with overflow: clip, so each word box aligns on its text baseline,
    not on its bottom edge (overflow: hidden moved the italic up by 0.15em). */
 .p27 .hl em { font-size: 1em; letter-spacing: -0.005em; }
-.p27 .hl.split .w { overflow: clip; overflow-clip-margin: 0; }
+/* Round 9. Measured on rendered pixels (100 px headline): lines holding an italic word sat
+   13 px lower, because the serif's taller descent box set the line height; and Safari still
+   lifts the baseline of an inline-block with overflow: clip. Now every word box is sized by the
+   grotesk alone, the mask clips with clip-path (no layout effect in any engine), and the italic
+   is set at 0.97em so its x-height lands on the grotesk's x-line. */
+.p27 .hl.split .w { overflow: visible; clip-path: inset(0); }
+.p27 .hl.split em { font-family: var(--display); font-style: normal; font-weight: inherit; font-size: 1em; line-height: 0; letter-spacing: inherit; }
+.p27 .hl.split em .wi { font-family: var(--accent); font-style: italic; font-weight: 400; font-size: 0.97em; letter-spacing: -0.005em; margin-bottom: -0.16em; }
