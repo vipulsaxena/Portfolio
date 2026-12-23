@@ -24,13 +24,20 @@
     n = 0; split(h); h.classList.add("split");
   });
   /* live amounts count up, in Raisin's format */
-  function fmt(v, dec) { return "\u20ac" + v.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  function fmt(v, p) { return (p == null ? "\u20ac" : p) + v.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
   d.addEventListener("p27:slidechange", function (e) {
     var el = e.detail && e.detail.el; if (!el) return;
     el.querySelectorAll(".ct").forEach(function (c) {
       var to = parseFloat(c.getAttribute("data-v")), t0 = 0, dur = 1800, delay = 700;
-      c.textContent = fmt(0);
-      function f(t) { if (!t0) t0 = t; var k = Math.min(1, Math.max(0, (t - t0 - delay) / dur)); k = 1 - Math.pow(1 - k, 4); c.textContent = fmt(to * k); if (k < 1) w.requestAnimationFrame(f); }
+      var pre = c.getAttribute("data-p"), d0 = parseFloat(c.getAttribute("data-d") || delay);
+      c.textContent = fmt(0, pre);
+      function f(t) { if (!t0) t0 = t; var k = Math.min(1, Math.max(0, (t - t0 - d0) / dur)); k = 1 - Math.pow(1 - k, 4); c.textContent = fmt(to * k, pre); if (k < 1) w.requestAnimationFrame(f); }
+      w.requestAnimationFrame(f);
+    });
+    el.querySelectorAll(".ctn").forEach(function (c) {
+      var to = parseFloat(c.getAttribute("data-v")), t0 = 0, dur = 1600, d0 = 900;
+      c.textContent = "0";
+      function f(t) { if (!t0) t0 = t; var k = Math.min(1, Math.max(0, (t - t0 - d0) / dur)); k = 1 - Math.pow(1 - k, 4); c.textContent = String(Math.round(to * k)); if (k < 1) w.requestAnimationFrame(f); }
       w.requestAnimationFrame(f);
     });
   });

@@ -13,10 +13,11 @@
 <link rel="preload" href="/portfolio27/fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/portfolio27/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/portfolio27/fonts/news-i.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/portfolio27/v2/portfolio27.css?v=3b1b0de4">
+<link rel="stylesheet" href="/portfolio27/v2/portfolio27.css?v=3a32baa5">
 <script src="/js/portfolio-gate.js"></script>
 <script src="/js/portfolio-access-bootstrap.js"></script>
 <script>
+try { if (localStorage.getItem("p27-theme") === "light") document.documentElement.classList.add("p27-light"); } catch (e) {}
 (function () {
   "use strict";
   var K = "portfolio27AccessGranted", L = "portfolio27-locked";
@@ -45,7 +46,7 @@
 })();
 </script>
 <script src="/portfolio27/v2/facts.js?v=d455c106" defer></script>
-<script src="/portfolio27/v2/portfolio27.js?v=5a1770b3" defer></script>
+<script src="/portfolio27/v2/portfolio27.js?v=f4da1f64" defer></script>
 </head>
 <body class="p27">
 <a class="skip" href="#deck">Skip to slide</a>
@@ -74,19 +75,10 @@
 <h1 class="hl hl--xl name" data-in>Portfolio <em>2027.</em></h1>
 <p class="by" data-in="fade" style="--t:700">Authored by <b>Vipul Saxena</b></p>
 <div class="flow"><div class="ui cf" data-in="deal" style="--p:-3;--t:200"><img data-src="/portfolio27/media/work/hike.webp" alt="Featured work, Hike: Camera 2.0" width="1200" height="806" decoding="async"></div><div class="ui cf" data-in="deal" style="--p:-2;--t:320"><img data-src="/portfolio27/media/work/gomart.webp" alt="Featured work, Gojek: GoMart discovery" width="1200" height="806" decoding="async"></div><div class="ui cf" data-in="deal" style="--p:-1;--t:440"><img data-src="/portfolio27/media/work/olx.webp" alt="Featured work, OLX: paying sellers" width="1200" height="806" decoding="async"></div><div class="ui cf" data-in="deal" style="--p:2;--t:560"><img data-src="/portfolio27/media/work/goplay.webp" alt="Featured work, Gojek: GoPlay" width="1200" height="806" decoding="async"></div><div class="ui cf" data-in="deal" style="--p:1;--t:680"><img data-src="/portfolio27/media/work/n26.webp" alt="Featured work, N26: home screen" width="1200" height="806" decoding="async"></div><div class="ui cf" data-in="deal" style="--p:0;--t:800"><img data-src="/portfolio27/media/work/raisin.webp" alt="Featured work, Raisin: Wealth Hub" width="1200" height="806" decoding="async"></div></div>
+<button class="thm" type="button" role="switch" aria-checked="false" aria-label="Light mode" data-noclick><span class="thm-l thm-d">Dark</span><span class="thm-t" aria-hidden="true"><i></i></span><span class="thm-l thm-w">Light</span></button>
 <aside class="notes">Hi, I'm Vipul, a product designer in Berlin. I design products, and the way the teams behind them work.
 Twelve years of consumer products: camera and stories at Hike, GoPlay and GoMart at Gojek, the home screen at N26, paying sellers at OLX. [One line per card as they settle.]
 Today I'll focus on one: Raisin. Twenty minutes on Wealth Hub, eight on how I build, then it's your questions.</aside>
-</section>
-<section class="slide tone-mist" id="cold-open" data-depth="45" data-budget="40" data-tone="mist" data-title="Cold open">
-<p class="ey co-k" data-in="fade">€602,972.41 · one customer · three risk classes</p>
-<h2 class="hl hl--xl co-h" data-in style="--t:200">What do people log in <em>to do?</em></h2>
-<div class="co-w" data-in="hero" style="--t:350"><div class="lc lc-ov" aria-label="Raisin Overview card: savings, investments and retirement"><b class="lc-t">Overview</b>
-<svg class="lc-d" viewBox="0 0 160 160" aria-hidden="true"><g transform="rotate(-90 80 80)"><circle class="oa" cx="80" cy="80" r="64" style="--c:#61aeff;--l:227.0;--o:0.0;--d:600ms"/><circle class="oa" cx="80" cy="80" r="64" style="--c:#fec16a;--l:134.5;--o:-229.2;--d:860ms"/><circle class="oa" cx="80" cy="80" r="64" style="--c:#74bb6c;--l:34.0;--o:-365.9;--d:1120ms"/></g></svg>
-<p class="lc-c"><span>Your Wealth</span><b class="ct" data-v="602972.41">€602,972.41</b></p>
-<ul class="lc-lg"><li style="--c:#61aeff;--d:1300ms">Savings</li><li style="--c:#fec16a;--d:1400ms">Investments</li><li style="--c:#74bb6c;--d:1500ms">Retirement</li></ul></div></div>
-<aside class="notes">One customer, one number, three kinds of risk. That's the whole story of Wealth Hub in one card.
-The question that started it: when people log in, what are they there to do?</aside>
 </section>
 <section class="slide tone-lav" id="index" data-depth="45" data-budget="20" data-tone="lav" data-title="Index">
 <b class="onum" aria-hidden="true">27</b>
@@ -286,55 +278,54 @@ Fourteen responses, so it's directional. Tabbed IA went forward to visual design
 Overview. [click] Portfolio. [click] Products. [click] Wallet.
 [Vipul to add: a screen recording of live web and app to replace the stills.]</aside>
 </section>
-<section class="slide tone-paper" id="the-outcome" data-depth="45" data-budget="90" data-tone="paper" data-title="Wealth Hub · adoption">
-<div class="bx bx-hero" data-in="pop">
-<i class="bx-dots" aria-hidden="true"></i>
-<p class="bx-chip"><i></i>Chapter 04 · Adoption</p>
-<h2 class="bx-num" aria-label="80 percent"><span data-fx="count" data-to="80" data-dur="1700" data-t="450">80</span><small>%</small></h2>
-<img data-src="/raisin-assets/assets/img/dashboard-mobile/tabs/l1.webp" alt="Wealth Hub on iOS: the Overview tab" width="552" height="1140" decoding="async" class="bx-phone">
-<p class="bx-sent">Target set <span class="mk">before design.</span><br><span class="g">Met three months after launch.</span></p>
-<i class="bx-sheen" aria-hidden="true"></i>
-</div>
-<div class="bx bx-u1" data-in="pop" style="--t:140"><p class="bx-lab">Overview · web</p>
-<div class="lc lc-ov" aria-label="Raisin Overview card: savings, investments and retirement"><b class="lc-t">Overview</b>
+<section class="slide tone-paper" id="adoption" data-depth="45" data-budget="120" data-tone="paper" data-title="Adoption">
+<h2 class="sr">Eighty percent adoption, met three months after launch</h2>
+<p class="ko-k" data-in="fade" style="--t:200">[ Chapter 04 ]  Adoption</p>
+<p class="ko-n" aria-hidden="true"><span class="ko-v" data-fx="count" data-to="80" data-dur="2200" data-t="500">80</span><small>%</small></p>
+<p class="ko-c" data-in="fade" style="--t:900">Adoption target, set before design.<br><span>Met three months after launch.</span></p>
+<div class="ko-f" aria-label="Wealth Hub components">
+<div class="lc lc-ov ko ko-1" style="--k:0" aria-label="Raisin Overview card: savings, investments and retirement"><b class="lc-t">Overview</b>
 <svg class="lc-d" viewBox="0 0 160 160" aria-hidden="true"><g transform="rotate(-90 80 80)"><circle class="oa" cx="80" cy="80" r="64" style="--c:#61aeff;--l:227.0;--o:0.0;--d:600ms"/><circle class="oa" cx="80" cy="80" r="64" style="--c:#fec16a;--l:134.5;--o:-229.2;--d:860ms"/><circle class="oa" cx="80" cy="80" r="64" style="--c:#74bb6c;--l:34.0;--o:-365.9;--d:1120ms"/></g></svg>
 <p class="lc-c"><span>Your Wealth</span><b class="ct" data-v="602972.41">€602,972.41</b></p>
-<ul class="lc-lg"><li style="--c:#61aeff;--d:1300ms">Savings</li><li style="--c:#fec16a;--d:1400ms">Investments</li><li style="--c:#74bb6c;--d:1500ms">Retirement</li></ul></div></div>
-<div class="bx bx-u2" data-in="pop" style="--t:240"><p class="bx-lab">Earnings · web</p>
-<div class="lc lc-ea" aria-label="Raisin Lifetime earnings card with a growth chart"><b class="lc-t">Lifetime earnings</b><span class="lc-m">Show more<svg viewBox="0 0 16 16"><path d="M6 3.5L10.5 8 6 12.5"/></svg></span>
+<ul class="lc-lg"><li style="--c:#61aeff;--d:1300ms">Savings</li><li style="--c:#fec16a;--d:1400ms">Investments</li><li style="--c:#74bb6c;--d:1500ms">Retirement</li></ul></div>
+<div class="lc ko ko-2 kb" style="--k:1" aria-label="Balance: available 20,000 euros, reserved 4,987 euros">
+<div class="kb-r"><span class="kb-i kb-i1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span><p><b>Available balance</b><span>Ready to invest</span></p><b class="ct kb-a" data-v="20000" data-p="€ ">€ 20,000.00</b></div>
+<div class="kb-r"><span class="kb-i"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><path d="M12 8.5V12l2.2 1.6"/></svg></span><p><b>Reserved balance</b><span>In process</span></p><b class="ct kb-a" data-v="4987" data-p="€ ">€ 4,987.00</b></div>
+</div>
+<div class="lc ko ko-3 ka ka-dep" style="--k:2" aria-label="Alert: three pending deposits">
+<span class="ka-i"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="ka-o" cx="12" cy="12" r="9" pathLength="1"/><path d="M12 11v5M12 7.6v.2"/></svg></span>
+<p><b>3 pending deposits</b><span>€ 18,000.00 in fixed-term and overnight orders are processing.</span></p>
+</div>
+<div class="lc lc-ea ko ko-4" style="--k:3" aria-label="Raisin Lifetime earnings card with a growth chart"><b class="lc-t">Lifetime earnings</b><span class="lc-m">Show more<svg viewBox="0 0 16 16"><path d="M6 3.5L10.5 8 6 12.5"/></svg></span>
 <b class="lc-a ct" data-v="102551">€102,551.00</b>
 <span class="lc-y y1">€200K</span><span class="lc-y y2">€0.00</span>
 <svg class="lc-ch" viewBox="0 0 336 250" aria-hidden="true"><defs><linearGradient id="eg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2471c1" stop-opacity=".18"/><stop offset="1" stop-color="#2471c1" stop-opacity="0"/></linearGradient></defs>
 <path class="ar" d="M18 230 L60 224 L100 218 L140 213 L178 208 L196 206 L204 199 L210 194 L216 198 L222 196 L230 186 L238 170 L244 164 L250 170 L256 158 L262 152 L268 160 L274 146 L282 126 L288 120 L294 132 L300 122 L306 108 L312 112 L318 102 L318 238 L18 238 Z"/><path class="bl" d="M18 238 H320"/><path class="ln" pathLength="1" d="M18 230 L60 224 L100 218 L140 213 L178 208 L196 206 L204 199 L210 194 L216 198 L222 196 L230 186 L238 170 L244 164 L250 170 L256 158 L262 152 L268 160 L274 146 L282 126 L288 120 L294 132 L300 122 L306 108 L312 112 L318 102"/><circle class="tip" cx="318" cy="102" r="4.5"/></svg>
-<span class="lc-x x1">06.2025</span><span class="lc-x x2">02.2026</span></div></div>
-<div class="bx bx-u3" data-in="pop" style="--t:320"><p class="bx-lab">Home · app</p>
-<img data-src="/portfolio27/media/wh/m-portfolio.webp" alt="App Portfolio card: 96%, 602,972.41 euros" width="230" height="187" decoding="async" class="wc w1" style="--d:1300ms"><img data-src="/portfolio27/media/wh/m-wallet.webp" alt="App Wallet card: 4%, 24,987 euros" width="230" height="187" decoding="async" class="wc w2" style="--d:1420ms"><img data-src="/portfolio27/media/wh/m-balance.webp" alt="App balance rows: available and reserved" width="477" height="195" decoding="async" class="wc w3" style="--d:1540ms"></div>
-<div class="bx bx-u4" data-in="pop" style="--t:400"><p class="bx-lab">Needs attention · web</p>
-<img data-src="/portfolio27/media/wh/a-deposits.webp" alt="Alert: three pending deposits" width="716" height="234" decoding="async" class="wc al a1" style="--d:1800ms"><img data-src="/portfolio27/media/wh/a-kyc.webp" alt="Alert: time to re-authenticate your account" width="716" height="280" decoding="async" class="wc al a2" style="--d:2000ms"></div>
+<span class="lc-x x1">06.2025</span><span class="lc-x x2">02.2026</span></div>
+<div class="lc ko ko-5 kp" style="--k:4" aria-label="Portfolio: 96 percent, 602,972.41 euros">
+<svg class="kp-r" viewBox="0 0 44 44" aria-hidden="true"><g transform="rotate(-90 22 22)"><circle class="rg" cx="22" cy="22" r="17" style="--c:#61aeff;--l:56.2;--o:0.0;--d:900ms"/><circle class="rg" cx="22" cy="22" r="17" style="--c:#fec16a;--l:32.7;--o:-58.4;--d:1080ms"/><circle class="rg" cx="22" cy="22" r="17" style="--c:#74bb6c;--l:7.0;--o:-93.3;--d:1260ms"/></g><circle cx="22" cy="22" r="5.2" class="kp-ic"/></svg>
+<span class="kp-p"><i class="ctn" data-v="96">96</i>%</span><p class="kp-l">Portfolio</p><b class="ct kp-a" data-v="602972.41" data-p="€ ">€ 602,972.41</b>
+</div>
+<div class="lc ko ko-6 kp" style="--k:5" aria-label="Wallet: 4 percent, 24,987 euros">
+<svg class="kp-r" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="17" class="kp-tr"/><g transform="rotate(-90 22 22)"><circle class="rg" cx="22" cy="22" r="17" style="--c:#3d4a5c;--l:4.3;--o:0;--d:1500ms"/></g><rect x="16.5" y="18" width="11" height="8.5" rx="2" class="kp-w"/></svg>
+<span class="kp-p"><i class="ctn" data-v="4">4</i>%</span><p class="kp-l">Wallet</p><b class="ct kp-a" data-v="24987" data-p="€ ">€ 24,987.00</b>
+</div>
+<div class="lc ko ko-7 ka ka-kyc" style="--k:6" aria-label="Alert: time to re-authenticate your account">
+<span class="ka-i"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="ka-o" cx="12" cy="12" r="9" pathLength="1"/><path d="M12 7.5v5.5M12 16.2v.2"/></svg></span>
+<p><b>Time to re-authenticate your account</b><span>Your KYC has expired. Re-authenticate within 3 months to keep your Raisin account active.</span></p>
+</div>
+</div>
 <aside class="notes">This is Wealth Hub: one home for your wealth after login, on web and in the app.
 We set eighty percent adoption before design. It was met three months after launch.
-NPS sits between +23 and +53 across four markets.
-(The notification is a storytelling device, not a real Raisin notification.)</aside>
+NPS sits between +23 and +53 across four markets.</aside>
 </section>
-<section class="slide tone-mist" id="orders" data-depth="45" data-budget="80" data-tone="mist" data-title="Proof">
-<h2 class="hl hl--m pf-h" data-in>Adoption first. Sales <em>followed.</em></h2>
-<div class="pf">
-<div class="pf-t pf-hero" data-in="pop" style="--t:250"><p class="pf-n"><span data-fx="count" data-to="80" data-dur="1600" data-t="500">80</span><small>%</small></p><p class="pf-l">Adoption target, met</p></div>
-<div class="pf-t" data-in="pop" style="--t:350"><p class="pf-n"><small class="pl">+</small><span data-fx="count" data-to="38" data-dur="1600" data-t="650">38</span><small>%</small></p><div class="pf-b"><i class="dot" style="--c:var(--sav)" data-fx="bar" data-to="0.38" data-dur="1600" data-t="650"></i></div><p class="pf-l">Order rate · 6 months</p></div>
-<div class="pf-t" data-in="pop" style="--t:450"><p class="pf-n"><small class="pl">+</small><span data-fx="count" data-to="58" data-dur="1600" data-t="800">58</span><small>%</small></p><div class="pf-b"><i class="dot" style="--c:var(--inv)" data-fx="bar" data-to="0.58" data-dur="1600" data-t="800"></i></div><p class="pf-l">App order rate · 8 months</p></div>
-<div class="pf-t" data-in="pop" style="--t:550"><p class="pf-n pf-nps"><small class="pl">+</small>23<i>to</i><small class="pl">+</small>53</p><p class="pf-l">NPS across four markets</p></div>
-</div>
-<ol class="tl" aria-label="Timeline">
-<li style="--d:1400ms"><b>Target set</b><span>80% adoption, before design</span></li>
-<li style="--d:1700ms"><b>Launch</b><span>Web, then app</span></li>
-<li style="--d:2000ms"><b>Target met</b><span>Three months after launch</span></li>
-</ol>
-<p class="small pf-q" data-in="fade" style="--t:2300">Orders started and top-ups, per 100 active customers</p>
-<aside class="notes">Adoption was the target: eighty percent, set before design, met three months after launch.
-The business question was whether showing what people hold would cost us sales, now that the catalogue sat one tap away.
+<section class="slide tone-mist" id="orders" data-depth="45" data-budget="60" data-tone="mist" data-title="Order rates">
+<h2 class="sr">Order rates after launch</h2>
+<div class="or-w"><div class="or-c" data-in style="--t:200"><p class="num"><small class="pl">+</small><span data-fx="count" data-to="38" data-dur="1800" data-t="500">38</span><small>%</small></p><div class="or-t"><i class="dot" style="--c:var(--sav)" data-fx="bar" data-to="0.38" data-dur="1800" data-t="500"></i></div><p class="lab">Order rate · 6 months</p></div><div class="or-c" data-in style="--t:400"><p class="num"><small class="pl">+</small><span data-fx="count" data-to="58" data-dur="1800" data-t="750">58</span><small>%</small></p><div class="or-t"><i class="dot" style="--c:var(--inv)" data-fx="bar" data-to="0.58" data-dur="1800" data-t="750"></i></div><p class="lab">App order rate · 8 months</p></div></div>
+<p class="small or-q" data-in="fade" style="--t:1100">Orders started and top-ups, per 100 active customers</p>
+<aside class="notes">Adoption was the target. The business question was whether showing what people hold would cost us sales, now that the catalogue sat one tap away.
 It didn't. Six months after launch the order rate was up 38%. On the app, eight months after its launch, 58%.
-Measured as orders started and successful top-ups per 100 active customers.
-NPS sits between +23 and +53 across four markets. It's a range across markets, not a before and after.</aside>
+Measured as orders started and successful top-ups per 100 active customers.</aside>
 </section>
 <section class="slide tone-mist" id="parity-intro" data-depth="45" data-budget="45" data-tone="mist" data-title="Toward parity">
 <svg class="fv fv-par" viewBox="0 0 1280 720" aria-hidden="true"><rect class="dr " pathLength="1" style="--d:300ms" x="880" y="140" width="250" height="170" rx="12"/><rect class="dr " pathLength="1" style="--d:450ms" x="1152" y="160" width="76" height="150" rx="14"/><rect class="bar" style="--d:900ms" x="918" y="244" width="40" height="46"/><rect class="bar" style="--d:1010ms" x="980" y="208" width="40" height="82"/><rect class="bar" style="--d:1120ms" x="1042" y="172" width="40" height="118"/><rect class="bar" style="--d:1000ms" x="1166" y="244" width="12" height="46"/><rect class="bar" style="--d:1110ms" x="1186" y="208" width="12" height="82"/><rect class="bar" style="--d:1220ms" x="1206" y="172" width="12" height="118"/><path class="dr " pathLength="1" style="--d:1200ms" d="M1005 310V372M1190 310V372"/><path class="dr " pathLength="1" style="--d:1350ms" d="M1005 372H1190"/><rect class="sq" style="--d:1650ms" x="1000.0" y="367.0" width="10" height="10"/><rect class="sq" style="--d:1700ms" x="1185.0" y="367.0" width="10" height="10"/><circle class="dot sm" cx="1097.5" cy="372" r="5"/></svg>

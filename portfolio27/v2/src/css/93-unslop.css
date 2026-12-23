@@ -15,8 +15,8 @@
 /* --- colour: neutral chrome, yellow only on the accent word and the key figure --- */
 .p27 .progress i { background: var(--ink); opacity: 0.35; }
 .p27 .ft span:first-child { color: var(--muted); }
-.p27 .onum { -webkit-text-stroke-color: rgba(239, 237, 230, 0.14); }
-.p27 .fv .dr.x, .p27 .fv .dr.bar2 { stroke: rgba(239, 237, 230, 0.7); }
+.p27 .onum { -webkit-text-stroke-color: rgba(var(--fg-rgb), 0.14); }
+.p27 .fv .dr.x, .p27 .fv .dr.bar2 { stroke: rgba(var(--fg-rgb), 0.7); }
 .p27 .fv .sq, .p27 .fv .dot, .p27 .grid .gsq { fill: var(--ink); background: var(--ink); }
 .p27 #index .ix span { color: var(--faint); }
 .p27 #cold-open .co-k { color: var(--muted); }
@@ -25,31 +25,31 @@
 .p27 #the-outcome .bx-num, .p27 .pf-hero .pf-n { background: none !important; -webkit-text-fill-color: currentColor; color: var(--lime); }
 
 /* glows and colour washes go; depth comes from surface steps and hairlines */
-.p27 :is(.cx-t, .pf-t, .sy-t) { box-shadow: inset 0 0 0 1px rgba(239, 237, 230, 0.08); }
-.p27 #the-outcome .bx { box-shadow: inset 0 0 0 1px rgba(239, 237, 230, 0.08) !important; }
-.p27 :is(.cx-ns, .cx-role, .pf-t:nth-child(1)) { background: #18181a !important; }
-.p27 #the-outcome :is(.bx-hero, .bx-u1, .bx-u2, .bx-u3, .bx-u4) { background: #18181a !important; }
+.p27 :is(.cx-t, .pf-t, .sy-t) { box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb), 0.08); }
+.p27 #the-outcome .bx { box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb), 0.08) !important; }
+.p27 :is(.cx-ns, .cx-role, .pf-t:nth-child(1)) { background: var(--surf-lo) !important; }
+.p27 #the-outcome :is(.bx-hero, .bx-u1, .bx-u2, .bx-u3, .bx-u4) { background: var(--surf-lo) !important; }
 .p27 #the-outcome .bx-sheen { display: none !important; }
-.p27 #the-outcome .mk::before { background: rgba(239, 237, 230, 0.5) !important; opacity: 0.35; }
-.p27 #cold-open .lc-ov { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.06), 0 24px 48px -24px rgba(0, 0, 0, 0.8); }
-.p27 #the-structure :is(.cat-sav, .cat-inv, .cat-pen, .cat-ret) { box-shadow: inset 0 0 0 1px rgba(239, 237, 230, 0.08); }
+.p27 #the-outcome .mk::before { background: rgba(var(--fg-rgb), 0.5) !important; opacity: 0.35; }
+.p27 #cold-open .lc-ov { box-shadow: 0 0 0 1px rgba(var(--fg-rgb), 0.06), 0 24px 48px -24px rgba(0, 0, 0, 0.8); }
+.p27 #the-structure :is(.cat-sav, .cat-inv, .cat-pen, .cat-ret) { box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb), 0.08); }
 .p27 #the-test .mzp-a { box-shadow: 0 0 0 2px var(--lime); }
-.p27 #the-test .mzp-a .mzw { background: rgba(14, 14, 16, 0.86); color: var(--ink); }
+.p27 #the-test .mzp-a .mzw { background: rgba(var(--bg-rgb), 0.86); color: var(--ink); }
 
 /* annotations in ink, not accent */
 .p27 #the-problem .pin b { background: var(--ink); box-shadow: 0 8px 18px rgba(0, 0, 0, 0.5); }
 .p27 #key-jobs .kj li.kj-1::before { color: var(--muted); }
-.p27 #key-jobs .kj li.kj-1::after { background: #1b1b1e; box-shadow: inset 0 0 0 1px rgba(239, 237, 230, 0.1); }
-.p27 #colour-map .cm-sw .sw:first-child { box-shadow: 0 0 0 2px #111, 0 0 0 3px var(--ink); }
+.p27 #key-jobs .kj li.kj-1::after { background: var(--surf-hi); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb), 0.1); }
+.p27 #colour-map .cm-sw .sw:first-child { box-shadow: 0 0 0 2px var(--page), 0 0 0 3px var(--ink); }
 .p27 #colour-map .cm-sw .sw:first-child::after { color: var(--muted); }
 .p27 #before-after .cmp .div { background: #fff; box-shadow: none; }
 .p27 #before-after .cmp .div::after { background-color: #fff; }
-.p27 #before-after .cmp .pill.r { background: rgba(14, 14, 16, 0.82); color: var(--ink); }
-.p27 #orders .tl::before { background: rgba(239, 237, 230, 0.3); }
-.p27 #orders .tl li::before { box-shadow: inset 0 0 0 2px rgba(239, 237, 230, 0.5); }
+.p27 #before-after .cmp .pill.r { background: rgba(var(--bg-rgb), 0.82); color: var(--ink); }
+.p27 #orders .tl::before { background: rgba(var(--fg-rgb), 0.3); }
+.p27 #orders .tl li::before { box-shadow: inset 0 0 0 2px rgba(var(--fg-rgb), 0.5); }
 .p27 #orders .tl li:last-child::before { background: var(--ink); }
 .p27 #a-miss .ms-l { stroke: var(--ink); }
-.p27 .lp-r { stroke: rgba(239, 237, 230, 0.22); stroke-dasharray: none; }
+.p27 .lp-r { stroke: rgba(var(--fg-rgb), 0.22); stroke-dasharray: none; }
 .p27 .lp-n circle { stroke: var(--ink); }
 
 /* --- type: sentence-case labels (eyebrows and footers stay as designed) --- */
@@ -63,7 +63,7 @@
 .p27 .cx-ns .cx-q { font-size: 2rem; line-height: 1.15; max-width: 640px; }
 .p27 .cx-ns .cx-s { font-size: 1rem; }
 .p27 .cx-role { left: 776px; top: 0; width: 376px; height: 240px; }
-.p27 :is(.cx-n1, .cx-n2, .cx-n3, .cx-n4) { top: 280px; width: 288px; height: 216px; background: none !important; box-shadow: inset 1px 0 0 rgba(239, 237, 230, 0.1) !important; border-radius: 0; padding: 4px 24px; }
+.p27 :is(.cx-n1, .cx-n2, .cx-n3, .cx-n4) { top: 280px; width: 288px; height: 216px; background: none !important; box-shadow: inset 1px 0 0 rgba(var(--fg-rgb), 0.1) !important; border-radius: 0; padding: 4px 24px; }
 .p27 .cx-n1 { left: 0; box-shadow: none !important; padding-left: 0; } .p27 .cx-n2 { left: 288px; } .p27 .cx-n3 { left: 576px; } .p27 .cx-n4 { left: 864px; }
 .p27 .cx-n1 .cx-s { left: 0; } .p27 :is(.cx-n2, .cx-n3, .cx-n4) .cx-s { left: 24px; }
 .p27 .cx-n { font-size: 6rem; }
@@ -72,7 +72,7 @@
 .p27 .pf-t { padding: 24px; border-radius: 20px; }
 .p27 .pf-t:nth-child(1) { width: 456px; }
 .p27 .pf-hero .pf-n { font-size: 9rem; }
-.p27 :is(.pf-t:nth-child(2), .pf-t:nth-child(3), .pf-t:nth-child(4)) { left: 496px; width: 656px; height: 100px; padding: 0; background: none !important; box-shadow: inset 0 1px 0 rgba(239, 237, 230, 0.1) !important; border-radius: 0; display: flex; align-items: center; }
+.p27 :is(.pf-t:nth-child(2), .pf-t:nth-child(3), .pf-t:nth-child(4)) { left: 496px; width: 656px; height: 100px; padding: 0; background: none !important; box-shadow: inset 0 1px 0 rgba(var(--fg-rgb), 0.1) !important; border-radius: 0; display: flex; align-items: center; }
 .p27 .pf-t:nth-child(2) { top: 0; } .p27 .pf-t:nth-child(3) { top: 100px; } .p27 .pf-t:nth-child(4) { top: 200px; }
 .p27 :is(.pf-t:nth-child(2), .pf-t:nth-child(3), .pf-t:nth-child(4)) .pf-n { font-size: 3.25rem; width: 232px; margin: 0; }
 .p27 :is(.pf-t:nth-child(2), .pf-t:nth-child(3), .pf-t:nth-child(4)) .pf-l { position: static; font-size: 1.125rem; width: 240px; }
@@ -80,10 +80,10 @@
 .p27 .pf-t:nth-child(4) .pf-nps { font-size: 2.25rem; margin: 0; }
 
 /* system: the loop leads, the stats are a quiet ruled list */
-.p27 .sy-t { left: 0 !important; width: 536px; height: 96px; padding: 0; background: none !important; border-radius: 0; box-shadow: inset 0 1px 0 rgba(239, 237, 230, 0.1) !important; display: flex; align-items: center; gap: 24px; }
+.p27 .sy-t { left: 0 !important; width: 536px; height: 96px; padding: 0; background: none !important; border-radius: 0; box-shadow: inset 0 1px 0 rgba(var(--fg-rgb), 0.1) !important; display: flex; align-items: center; gap: 24px; }
 .p27 .sy-t:nth-child(1) { top: 0 !important; } .p27 .sy-t:nth-child(2) { top: 96px !important; } .p27 .sy-t:nth-child(3) { top: 192px !important; } .p27 .sy-t:nth-child(4) { top: 288px !important; }
 .p27 .sy-n { font-size: 3.25rem; width: 144px; }
 .p27 .sy-l { position: static; font-size: 1.25rem; color: var(--ink); }
 .p27 .sy-f { top: 412px; }
 .p27 #the-team .sy { top: 200px; }
-.p27 #orders .pf-t:nth-child(1) { box-shadow: inset 0 0 0 1px rgba(239, 237, 230, 0.08) !important; }
+.p27 #orders .pf-t:nth-child(1) { box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb), 0.08) !important; }

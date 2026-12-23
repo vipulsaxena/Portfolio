@@ -12,10 +12,18 @@
   --tone-lav: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"), radial-gradient(120% 95% at 72% 8%, #222226 0%, #141416 48%, #0b0b0c 100%);
   --tone-peach: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"), radial-gradient(120% 95% at 72% 8%, #28221f 0%, #171413 48%, #0c0b0b 100%);
   --tone-mist: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"), radial-gradient(120% 95% at 72% 8%, #1d2127 0%, #121417 48%, #0a0b0c 100%);
+  --fg-rgb: 239, 237, 230;
+  --bg-rgb: 14, 14, 16;
+  --surf-hi: #1c1c1f;
+  --surf-lo: #141416;
+  --page: #0b0b0c;
+  --pg-1: #1f1f22;
+  --pg-2: #131315;
+  --accent-ink: #ffda08;
   --rim: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
 }
-html, body.p27 { background: #0b0b0c; color: var(--ink); }
-.p27 .tones .t-paper { background: radial-gradient(120% 95% at 72% 8%, #1f1f22 0%, #131315 50%, #0b0b0c 100%) !important; }
+html, body.p27 { background: var(--page); color: var(--ink); }
+.p27 .tones .t-paper { background: radial-gradient(120% 95% at 72% 8%, var(--pg-1) 0%, var(--pg-2) 50%, var(--page) 100%) !important; }
 /* film grain over everything on stage */
 .p27 .stage::after {
   content: "";
@@ -71,21 +79,21 @@ html, body.p27 { background: #0b0b0c; color: var(--ink); }
 }
 .p27 .is-play .onum { animation: p27-onum 1.6s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
 @keyframes p27-onum { from { opacity: 0; transform: translateY(40px); } }
-.p27 .fv .dr, .p27 .fv .rp { stroke: rgba(239, 237, 230, 0.5); }
-.p27 .fv .dr.in { stroke: rgba(239, 237, 230, 0.2); }
-.p27 .fv .dr.soft { stroke: rgba(239, 237, 230, 0.18); }
+.p27 .fv .dr, .p27 .fv .rp { stroke: rgba(var(--fg-rgb), 0.5); }
+.p27 .fv .dr.in { stroke: rgba(var(--fg-rgb), 0.2); }
+.p27 .fv .dr.soft { stroke: rgba(var(--fg-rgb), 0.18); }
 .p27 .fv .dr.x, .p27 .fv .dr.bar2 { stroke: var(--lime); }
 .p27 .fv .sq, .p27 .fv .dot { fill: var(--lime); }
-.p27 .fv .bar { fill: rgba(239, 237, 230, 0.85); }
-.p27 .fv .pd { fill: rgba(239, 237, 230, 0.5); }
-.p27 .grid .gx, .p27 .grid .gy { background: rgba(239, 237, 230, 0.12); }
+.p27 .fv .bar { fill: rgba(var(--fg-rgb), 0.85); }
+.p27 .fv .pd { fill: rgba(var(--fg-rgb), 0.5); }
+.p27 .grid .gx, .p27 .grid .gy { background: rgba(var(--fg-rgb), 0.12); }
 .p27 .grid .gsq { background: var(--lime); }
 
 /* product UI keeps its real light surfaces; frames go dark glass */
-.p27 .ui:not(.cmp) { background: linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.04)); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1), 0 40px 80px -30px rgba(0, 0, 0, 0.8); }
-.p27 .ui { box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.08); }
-.p27 .mag { background: linear-gradient(180deg, rgba(34, 34, 38, 0.94), rgba(24, 24, 27, 0.94)); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1), 0 30px 60px -20px rgba(0, 0, 0, 0.7); }
-.p27 .pill { background: rgba(255, 255, 255, 0.08); color: var(--ink); }
+.p27 .ui:not(.cmp) { background: linear-gradient(180deg, rgba(var(--fg-rgb), 0.1), rgba(var(--fg-rgb), 0.04)); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb), 0.1), 0 40px 80px -30px rgba(0, 0, 0, 0.8); }
+.p27 .ui { box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(var(--fg-rgb), 0.08); }
+.p27 .mag { background: linear-gradient(180deg, rgba(var(--bg-rgb), 0.94), rgba(var(--bg-rgb), 0.94)); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb), 0.1), 0 30px 60px -20px rgba(0, 0, 0, 0.7); }
+.p27 .pill { background: rgba(var(--fg-rgb), 0.08); color: var(--ink); }
 /* index */
 .p27 #index .ix-h { position: absolute; left: 60px; top: 110px; }
 .p27 #index .ix { position: absolute; left: 64px; top: 300px; width: 820px; list-style: none; }
@@ -98,25 +106,25 @@ html, body.p27 { background: #0b0b0c; color: var(--ink); }
 .p27 #the-structure .cat,
 .p27 #colour-map .cm-card,
 .p27 #colour-map .cm-b {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.025));
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 30px 60px -30px rgba(0, 0, 0, 0.7);
+  background: linear-gradient(180deg, rgba(var(--fg-rgb), 0.07), rgba(var(--fg-rgb), 0.025));
+  box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb), 0.09), inset 0 1px 0 rgba(var(--fg-rgb), 0.07), 0 30px 60px -30px rgba(0, 0, 0, 0.7);
 }
-.p27 #colour-map .cm-leg li { border-top-color: rgba(255, 255, 255, 0.08); }
-.p27 #colour-map .sw:first-child { box-shadow: 0 0 0 2.5px #1a1a1d, 0 0 0 4px var(--c); }
-.p27 #colour-map .cm-ic { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1); }
-.p27 #block-model .blk:not([style*="--sav"]) { background: linear-gradient(160deg, #303035, #232327) !important; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.09); }
+.p27 #colour-map .cm-leg li { border-top-color: rgba(var(--fg-rgb), 0.08); }
+.p27 #colour-map .sw:first-child { box-shadow: 0 0 0 2.5px var(--surf-hi), 0 0 0 4px var(--c); }
+.p27 #colour-map .cm-ic { box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb), 0.1); }
+.p27 #block-model .blk:not([style*="--sav"]) { background: linear-gradient(160deg, var(--surf-top, #303035), var(--surf-hi)) !important; box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb), 0.09); }
 .p27 #block-model .blk:not([style*="--sav"]) span { color: var(--muted); }
 .p27 #block-model .ey { top: 30px; }
 .p27 #block-model .bm-h { top: 72px; }
 /* 80% bento, night edition: the phone and components stay real UI */
-.p27 #the-outcome .bx { background: linear-gradient(180deg, #1c1c1f, #141416); color: var(--ink); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08), 0 30px 60px -30px rgba(0, 0, 0, 0.8); }
+.p27 #the-outcome .bx { background: linear-gradient(180deg, var(--surf-hi), var(--surf-lo)); color: var(--ink); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb), 0.08), 0 30px 60px -30px rgba(0, 0, 0, 0.8); }
 .p27 #the-outcome .bx-hero { height: 628px; }
-.p27 #the-outcome .bx-u1 { height: 290px; background: radial-gradient(120% 90% at 80% 0%, rgba(97, 174, 255, 0.22), transparent 60%), linear-gradient(180deg, #1c1c1f, #141416); }
-.p27 #the-outcome .bx-u2 { top: 334px; height: 322px; background: radial-gradient(120% 90% at 80% 0%, rgba(254, 193, 106, 0.2), transparent 60%), linear-gradient(180deg, #1c1c1f, #141416); }
+.p27 #the-outcome .bx-u1 { height: 290px; background: radial-gradient(120% 90% at 80% 0%, rgba(97, 174, 255, 0.22), transparent 60%), linear-gradient(180deg, var(--surf-hi), var(--surf-lo)); }
+.p27 #the-outcome .bx-u2 { top: 334px; height: 322px; background: radial-gradient(120% 90% at 80% 0%, rgba(254, 193, 106, 0.2), transparent 60%), linear-gradient(180deg, var(--surf-hi), var(--surf-lo)); }
 .p27 #the-outcome .bx-u2 .bx-cmp { width: 300px; left: 74px; }
 .p27 #the-outcome .bx-lab, .p27 #the-outcome .bx-sent .g { color: var(--faint); }
 .p27 #the-outcome .bx-num { background: linear-gradient(180deg, #fff 30%, var(--lime) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.p27 #the-outcome .bx-chip { background: rgba(255, 255, 255, 0.07); color: var(--ink); }
+.p27 #the-outcome .bx-chip { background: rgba(var(--fg-rgb), 0.07); color: var(--ink); }
 .p27 #the-outcome .bx-dots { opacity: 0.25; }
 .p27 #the-outcome .mk::before { opacity: 0.55; }
 /* full-bleed UI slides keep the page number only */
@@ -218,7 +226,7 @@ html, body.p27 { background: #0b0b0c; color: var(--ink); }
 .p27 :is(#the-problem, #critique, #final-components, #before-after, #orchestrate).is-play .ui > img { animation: p27-kb 16s cubic-bezier(0.25, 0, 0.2, 1) 0.6s both; will-change: transform; }
 @keyframes p27-kb { from { transform: scale(1); } to { transform: scale(1.045); } }
 .p27 .sheen { position: absolute; inset: 0; z-index: 3; pointer-events: none; border-radius: inherit; overflow: hidden; }
-.p27 .sheen::before { content: ""; position: absolute; top: -20%; bottom: -20%; left: -40%; width: 30%; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.28), transparent); transform: translateX(-120%) skewX(-14deg); }
+.p27 .sheen::before { content: ""; position: absolute; top: -20%; bottom: -20%; left: -40%; width: 30%; background: linear-gradient(100deg, transparent, rgba(var(--fg-rgb), 0.28), transparent); transform: translateX(-120%) skewX(-14deg); }
 .p27 .slide.is-play .sheen::before { animation: p27-sheen 1.6s cubic-bezier(0.65, 0, 0.35, 1) 1.1s both; }
 @keyframes p27-sheen { to { transform: translateX(560%) skewX(-14deg); } }
 /* phones float */
@@ -239,8 +247,8 @@ html, body.p27 { background: #0b0b0c; color: var(--ink); }
 .p27 #the-outcome .bx-sent { font-size: 1.375rem; max-width: 290px; }
 .p27 #the-outcome .bx-u1 { left: 604px; top: 28px; width: 316px; height: 300px; }
 .p27 #the-outcome .bx-u2 { left: 936px; top: 28px; width: 316px; height: 300px; }
-.p27 #the-outcome .bx-u3 { left: 604px; top: 344px; width: 648px; height: 148px; background: linear-gradient(180deg, #1c1c1f, #141416); }
-.p27 #the-outcome .bx-u4 { left: 604px; top: 508px; width: 648px; height: 148px; background: radial-gradient(90% 120% at 100% 100%, rgba(255, 218, 8, 0.12), transparent 60%), linear-gradient(180deg, #1c1c1f, #141416); }
+.p27 #the-outcome .bx-u3 { left: 604px; top: 344px; width: 648px; height: 148px; background: linear-gradient(180deg, var(--surf-hi), var(--surf-lo)); }
+.p27 #the-outcome .bx-u4 { left: 604px; top: 508px; width: 648px; height: 148px; background: radial-gradient(90% 120% at 100% 100%, rgba(255, 218, 8, 0.12), transparent 60%), linear-gradient(180deg, var(--surf-hi), var(--surf-lo)); }
 .p27 #the-outcome .lc-ov { left: 14px; top: 46px; width: 288px; height: 238px; }
 .p27 #the-outcome .lc-ov .lc-d, .p27 #the-outcome .lc-ov .lc-c { left: 14px; top: 50px; width: 150px; height: 150px; }
 .p27 #the-outcome .lc-ov .lc-c b { font-size: 0.9375rem; }

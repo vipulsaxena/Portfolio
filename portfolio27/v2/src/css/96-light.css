@@ -1,0 +1,70 @@
+/* ===== light mode =====
+   Same slides, same layout. Ink on warm paper; the site yellow becomes a highlighter
+   under the accent word and the key figure, the way vipulsaxena.com uses it. */
+html.p27-light, html.p27-light body {
+  --ink: #1c1a27;
+  --muted: #615b6e;
+  --faint: #857f90;
+  --hair: rgba(28, 26, 39, 0.2);
+  --hair-soft: rgba(28, 26, 39, 0.09);
+  --paper: #f4f2f7;
+  --glass: rgba(255, 255, 255, 0.86);
+  --track: #e4e7ed;
+  --fg-rgb: 28, 26, 39;
+  --bg-rgb: 255, 255, 255;
+  --surf-hi: #ffffff;
+  --surf-lo: #f8f7fb;
+  --page: #f1eff5;
+  --pg-1: #ffffff;
+  --pg-2: #f6f4f9;
+  --rim: inset 0 0 0 1px rgba(255, 255, 255, 0.7), 0 0 0 1px rgba(28, 26, 39, 0.06);
+  --tone-lav: linear-gradient(180deg, #f1eff6 0%, #e7e3ef 100%);
+  --tone-peach: linear-gradient(180deg, #f3e3d8 0%, #ead3c3 100%);
+  --tone-mist: linear-gradient(180deg, #f2f0f6 0%, #e8e5ef 100%);
+  --mark: #ffda08;
+  --surf-top: #ffffff;
+}
+html.p27-light, html.p27-light body.p27 { background: var(--page); color: var(--ink); }
+html.p27-light ::view-transition-old(root), html.p27-light ::view-transition-new(root) { animation-duration: 0.45s; }
+
+/* the accent: ink type with a highlighter stroke that draws in after the words land */
+.p27-light .p27 .hl em {
+  color: var(--ink);
+  background: linear-gradient(transparent 62%, var(--mark) 62%, var(--mark) 90%, transparent 90%) 0 0 / 100% 100% no-repeat;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+.p27-light .p27 .is-play .hl em { animation: p27-mark 0.7s cubic-bezier(0.65, 0, 0.35, 1) calc(var(--t, 0) * 1ms + 700ms) both; }
+@keyframes p27-mark { from { background-size: 0% 100%; } }
+.p27-light .p27 .is-play .hl.split em .wi { animation-name: p27-word; }
+.p27-light .p27 #adoption .ko-n { color: var(--ink); }
+.p27-light .p27 #adoption .ko-v { background: linear-gradient(transparent 64%, var(--mark) 64%, var(--mark) 82%, transparent 82%) 0 0 / 100% 100% no-repeat; }
+.p27-light .p27 #adoption.is-play .ko-v { animation: p27-mark 0.9s cubic-bezier(0.65, 0, 0.35, 1) 2.4s both; }
+.p27-light .p27 #the-test .mzp-a { box-shadow: 0 0 0 2px var(--ink); }
+
+/* softer shadows on paper */
+.p27-light .p27 .lc, .p27-light .p27 #adoption .ko { box-shadow: 0 1px 2px rgba(28, 26, 39, 0.06), 0 16px 32px -20px rgba(28, 26, 39, 0.28); }
+.p27-light .p27 :is(.cx-t, .pf-t, .sy-t) { box-shadow: inset 0 0 0 1px rgba(28, 26, 39, 0.08), 0 1px 2px rgba(28, 26, 39, 0.04); }
+.p27-light .p27 #the-problem .pin b { color: #fff; }
+.p27-light .p27 #the-problem .pin span { background: rgba(255, 255, 255, 0.94); box-shadow: 0 0 0 1px rgba(28, 26, 39, 0.1), 0 6px 16px -6px rgba(28, 26, 39, 0.3); }
+.p27-light .p27 #a-miss .miss::after { background: rgba(255, 255, 255, 0.2); }
+.p27-light .p27 #a-miss .ms-ov { background: linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.9)); }
+.p27-light .p27 #before-after .cmp .div, .p27-light .p27 #before-after .cmp .div::after { background-color: var(--ink); }
+
+/* the switch: iOS proportions, bottom centre of the first slide */
+.p27 .thm { position: absolute; left: 50%; top: 674px; z-index: 6; display: flex; align-items: center; gap: 10px; transform: translateX(-50%); padding: 4px 8px; border: 0; background: none; color: var(--muted); font: 400 0.8125rem / 1 var(--mono); letter-spacing: 0.04em; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.p27 .thm-t { position: relative; width: 51px; height: 31px; border-radius: 16px; background: rgba(var(--fg-rgb), 0.16); transition: background-color 0.25s ease; }
+.p27 .thm-t i { position: absolute; left: 2px; top: 2px; width: 27px; height: 27px; border-radius: 50%; background: #fff; box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15), 0 3px 1px rgba(0, 0, 0, 0.06); transition: transform 0.3s cubic-bezier(0.3, 0.7, 0.4, 1); }
+.p27 .thm[aria-checked="true"] .thm-t { background: #34c759; }
+.p27 .thm[aria-checked="true"] .thm-t i { transform: translateX(20px); }
+.p27 .thm-d { color: var(--ink); }
+.p27 .thm[aria-checked="true"] .thm-d { color: var(--muted); }
+.p27 .thm[aria-checked="true"] .thm-w { color: var(--ink); }
+.p27 .thm:active .thm-t i { width: 31px; }
+.p27 .thm[aria-checked="true"]:active .thm-t i { transform: translateX(16px); }
+.p27 .thm:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; border-radius: 20px; }
+.p27 #hello .ft { pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .p27 .thm-t, .p27 .thm-t i { transition: none; } }
+.p27-light .p27 #block-model .blk:not([style*="--sav"]) { background: #fff !important; box-shadow: 0 0 0 1px rgba(28, 26, 39, 0.08), 0 10px 24px -16px rgba(28, 26, 39, 0.25); }
+.p27 .thm[hidden], .thm[hidden] { display: none; }
+.thm.thm-fx { position: fixed; left: 50%; top: auto; bottom: calc(env(safe-area-inset-bottom, 0px) + 112px); z-index: 50; transform: translateX(-50%); padding: 8px 14px; border-radius: 999px; background: rgba(var(--bg-rgb), 0.86); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 0 0 1px rgba(var(--fg-rgb), 0.1), 0 10px 30px -12px rgba(0, 0, 0, 0.4); }
+@media (orientation: landscape) { .thm.thm-fx { bottom: calc(env(safe-area-inset-bottom, 0px) + 12px); } }
