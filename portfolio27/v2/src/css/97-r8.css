@@ -1,0 +1,58 @@
+/* Round 8: app tilt and pins, wealth split, home contrast, no shimmer. */
+
+/* 1 · the app follows the web: same tilt, its own pins */
+.p27 #the-problem .pb-m { transform-origin: 100% 50%; }
+.p27 #the-problem .pb-m.is-on { transform: perspective(1600px) rotateY(-7deg) rotateX(2deg); }
+.p27 #the-problem .pb-m:not(.is-on) { transform: perspective(1600px) rotateY(-7deg) rotateX(2deg) translateY(18px); }
+.p27 #the-problem .pins.pins-m { opacity: 0; transition: opacity 0.3s; }
+.p27 #the-problem:has(.pb-m.is-on) .pins.pins-m { opacity: 1 !important; }
+.p27 #the-problem .pins-m .pin { animation: none !important; opacity: 0; }
+.p27 #the-problem:has(.pb-m.is-on) .pins-m .pin { animation: p27-pin 0.8s var(--spring) var(--d) both !important; }
+.p27 #the-problem .m1 { left: 930px; top: 300px; }
+.p27 #the-problem .m2 { left: 860px; top: 470px; }
+.p27 #the-problem .m3 { left: 840px; top: 616px; }
+@media (prefers-reduced-motion: reduce) { .p27 #the-problem:has(.pb-m.is-on) .pins-m .pin { animation: none !important; opacity: 1; } }
+
+/* wealth split, from the web dashboard */
+.p27 .sp { font-family: var(--font); color: #02193d; }
+.p27 .sp-r { display: grid; grid-template-columns: 44px 1fr auto; align-items: center; gap: 12px; }
+.p27 .sp-g { position: relative; width: 44px; height: 44px; display: grid; place-items: center; }
+.p27 .sp-g > svg:first-child { position: absolute; inset: 0; width: 44px; height: 44px; overflow: visible; }
+.p27 .sp-g > svg + svg { position: relative; width: 20px; height: 20px; }
+.p27 .sp-t { fill: none; stroke: #e7eaef; stroke-width: 3.5; }
+.p27 .sp .rg { fill: none; stroke: var(--c); stroke-width: 3.5; stroke-linecap: round; stroke-dasharray: var(--l) 999; stroke-dashoffset: var(--o); }
+.p27 .sp .fl { fill: #02193d; }
+.p27 .sp .st { fill: none; stroke: #02193d; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.p27 .sp p { display: grid; gap: 2px; }
+.p27 .sp p b { font-size: 0.9375rem; font-weight: 500; }
+.p27 .sp p span { font-size: 0.8125rem; color: #445a7a; font-feature-settings: "tnum"; }
+.p27 .sp p i { font-style: normal; }
+.p27 .sp-a { align-self: start; margin-top: 4px; font: 500 0.875rem / 1 var(--num); font-feature-settings: "tnum"; white-space: nowrap; }
+.p27 .slide.is-play .sp .rg { animation: p27-oa 1.1s cubic-bezier(0.65, 0, 0.35, 1) var(--d) both; }
+@media (prefers-reduced-motion: reduce) { .p27 .slide.is-play .sp .rg { animation: none !important; } }
+
+/* 3 · colour map: the split replaces the Raisin Account card */
+.p27 #colour-map .cm-sp { width: 302px; }
+.p27 #colour-map .cm-sp .sp { position: relative; display: grid; gap: 14px; padding: 18px; border-radius: 23.7px; background: #fff; }
+.p27 #colour-map .cm-sp .sp-a { font-size: 0.8125rem; }
+
+/* 7 · the eighth component closes the frame under the number */
+.p27 #adoption .ko-k { top: 64px; }
+.p27 #adoption .ko-n { top: 96px; }
+.p27 #adoption .ko-c { top: 340px; }
+.p27 #adoption .ko-8 { left: 432px; top: 464px; width: 416px; height: 140px; padding: 0 22px; display: flex; align-items: center; background: #fff; }
+.p27 #adoption .sp-h { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; width: 100%; }
+.p27 #adoption .sp-h .sp-r { grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 10px; }
+.p27 #adoption .sp-h p { justify-items: center; }
+
+/* 5 · home overlay: solid surface, readable labels */
+.p27 #home .home-mag { background: var(--surf-hi); }
+.p27 #home .mag::before { opacity: 0.12; }
+.p27 #home .lb { color: var(--muted); }
+.p27 #home .vl b { color: var(--ink); }
+.p27 #home .vl > span { color: var(--muted); }
+.p27 #home .half + .half::before { background: rgba(var(--fg-rgb), 0.12); }
+
+/* 8 · no shimmer pass on lifted cards */
+.p27 .mag::after { display: none !important; }
+.p27 #home .lb, .p27 #home .vl > span { color: rgba(var(--fg-rgb), 0.66); }
