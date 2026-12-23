@@ -1,4 +1,4 @@
-/* X10 preview motion: word-by-word headline reveals, pointer parallax. */
+/* X10 preview motion: word-by-word headline reveals and live amount count-ups. */
 (function (w, d) {
   "use strict";
   var reduce = w.matchMedia && w.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -23,8 +23,6 @@
     if (h.querySelector(".ph")) return;
     n = 0; split(h); h.classList.add("split");
   });
-  /* a light sweep layer on every framed screenshot */
-  d.querySelectorAll("#deck .slide:not(#hello) .ui").forEach(function (u) { if (u.querySelector("video")) return; var i = d.createElement("i"); i.className = "sheen"; u.appendChild(i); });
   /* live amounts count up, in Raisin's format */
   function fmt(v, dec) { return "\u20ac" + v.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
   d.addEventListener("p27:slidechange", function (e) {
@@ -36,11 +34,4 @@
       w.requestAnimationFrame(f);
     });
   });
-  var deck = d.getElementById("deck"), tx = 0, ty = 0, raf = 0;
-  w.addEventListener("pointermove", function (e) {
-    tx = (e.clientX / w.innerWidth) * 2 - 1; ty = (e.clientY / w.innerHeight) * 2 - 1;
-    if (!raf) raf = w.requestAnimationFrame(function () {
-      raf = 0; deck.style.setProperty("--mx", tx.toFixed(3)); deck.style.setProperty("--my", ty.toFixed(3));
-    });
-  }, { passive: true });
 })(window, document);

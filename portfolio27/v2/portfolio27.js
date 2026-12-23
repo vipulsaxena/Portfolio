@@ -1109,7 +1109,6 @@ d.querySelectorAll("#deck .hl").forEach(function (h) {
 if (h.querySelector(".ph")) return;
 n = 0; split(h); h.classList.add("split");
 });
-d.querySelectorAll("#deck .slide:not(#hello) .ui").forEach(function (u) { if (u.querySelector("video")) return; var i = d.createElement("i"); i.className = "sheen"; u.appendChild(i); });
 function fmt(v, dec) { return "\u20ac" + v.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
 d.addEventListener("p27:slidechange", function (e) {
 var el = e.detail && e.detail.el; if (!el) return;
@@ -1120,11 +1119,4 @@ function f(t) { if (!t0) t0 = t; var k = Math.min(1, Math.max(0, (t - t0 - delay
 w.requestAnimationFrame(f);
 });
 });
-var deck = d.getElementById("deck"), tx = 0, ty = 0, raf = 0;
-w.addEventListener("pointermove", function (e) {
-tx = (e.clientX / w.innerWidth) * 2 - 1; ty = (e.clientY / w.innerHeight) * 2 - 1;
-if (!raf) raf = w.requestAnimationFrame(function () {
-raf = 0; deck.style.setProperty("--mx", tx.toFixed(3)); deck.style.setProperty("--my", ty.toFixed(3));
-});
-}, { passive: true });
 })(window, document);
