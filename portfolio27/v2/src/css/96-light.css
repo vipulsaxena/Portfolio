@@ -68,3 +68,5 @@ html.p27-light ::view-transition-old(root), html.p27-light ::view-transition-new
 .p27 .thm[hidden], .thm[hidden] { display: none; }
 .thm.thm-fx { position: fixed; left: 50%; top: auto; bottom: calc(env(safe-area-inset-bottom, 0px) + 112px); z-index: 50; transform: translateX(-50%); padding: 8px 14px; border-radius: 999px; background: rgba(var(--bg-rgb), 0.86); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 0 0 1px rgba(var(--fg-rgb), 0.1), 0 10px 30px -12px rgba(0, 0, 0, 0.4); }
 @media (orientation: landscape) { .thm.thm-fx { bottom: calc(env(safe-area-inset-bottom, 0px) + 12px); } }
+/* Split headlines size the em by the grotesk (round 9): band from just under the x-line's middle to a hair below the baseline. */
+.p27-light .p27 .hl.split em { background-image: linear-gradient(transparent 58%, var(--mark) 58%, var(--mark) 84%, transparent 84%); }

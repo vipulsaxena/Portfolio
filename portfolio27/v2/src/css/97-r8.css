@@ -56,3 +56,8 @@
 /* 8 · no shimmer pass on lifted cards */
 .p27 .mag::after { display: none !important; }
 .p27 #home .lb, .p27 #home .vl > span { color: rgba(var(--fg-rgb), 0.66); }
+
+/* Round 10: the mWeb / app parity read replaces the diagram */
+.p27 #saying-no .sn-h { position: absolute; left: 64px; top: 236px; width: 400px; }
+.p27 #saying-no .sn-k { position: absolute; left: 64px; top: 478px; width: 400px; color: var(--muted); }
+.p27 #saying-no .sn-ui { position: absolute; left: 500px; top: 96px; width: 716px; border-radius: 20px; overflow: hidden; background: #fff; }

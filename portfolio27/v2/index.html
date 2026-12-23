@@ -13,7 +13,7 @@
 <link rel="preload" href="/portfolio27/fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/portfolio27/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/portfolio27/fonts/news-i.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/portfolio27/v2/portfolio27.css?v=419cb3ef">
+<link rel="stylesheet" href="/portfolio27/v2/portfolio27.css?v=fd6f25fb">
 <script src="/js/portfolio-gate.js"></script>
 <script src="/js/portfolio-access-bootstrap.js"></script>
 <script>
@@ -79,20 +79,6 @@ try { if (localStorage.getItem("p27-theme") === "light") document.documentElemen
 <aside class="notes">Hi, I'm Vipul, a product designer in Berlin. I design products, and the way the teams behind them work.
 Twelve years of consumer products: camera and stories at Hike, GoPlay and GoMart at Gojek, the home screen at N26, paying sellers at OLX. [One line per card as they settle.]
 Today I'll focus on one: Raisin. Twenty minutes on Wealth Hub, eight on how I build, then it's your questions.</aside>
-</section>
-<section class="slide tone-lav" id="index" data-depth="45" data-budget="20" data-tone="lav" data-title="Index">
-<b class="onum" aria-hidden="true">27</b>
-<p class="ey" data-in="fade" style="--t:300">[ Index ]</p>
-<h2 class="hl hl--xl ix-h" data-in>What I’ll <em>cover.</em></h2>
-<ol class="ix">
-<li data-in style="--t:300"><span>01</span>Raisin · Wealth Hub<em>the problem</em></li>
-<li data-in style="--t:380"><span>02</span>Structure before pixels<em>the system</em></li>
-<li data-in style="--t:460"><span>03</span>Mobile is not small web<em>the decision</em></li>
-<li data-in style="--t:540"><span>04</span>Proof<em>the outcome</em></li>
-<li data-in style="--t:620"><span>05</span>Toward parity<em>the prototype, and a miss</em></li>
-<li data-in style="--t:700"><span>06</span>AI adoption strategy<em>for the design team</em></li>
-</ol>
-<aside class="notes">Six parts: the problem, the system, the mobile decision, proof, parity, and AI adoption in the design team.</aside>
 </section>
 <section class="slide tone-mist" id="raisin" data-depth="45" data-budget="60" data-tone="mist" data-title="Raisin">
 <h2 class="hl hl--xl r-title" data-in>Raisin</h2>
@@ -201,6 +187,14 @@ Charts start at the 300 shade, and a product takes its parent's first shade, the
 One product colour page that design, product and marketing all worked from, plus component anatomy with states and usage: the handoff into the web library and Storybook.
 (The split is rebuilt from the web dashboard: savings, investments, pension, each ring in its risk colour. The euro values are demo data. Confirm the font sizes before quoting them.)</aside>
 </section>
+<section class="slide tone-lav" id="the-cost" data-depth="45" data-budget="30" data-tone="lav" data-title="The cost">
+<svg class="fv fv-cost" viewBox="0 0 1280 720" aria-hidden="true"><circle class="rp" style="--d:500ms" cx="1068" cy="262" r="34"/><circle class="rp" style="--d:680ms" cx="1068" cy="262" r="70"/><circle class="rp" style="--d:860ms" cx="1068" cy="262" r="108"/><circle class="rp" style="--d:1040ms" cx="1068" cy="262" r="148"/><circle class="dot" cx="1068" cy="262" r="9"/><path class="dr " pathLength="1" style="--d:1300ms" d="M1068 422V720"/></svg>
+<p class="ey" data-in="fade" style="--t:350">[ Trade-off ]</p>
+<div class="statement">
+<h2 class="hl hl--xl" data-in style="--t:200">The catalogue moved one tap <em>away.</em></h2>
+</div>
+<aside class="notes">It wasn't free. People who knew the catalogue lost that familiarity, so the full list stays one drill-down away.</aside>
+</section>
 <section class="slide tone-mist" id="before-after" data-depth="45" data-budget="75" data-tone="mist" data-title="Selected direction">
 <h2 class="sr">The selected direction: before and after</h2>
 <div class="cmp ui" data-fx="swipe" data-from="90" data-to="4" data-t="1800" data-dur="1600" data-noclick data-in="hero" aria-label="Before and after comparison. Drag to compare.">
@@ -213,20 +207,12 @@ One product colour page that design, product and marketing all worked from, plus
 Same customer, same data. Before, a shop. Then, on its own, after, a picture of their money.
 (You can also drag the divider.)</aside>
 </section>
-<section class="slide tone-lav" id="the-cost" data-depth="45" data-budget="30" data-tone="lav" data-title="The cost">
-<svg class="fv fv-cost" viewBox="0 0 1280 720" aria-hidden="true"><circle class="rp" style="--d:500ms" cx="1068" cy="262" r="34"/><circle class="rp" style="--d:680ms" cx="1068" cy="262" r="70"/><circle class="rp" style="--d:860ms" cx="1068" cy="262" r="108"/><circle class="rp" style="--d:1040ms" cx="1068" cy="262" r="148"/><circle class="dot" cx="1068" cy="262" r="9"/><path class="dr " pathLength="1" style="--d:1300ms" d="M1068 422V720"/></svg>
-<p class="ey" data-in="fade" style="--t:350">[ Trade-off ]</p>
-<div class="statement">
-<h2 class="hl hl--xl" data-in style="--t:200">The catalogue moved one tap <em>away.</em></h2>
-</div>
-<aside class="notes">It wasn't free. People who knew the catalogue lost that familiarity, so the full list stays one drill-down away.</aside>
-</section>
 <section class="slide tone-lav" id="saying-no" data-depth="45" data-budget="75" data-tone="lav" data-title="Saying no">
-<svg class="fv fv-no" viewBox="0 0 1280 720" aria-hidden="true"><rect class="dr " pathLength="1" style="--d:300ms" x="918" y="88" width="300" height="184" rx="12"/><path class="dr " pathLength="1" style="--d:700ms" d="M1068 272V300M1018 300H1118"/><rect class="dr in" pathLength="1" style="--d:800ms" x="940" y="110" width="78" height="140" rx="5"/><rect class="dr in" pathLength="1" style="--d:890ms" x="1032" y="110" width="78" height="140" rx="5"/><rect class="dr in" pathLength="1" style="--d:980ms" x="1124" y="110" width="78" height="140" rx="5"/><path class="dr " pathLength="1" style="--d:1100ms" d="M1068 322V384"/><path class="dr " pathLength="1" style="--d:1250ms" d="M1056 374L1068 386L1080 374"/><path class="dr x" pathLength="1" style="--d:1500ms" d="M1054 339L1082 367M1082 339L1054 367"/><rect class="dr " pathLength="1" style="--d:1350ms" x="1020" y="404" width="96" height="196" rx="18"/><rect class="dr in" pathLength="1" style="--d:1500ms" x="1032" y="430" width="72" height="34" rx="5"/><rect class="dr in" pathLength="1" style="--d:1580ms" x="1032" y="474" width="72" height="34" rx="5"/><rect class="dr in" pathLength="1" style="--d:1660ms" x="1032" y="518" width="72" height="34" rx="5"/><rect class="dr in" pathLength="1" style="--d:1740ms" x="1032" y="562" width="72" height="34" rx="5"/></svg>
-<div class="statement">
-<h2 class="hl hl--xl" data-in style="--t:200">Don’t copy web onto <em>mobile.</em></h2>
-</div>
+<h2 class="hl sn-h" data-in style="--t:200">Don’t copy web onto <em>mobile.</em></h2>
+<p class="sn-k small" data-in="fade" style="--t:500">Parity read · mWeb and app, side by side</p>
+<div class="ui sn-ui" data-in="hero" style="--t:150"><img data-src="/raisin-assets/assets/img/dashboard-mobile/compare.webp" alt="mWeb and app dashboards side by side, each section annotated with its click rate" width="2527" height="1713" decoding="async"></div>
 <aside class="notes">Mobile was a stalled redesign, with pressure to copy web. That had been tried and failed.
+Here is mWeb next to the app, section by section, with how each part performed.
 I said no and set one rule instead: inherit the concept and the system, redesign the surface.</aside>
 </section>
 <section class="slide tone-mist" id="mobile-concepts" data-depth="45" data-budget="75" data-tone="mist" data-title="Two mobile concepts">
