@@ -74,7 +74,11 @@ button:focus-visible { outline: 2px solid #3096ff; outline-offset: 3px; border-r
 main { flex: 1; display: flex; flex-direction: column; padding-bottom: clamp(20px, 4vh, 40px); }
 .board { position: relative; flex: 1; min-height: 270px; margin-top: 16px; cursor: pointer; }
 .board__dots { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
-.is-playing .board { cursor: none; touch-action: none; }
+.is-playing .board { cursor: none; }
+/* While playing, a drag anywhere steers instead of scrolling or selecting. */
+.is-playing { touch-action: none; overscroll-behavior: none; -webkit-user-select: none; user-select: none; }
+.board, .play, .orb-cta { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.is-playing .board { touch-action: none; }
 
 /* ---- Text, score, play ---- */
 .info { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px 32px; padding-top: 20px; }
@@ -125,6 +129,22 @@ p { margin: 4px 0 0; font-size: 16px; line-height: 1.45; color: #555; }
   .info { flex-direction: column; align-items: stretch; }
   .info p { min-height: 46px; } /* two lines, so the board never resizes mid-game */
   .game { order: -1; justify-content: space-between; }
+}
+/* Finger-sized targets without changing how the header looks */
+@media (pointer: coarse) {
+  .bar nav a { padding-block: 13px; }
+  .orb-cta { position: relative; }
+  .orb-cta::after { content: ""; position: absolute; inset: -8px -3px; }
+}
+/* Phones held sideways: spend the height on the board */
+@media (max-height: 480px) and (min-width: 480px) {
+  .bar { height: 48px; }
+  main { padding-bottom: 12px; }
+  .board { min-height: 180px; margin-top: 4px; }
+  .info { flex-direction: row; align-items: center; padding-top: 8px; }
+  .info h1 { font-size: 18px; }
+  .info p { min-height: 41px; margin-top: 2px; font-size: 14px; }
+  .game { order: 0; }
 }
 @media (max-width: 360px) {
   .overlay__btn--colors .hud-label { display: none; }

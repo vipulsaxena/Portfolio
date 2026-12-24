@@ -35,6 +35,12 @@
     paused: ["Paused", "The 404 can wait.", "Resume"]
   };
 
+  // Fingers drag from anywhere on screen, so they never have to cover the paddle.
+  var TOUCH_GAIN = 1.3;
+  if (window.matchMedia("(pointer: coarse)").matches) {
+    TEXT.playing[1] = "Drag anywhere to steer. Clear a digit to win an extra ball.";
+  }
+
   function byId(id) { return document.getElementById(id); }
   var board = document.querySelector(".board");
   var canvas = document.querySelector(".board__dots");
@@ -114,10 +120,11 @@
   function spell(word, now) {
     var large = width >= 820 && height >= 430;
     var step = large || (width >= 520 && height >= 320) ? 2 : 1;
-    var glyphs = large ? LARGE : SMALL;
-    var glyphW = large ? 5 : 3;
-    var glyphH = large ? 7 : 5;
-    var gap = large ? 2 : 1;
+    var detailed = large || (step === 1 && width >= 440 && height >= 220); // sideways phones
+    var glyphs = detailed ? LARGE : SMALL;
+    var glyphW = detailed ? 5 : 3;
+    var glyphH = detailed ? 7 : 5;
+    var gap = detailed ? 2 : 1;
     var total = glyphW * 3 + gap * 2;
     var col0 = (cols - ((total - 1) * step + 1)) / 2;
     var row0 = Math.max(1, Math.round((rows - glyphH * step) * 0.24));
@@ -147,6 +154,7 @@
     height = board.clientHeight;
     canvas.width = width * ratio;
     canvas.height = height * ratio;
+    canvas.style.height = height + "px"; // a small layout shift must not stretch the dots
     ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
 
     cols = Math.floor((width / SPACING - 1) / 2) * 2 + 1; // odd, so the word can centre exactly
@@ -230,7 +238,7 @@
   function start() {
     clearRound();
     spell("404", true);
-    speed = dotR === 14 ? 0.68 : 0.34;
+    speed = dotR === 14 ? 0.68 : width >= 440 ? 0.42 : 0.34;
     setState("playing");
     serve();
     ripple(paddle.x, paddle.y);
@@ -530,10 +538,17 @@
   }
 
   var lastRipple = 0;
+  var dragX = null; // last finger position while steering
   window.addEventListener("pointermove", function (e) {
     var p = local(e);
+    if (e.pointerType !== "mouse" && !e.isPrimary) return;
     if (state === "playing") {
-      paddle.x = p.x;
+      if (e.pointerType === "mouse") {
+        paddle.x = p.x;
+      } else {
+        if (dragX !== null) paddle.x = clamp(paddle.x + (p.x - dragX) * TOUCH_GAIN, paddle.w / 2, width - paddle.w / 2);
+        dragX = p.x;
+      }
     } else if (pointer && p.y < height && e.timeStamp - lastRipple > 140 &&
                Math.hypot(p.x - pointer.x, p.y - pointer.y) > 26) {
       lastRipple = e.timeStamp;
@@ -542,14 +557,22 @@
     pointer = p;
     wake();
   });
-  window.addEventListener("pointerup", function (e) {
-    if (e.pointerType !== "mouse") { pointer = null; wake(); }
+  window.addEventListener("pointerdown", function (e) {
+    if (e.pointerType !== "mouse" && e.isPrimary) dragX = local(e).x;
   });
+  function lift(e) {
+    if (e.pointerType === "mouse" || !e.isPrimary) return;
+    pointer = null;
+    dragX = null;
+    wake();
+  }
+  window.addEventListener("pointerup", lift);
+  window.addEventListener("pointercancel", lift);
   document.documentElement.addEventListener("pointerleave", function () { pointer = null; wake(); });
 
   board.addEventListener("pointerdown", function (e) {
     var p = local(e);
-    if (state === "playing") paddle.x = p.x;
+    if (state === "playing") { if (e.pointerType === "mouse") paddle.x = p.x; }
     else { ripple(p.x, p.y, 1.4); wake(); }
   });
   board.addEventListener("click", function () { if (state !== "playing") toggle(); });
