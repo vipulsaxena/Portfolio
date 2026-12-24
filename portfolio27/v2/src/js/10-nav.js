@@ -45,6 +45,9 @@
       H -= (parseFloat(cs.paddingTop) || 0) + (parseFloat(cs.paddingBottom) || 0);
     }
     var k = Math.min(W / 1280, H / 720);
+    /* Laptops fill the window. Past 1.25x (about 1600 x 900) growth eases off, so large monitors
+       get more air around the slide instead of oversized type. */
+    if (k > 1.25) k = 1.25 + (k - 1.25) * 0.72;
     deck.style.setProperty("--k", k.toFixed(4));
   }
 

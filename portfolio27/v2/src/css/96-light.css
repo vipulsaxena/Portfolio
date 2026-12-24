@@ -46,8 +46,6 @@ html.p27-light ::view-transition-old(root), html.p27-light ::view-transition-new
 .p27-light .p27 :is(.cx-t, .pf-t, .sy-t) { box-shadow: inset 0 0 0 1px rgba(28, 26, 39, 0.08), 0 1px 2px rgba(28, 26, 39, 0.04); }
 .p27-light .p27 #the-problem .pin b { color: #fff; }
 .p27-light .p27 #the-problem .pin span { background: rgba(255, 255, 255, 0.94); box-shadow: 0 0 0 1px rgba(28, 26, 39, 0.1), 0 6px 16px -6px rgba(28, 26, 39, 0.3); }
-.p27-light .p27 #a-miss .miss::after { background: rgba(255, 255, 255, 0.2); }
-.p27-light .p27 #a-miss .ms-ov { background: linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.9)); }
 .p27-light .p27 #before-after .cmp .div, .p27-light .p27 #before-after .cmp .div::after { background-color: var(--ink); }
 
 /* the switch: iOS proportions, bottom centre of the first slide */

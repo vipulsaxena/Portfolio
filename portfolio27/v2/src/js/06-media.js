@@ -2,7 +2,9 @@
      <img data-src="/raisin-assets/..." alt width height>
      <video data-src="..." data-poster="..." muted playsinline preload="none" [data-play-step="2"]>
    After unlock: the active slide is hydrated, the next slide's images and posters are hydrated when idle.
-   Videos never autoplay; data-play-step="N" plays when step N is reached (never under reduced motion). */
+   Videos play only on the slide being shown, and always from the start: every landing (also going
+   back, or replaying with R) rewinds first. data-play-step="N" plays when step N is reached;
+   data-play-after="swipe" waits for the before/after reveal (20-motion.js). Never under reduced motion. */
 (function (w, d) {
   "use strict";
 
@@ -57,6 +59,7 @@
         if (P.int(v.getAttribute("data-play-step"), -1) === s.step) P.playVideo(v);
       });
     };
+    P.resetVideos(d);
     if (entry) entryTimer = w.setTimeout(go, 1000);
     else go();
   }
@@ -75,7 +78,6 @@
   P.register("media", function () {
     P.on("p27:slidechange", function (e) {
       var s = e.detail;
-      if (s.fromEl) P.resetVideos(s.fromEl);
       P.hydrate(s.el);
       P.$$("video", s.el).forEach(P.armVideo);
       stepPlay(s, true);
