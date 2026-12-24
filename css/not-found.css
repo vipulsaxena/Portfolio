@@ -153,3 +153,15 @@ p { margin: 4px 0 0; font-size: 16px; line-height: 1.45; color: #555; }
   .score { gap: 10px; }
   .play { min-width: 96px; padding: 0 12px; }
 }
+
+/* On a win: a link to the project the dots were hiding. */
+.work { margin-top: 10px; }
+.work:not(.is-on) { visibility: hidden; } /* keeps its line, so the board never jumps */
+.work a { display: inline-flex; gap: 6px; align-items: baseline; padding: 6px 12px; border-radius: 999px; background: #262626; color: #fff; font-size: 14px; font-weight: 500; text-decoration: none; }
+.work a b { font-weight: 700; }
+.work a span { transition: transform .25s cubic-bezier(.2,.8,.2,1); }
+.work a:hover span { transform: translateX(3px); }
+@media (prefers-reduced-motion: no-preference) {
+  .work.is-on { animation: nf-work-in .5s cubic-bezier(.2,.8,.2,1) 1.6s both; }
+  @keyframes nf-work-in { from { opacity: 0; transform: translateY(6px); } }
+}
