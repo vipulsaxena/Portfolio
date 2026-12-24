@@ -61,3 +61,7 @@
 .p27 #saying-no .sn-h { position: absolute; left: 64px; top: 236px; width: 400px; }
 .p27 #saying-no .sn-k { position: absolute; left: 64px; top: 478px; width: 400px; color: var(--muted); }
 .p27 #saying-no .sn-ui { position: absolute; left: 500px; top: 96px; width: 716px; border-radius: 20px; overflow: hidden; background: #fff; }
+
+/* Round 11: no bottom footer. The section/page labels are gone (js/90-dark.js removed);
+   the frame hairline and the progress bar go with them. */
+.p27 .slide::before, .p27 .progress { display: none !important; }
