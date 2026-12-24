@@ -2,14 +2,18 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>Follow Vipul · Vipul Saxena</title>
+  <title>Page not found · Vipul Saxena</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
   <script>
+    // Follow Vipul links (/f/CODE) have no file of their own, so GitHub Pages
+    // serves this page for them. Send those straight to the presentation;
+    // every other address stays here and sees the 404.
     (function () {
       var m = location.pathname.match(/\/f\/([23456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz]{6,16})/i);
       var id = m && m[1];
       if (id) {
+        document.documentElement.style.visibility = "hidden"; // no flash of the 404
         try {
           sessionStorage.setItem("vipulFollow", JSON.stringify({
             sessionId: id.toUpperCase(),
@@ -22,13 +26,51 @@
           });
         } catch (e) {}
         location.replace("/?f=" + encodeURIComponent(id.toUpperCase()));
-      } else {
-        location.replace("/");
       }
     })();
   </script>
+  <!-- Root-absolute URLs throughout: this page is served at any depth. -->
+  <link rel="icon" href="/fav.png" sizes="32x32" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap">
+  <link rel="stylesheet" href="/css/not-found.css">
 </head>
 <body>
-  <p>Opening presentation…</p>
+  <canvas class="orb-canvas" aria-hidden="true"></canvas>
+
+  <header class="bar">
+    <nav aria-label="Primary">
+      <a href="/">Home</a>
+      <a href="/about.html">About</a>
+    </nav>
+    <!-- js/custom.js drives the palette button; js/sonic.js adds the SFX one -->
+    <div id="cta-cluster">
+      <button type="button" class="orb-cta overlay__btn--colors" aria-label="Luminescence: Marine. Click to cycle palettes."><span class="dots" aria-hidden="true"><span class="dot"></span><span class="dot"></span><span class="dot"></span></span><span class="hud-label"><span class="hud-prefix">Luminescence: </span><span class="hud-value color-name">Marine</span></span></button>
+    </div>
+  </header>
+
+  <main>
+    <div class="board"><canvas class="board__dots" aria-hidden="true"></canvas></div>
+
+    <div class="info">
+      <div aria-live="polite">
+        <h1 id="nf-title">Nothing here</h1>
+        <p id="nf-text">This page moved, or never existed.</p>
+      </div>
+      <div class="game" id="nf-game" hidden>
+        <dl class="score">
+          <div><dt>Score</dt><dd id="nf-score">0</dd></div>
+          <div><dt>Balls</dt><dd id="nf-balls">3</dd></div>
+          <div id="nf-record"><dt>High score</dt><dd id="nf-best">0</dd></div>
+        </dl>
+        <button type="button" class="play" id="nf-play">Play</button>
+      </div>
+    </div>
+  </main>
+
+  <script defer src="/js/sonic.js"></script>
+  <script defer src="/js/not-found.js"></script>
+  <script type="module" src="/js/custom.js"></script>
 </body>
 </html>
