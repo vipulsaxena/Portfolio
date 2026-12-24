@@ -18,7 +18,7 @@
 body {
   margin: 0;
   min-height: 100vh;
-  min-height: 100svh;
+  min-height: 100dvh; /* the live viewport: grows when a phone's toolbars hide */
   display: flex;
   flex-direction: column;
   overflow-x: hidden;
@@ -154,14 +154,17 @@ p { margin: 4px 0 0; font-size: 16px; line-height: 1.45; color: #555; }
   .play { min-width: 96px; padding: 0 12px; }
 }
 
-/* On a win: a link to the project the dots were hiding. */
-.work { margin-top: 10px; }
-.work:not(.is-on) { visibility: hidden; } /* keeps its line, so the board never jumps */
-.work a { display: inline-flex; gap: 6px; align-items: baseline; padding: 6px 12px; border-radius: 999px; background: #262626; color: #fff; font-size: 14px; font-weight: 500; text-decoration: none; }
+/* On a win: a link to the project the dots were hiding, on the score's line. */
+.work:not(.is-on) { display: none; }
+.work { display: inline-block; vertical-align: 1px; }
+.work a { display: inline-flex; gap: 6px; align-items: baseline; padding: 4px 11px; border-radius: 999px; background: #262626; color: #fff; font-size: 14px; font-weight: 500; line-height: 1.3; text-decoration: none; white-space: nowrap; }
 .work a b { font-weight: 700; }
 .work a span { transition: transform .25s cubic-bezier(.2,.8,.2,1); }
 .work a:hover span { transform: translateX(3px); }
 @media (prefers-reduced-motion: no-preference) {
   .work.is-on { animation: nf-work-in .5s cubic-bezier(.2,.8,.2,1) 1.6s both; }
   @keyframes nf-work-in { from { opacity: 0; transform: translateY(6px); } }
+}
+@media (max-width: 640px) {
+  main { padding-bottom: max(12px, env(safe-area-inset-bottom)); }
 }
