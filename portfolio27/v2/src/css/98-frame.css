@@ -1,0 +1,191 @@
+/* ===== Round 12: one frame for Mac and large screens =====
+   Every slide lives inside x 64-1216, y 56-664 of the 1280 x 720 canvas, and product screens
+   are shown whole instead of running off the bottom. On 16:10 and ultrawide windows there is
+   spare canvas around the slide, so only hairlines may leave the frame, and they run far past
+   it. Growth on large monitors is eased in js/10-nav.js (fit). */
+
+/* hairlines reach the window edge at any aspect ratio */
+.p27 .grid .gx { left: -2400px; right: -2400px; }
+.p27 .grid .gy { top: -1200px; bottom: -1200px; }
+
+/* 1 cover: all six pieces of work stay on the canvas, the switch clears the bottom edge */
+.p27 #hello .cf { left: 378px; top: 252px; width: 524px; height: 352px; }
+.p27 #hello .cf:nth-child(1) { transform: translateX(-446px) scale(0.56) rotateY(22deg); }
+.p27 #hello .cf:nth-child(2) { transform: translateX(-324px) scale(0.68) rotateY(22deg); }
+.p27 #hello .cf:nth-child(3) { transform: translateX(-185px) scale(0.82) rotateY(18deg); }
+.p27 #hello .cf:nth-child(4) { transform: translateX(414px) scale(0.68) rotateY(-22deg); }
+.p27 #hello .cf:nth-child(5) { transform: translateX(235px) scale(0.82) rotateY(-18deg); }
+.p27 #hello .name { top: 88px; }
+.p27 #hello .by { top: 140px; }
+.p27 .thm:not(.thm-fx) { top: 634px; }
+
+/* 2 raisin */
+.p27 #raisin .bento { top: 56px; grid-template-rows: repeat(3, 194.66px); }
+.p27 #raisin .r-title { top: 244px; }
+.p27 #raisin .r-sub { top: 374px; }
+
+/* 3 problem: app labels sit beside the phone, not over its text */
+.p27 #the-problem .pb-w { top: 62px; height: 596px; }
+.p27 #the-problem .p1 { top: 162px; }
+.p27 #the-problem .p2 { top: 122px; }
+.p27 #the-problem .p3 { top: 446px; }
+.p27 #the-problem .pb-m { left: 720px; top: 63px; width: 281px; }
+.p27 #the-problem .m1 { left: 984px; top: 310px; }
+.p27 #the-problem .m2 { left: 984px; top: 469px; }
+.p27 #the-problem .m3 { left: 984px; top: 605px; }
+
+/* 4 jobs, 5 blocks: fill the frame top to bottom */
+.p27 #key-jobs .kj li { height: 86px; }
+.p27 #key-jobs .kj li.kj-1::after { right: 0; }
+.p27 #block-model .bm-h { top: 56px; }
+.p27 #block-model .blocks { top: 200px; }
+.p27 #block-model .blk { height: 224px; }
+
+/* 8 critique */
+.p27 #critique .cr-f { left: 420px; top: 56px; width: 796px; height: 587px; }
+
+/* 10 colour map: card labels readable on a laptop */
+.p27 #colour-map .cm-lab { font-size: 0.8125rem; }
+
+/* 12 before / after */
+
+/* 13 parity read, centred */
+.p27 #saying-no .sn-h { top: 256px; }
+.p27 #saying-no .sn-k { top: 498px; }
+.p27 #saying-no .sn-ui { top: 121px; }
+
+/* 14 mobile concepts, 15 test */
+.p27 #mobile-concepts .mc-f { top: 62px; width: 298px; }
+.p27 #the-test .mzp { width: 268px; height: 548px; }
+.p27 #the-test .mzp-a { left: 648px; }
+.p27 #the-test .mzp-b { left: 948px; }
+
+/* 16 home: the whole phone, with the two cards lifted out of it.
+   Lift starts on the cards' rect: k = 291/507, x 506, y 281, width 273.
+   The screenshot has black baked in outside its own bottom corners (about 85px of 507), so the
+   frame uses plain round corners large enough to hide it. */
+.p27 #home .phone { left: 487.5px; top: 56px; width: 305px; border-radius: 57px; corner-shape: round; }
+.p27 #home .phone > img { border-radius: 50px; corner-shape: round; }
+.p27 #home .home-mag { left: 299px; top: 263px; scale: 0.6; }
+.p27 #home.is-play .home-mag { animation-name: p27-lift-frame; }
+@keyframes p27-lift-frame {
+  0% { opacity: 0; transform: translate(345px, 30px) scale(0.4); }
+  1% { opacity: 0.4; }
+  100% { opacity: 1; transform: none; }
+}
+
+/* 17 shipped */
+.p27 #shipped .sh-p { top: 56px; width: 294.4px; height: 608px; }
+.p27 #shipped .sh-lt { left: 598px; }
+.p27 #shipped .sh-dk { left: 921.6px; }
+
+/* 18 adoption: the block is 564 tall, centre it */
+.p27 #adoption :is(.ko-f, .ko-k, .ko-n, .ko-c) { translate: 0 38px; }
+
+/* 21 prototype: the full recording */
+.p27 #built-not-drawn .proto { left: 159px; top: 56px; width: 962px; }
+
+/* 22 miss, centred */
+.p27 #a-miss .miss { top: 84px; }
+.p27 #a-miss .miss-mag { top: 388px; }
+
+/* 25 orchestrate: text left, the full screen right */
+.p27 #orchestrate .or-h { top: 280px; }
+.p27 #orchestrate .or-s { top: 356px; width: 270px; line-height: 1.35; }
+.p27 #orchestrate .or-ui { left: 380px; top: 133px; width: 836px; }
+
+/* 26 annotate */
+.p27 #annotate .an-p { left: 472px; }
+
+/* 12 before / after: straight wipe, off-white divider and handle in both themes.
+   The faint dark edge keeps the line visible over white UI. */
+.p27 #before-after .ba-f { left: 120px; top: 56px; width: 1040px; height: 608px; border-radius: 36px; overflow: visible; }
+.p27 #before-after .cmp { position: relative; left: 0; top: 0; width: 1022px; height: 590px; border-radius: 27px; box-shadow: none; }
+/* media and line are clipped to the round corners; the handle is not, so it stays whole at the edge */
+.p27 #before-after .vw { position: absolute; inset: 0; overflow: hidden; border-radius: 27px; corner-shape: squircle; background: #fff; }
+.p27 #before-after .cmp .afw { clip-path: none; }
+.p27 #before-after .cmp .af { position: absolute; inset: 0; background: #f5f4f2; }
+.p27 #before-after .cmp video { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; pointer-events: none; }
+.p27 #before-after .cmp .div, .p27 #before-after .ln { position: absolute; left: 0; top: 0; bottom: 0; width: 3px; margin-left: -1.5px; transform: translate3d(calc(var(--x) * 10.22px), 0, 0); }
+.p27 #before-after .cmp .div, .p27-light .p27 #before-after .cmp .div { background: none; box-shadow: none; }
+.p27 #before-after .ln { box-shadow: 0 0 0 1px rgba(28, 26, 39, 0.14), 0 0 18px rgba(28, 26, 39, 0.18); opacity: clamp(0, var(--x) * 1, 1); }
+.p27 #before-after .cmp .div::after { transform: none; }
+.p27 #before-after .ln, .p27 #before-after .cmp .div::after, .p27-light .p27 #before-after .cmp .div::after { background-color: #efede6; }
+/* a label leaves with its side */
+.p27 #before-after .pill.l { opacity: clamp(0, (var(--x) - 5) / 8, 1); }
+.p27 #before-after .pill.r { opacity: clamp(0, (99 - var(--x)) / 8, 1); }
+
+/* 10 anatomy card: plain white, the tags alone mark radius and padding */
+.p27 #colour-map .pad { background: none; }
+.p27 #colour-map .cm-anat .cm-lab { top: 18px; }
+
+/* 22 miss: the chart label reads over the photo */
+
+/* Headline reveal. A word's mask is about 1.24em tall and the tilt lifts its corners, so a start
+   at 108% left the tops of tall letters showing. Words now start fully below the mask and stay
+   hidden until their own delay is over. */
+@keyframes p27-word { from { visibility: hidden; transform: translateY(175%) rotate(3deg); } }
+@keyframes p27-word-em { from { visibility: hidden; transform: translateY(175%) rotate(6deg); } 60% { color: #fff; } }
+
+/* 10 light mode: both panels white, like the component inside; a hairline keeps that card visible */
+.p27-light .p27 #colour-map .cm-card { background: #fff; box-shadow: 0 0 0 1px rgba(28, 26, 39, 0.08), 0 16px 32px -20px rgba(28, 26, 39, 0.28); }
+.p27-light .p27 #colour-map .cm-sw .sw:first-child { box-shadow: 0 0 0 2px #fff, 0 0 0 3px var(--ink); }
+.p27-light .p27 #colour-map .cm-sp .sp { box-shadow: 0 0 0 1px rgba(28, 26, 39, 0.1), 0 10px 24px -14px rgba(28, 26, 39, 0.3); }
+
+/* Raisin components speak Raisin: Basier Square for words and amounts. The deck's own type stays
+   Inter, Jost and Newsreader. */
+@font-face { font-family: "Basier Square"; src: url("/raisin-assets/prototypes/web-parity-dashboard/assets/fonts/basier-square/BasierSquare-Regular.otf") format("opentype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Basier Square"; src: url("/raisin-assets/prototypes/web-parity-dashboard/assets/fonts/basier-square/BasierSquare-Medium.otf") format("opentype"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Basier Square"; src: url("/raisin-assets/prototypes/web-parity-dashboard/assets/fonts/basier-square/BasierSquare-SemiBold.otf") format("opentype"); font-weight: 600; font-display: swap; }
+.p27 :is(.lc, .sp, .home-mag) { --font: "Basier Square", "P27 Inter", sans-serif; --num: "Basier Square", "P27 Inter", sans-serif; font-family: var(--font); }
+
+/* 18 the app rings all end round */
+.p27 #adoption .kp-r .rg { stroke-linecap: round; }
+/* web donuts are the exception: corners at 15% of the band, cut by a mask in the markup */
+.p27 #adoption .oa { stroke-width: 18; }
+/* a rounded dash of length 0 still paints a dot, so rings stay invisible until they draw */
+@keyframes p27-oa { from { stroke-dasharray: 0 999; stroke-opacity: 0; } 1% { stroke-opacity: 1; } }
+
+/* Raisin's faces run wider than the deck's: keep the alert to four lines and the lift card's
+   right margin equal to its left */
+.p27 #adoption .ka p b { font-size: 0.875rem; }
+.p27 #adoption .ka p span { font-size: 0.8125rem; text-wrap: balance; }
+.p27 #home .vl b { font-size: 2.875rem; }
+
+/* Layers inside a squircle card inherit its radius but not its shape, which left dark wedges
+   in the corners. */
+.p27 .mag::before, .p27 .mag::after, .p27 .sheen { corner-shape: inherit; }
+
+/* 22 the recording runs clean: no tint, no fade, no labels. Its last 38px hold a deploy-preview
+   bar, so they are cropped. Inner radius = frame radius minus the rim. */
+
+.p27 #a-miss .miss video { aspect-ratio: 1280 / 700; object-fit: cover; object-position: 50% 0; border-radius: 27px; }
+.p27 #a-miss .miss-mag::before { opacity: 0.12; }
+/* solid, so the untinted recording does not ghost through behind the words */
+.p27 #a-miss .miss-mag { background-color: rgb(var(--bg-rgb)); }
+
+/* 10 the web donut: same band and 15% corners as the Overview card */
+.p27 #colour-map .arc { stroke-width: 18; stroke-linecap: butt; }
+
+/* ---------- one glass frame ----------
+   Every screen sits in the same translucent rim. The inner corner is the outer radius minus the
+   rim, so the band keeps an even width around the corner. */
+.p27 #hello .cf { --fr: 28px; }
+.p27 #raisin .bt { --fr: 24px; }
+.p27 :is(#the-problem .pb-w, #critique .cr-f, #final-components .hu-v, #built-not-drawn .proto, #orchestrate .or-ui, #saying-no .sn-ui) { --fr: 32px; }
+.p27 #the-problem .pb-m { --fr: 44px; }
+.p27 #mobile-concepts .mc-f { --fr: 40px; }
+.p27 #the-test .mzp { --fr: 34px; }
+.p27 :is(#hello .cf, #raisin .bt, #the-problem .ui, #critique .cr-f, #final-components .hu-v, #built-not-drawn .proto, #orchestrate .or-ui, #saying-no .sn-ui, #mobile-concepts .mc-f, #the-test .mzp) { border-radius: var(--fr); }
+.p27 :is(#hello .cf, #raisin .bt, #the-problem .ui, #critique .cr-f, #final-components .hu-v, #built-not-drawn .proto, #orchestrate .or-ui, #saying-no .sn-ui, #mobile-concepts .mc-f, #the-test .mzp) > :is(img, video, .fr) { border-radius: calc(var(--fr) - var(--bz)); }
+.p27 #saying-no .sn-ui { background: linear-gradient(180deg, rgba(var(--fg-rgb), 0.1), rgba(var(--fg-rgb), 0.04)); }
+.p27 #the-problem .pb-w > img { height: 100%; object-fit: cover; object-position: 50% 0; }
+
+/* Live Raisin cards wear the same rim, drawn outside the card so nothing inside moves. */
+.p27 #adoption .ko, .p27-light .p27 #adoption .ko { outline: 1px solid rgba(var(--fg-rgb), 0.1); outline-offset: 4px; box-shadow: 0 0 0 5px rgba(var(--fg-rgb), 0.08), 0 18px 36px -18px rgba(28, 26, 39, 0.4); }
+.p27 #home .home-mag { outline: 1.6px solid rgba(var(--fg-rgb), 0.12); outline-offset: 13.4px; box-shadow: 0 0 0 15px rgba(var(--fg-rgb), 0.08), 0 60px 90px -40px rgba(28, 26, 39, 0.55); }
+/* this screenshot is transparent: the white belongs behind it, not in the rim */
+.p27 #saying-no .sn-ui > img { background: #fff; }
+
+/* 15 the winner is outlined in its own bar's blue, in both themes */
+.p27 #the-test .mzp-a, .p27-light .p27 #the-test .mzp-a { box-shadow: 0 0 0 2px #61aeff; }

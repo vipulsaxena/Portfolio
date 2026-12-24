@@ -48,13 +48,12 @@
 .p27 #orders .tl::before { background: rgba(var(--fg-rgb), 0.3); }
 .p27 #orders .tl li::before { box-shadow: inset 0 0 0 2px rgba(var(--fg-rgb), 0.5); }
 .p27 #orders .tl li:last-child::before { background: var(--ink); }
-.p27 #a-miss .ms-l { stroke: var(--ink); }
 .p27 .lp-r { stroke: rgba(var(--fg-rgb), 0.22); stroke-dasharray: none; }
 .p27 .lp-n circle { stroke: var(--ink); }
 
 /* --- type: sentence-case labels (eyebrows and footers stay as designed) --- */
-.p27 :is(#the-outcome .bx-lab, #colour-map .cm-lab, .cx-k, #the-test .mzw, #a-miss .ms-c, .sy-f) { text-transform: none !important; letter-spacing: 0.01em !important; }
-.p27 :is(.cx-k, #a-miss .ms-c, .sy-f) { color: var(--muted); font-size: 0.875rem; }
+.p27 :is(#the-outcome .bx-lab, #colour-map .cm-lab, .cx-k, #the-test .mzw, .sy-f) { text-transform: none !important; letter-spacing: 0.01em !important; }
+.p27 :is(.cx-k, .sy-f) { color: var(--muted); font-size: 0.875rem; }
 
 /* --- layout: one tile leads, the rest support --- */
 /* context: north star leads, the four numbers become a quiet row */

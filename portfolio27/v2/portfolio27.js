@@ -261,6 +261,7 @@ P.$$("video[data-play-step]", s.el).forEach(function (v) {
 if (P.int(v.getAttribute("data-play-step"), -1) === s.step) P.playVideo(v);
 });
 };
+P.resetVideos(d);
 if (entry) entryTimer = w.setTimeout(go, 1000);
 else go();
 }
@@ -277,7 +278,6 @@ v.preload = "auto";
 P.register("media", function () {
 P.on("p27:slidechange", function (e) {
 var s = e.detail;
-if (s.fromEl) P.resetVideos(s.fromEl);
 P.hydrate(s.el);
 P.$$("video", s.el).forEach(P.armVideo);
 stepPlay(s, true);
@@ -334,6 +334,7 @@ W -= (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0);
 H -= (parseFloat(cs.paddingTop) || 0) + (parseFloat(cs.paddingBottom) || 0);
 }
 var k = Math.min(W / 1280, H / 720);
+if (k > 1.25) k = 1.25 + (k - 1.25) * 0.72;
 deck.style.setProperty("--k", k.toFixed(4));
 }
 function detail(fromEl) {
@@ -754,12 +755,18 @@ tween(
 num(el, "data-dur", 1400),
 function (e) {
 el.style.setProperty("--x", (from + (to - from) * e).toFixed(2));
+if (e === 1) revealed(el);
 },
 num(el, "data-t", 0)
 );
 },
 },
 };
+function revealed(el) {
+P.$$('video[data-play-after="swipe"]', el).forEach(function (v) {
+if (v.paused && !v.ended && !v.currentTime) P.playVideo(v);
+});
+}
 function stepOf(el) {
 if (el.hasAttribute("data-fx-step")) return P.int(el.getAttribute("data-fx-step"), 0);
 var s = el.closest("[data-step]");
@@ -790,6 +797,11 @@ if (on) set(e);
 });
 el.addEventListener("pointerup", function () {
 on = false;
+revealed(el);
+});
+el.addEventListener("pointercancel", function () {
+on = false;
+revealed(el);
 });
 el.addEventListener("click", function (e) {
 e.stopPropagation();
