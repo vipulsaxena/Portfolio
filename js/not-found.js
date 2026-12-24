@@ -3,8 +3,8 @@
  *
  * The page's dot grid (the same 22 px field as the home hero) secretly holds
  * one of the featured projects, painted dot by dot. A ball and paddle knock
- * out the dots that spell 404; every dot cleared brings the painting closer to
- * the surface. Clear them all and the grid blooms into the full painting with
+ * out the dots that spell 404. During play the grid stays plain, reacting only
+ * where the ball passes. Clear them all and it blooms into the painting, with
  * your score written across it.
  *
  * Physics run on a fixed 240 Hz step. The ball is heavy and floaty: gravity
@@ -30,13 +30,13 @@
   var DARK = "#262626";
   var YELLOW = "#ffda08";
 
-  // The featured work, as on the home page. Small copies: only one colour per dot is read.
+  // Projects from the home page whose case studies are open to everyone. The
+  // password-gated ones (Raisin, OLX, N26, GoMart) are left out on purpose, so
+  // the win never leads to a locked page. Small copies: one colour per dot is read.
   var WORKS = [
-    { id: "raisin", name: "Raisin", href: "/raisin.html" },
-    { id: "olx", name: "OLX", href: "/olx.html" },
-    { id: "n26", name: "N26", href: "/n26.html" },
-    { id: "gomart", name: "GoMart", href: "/gomart.html" },
-    { id: "goplay", name: "GoPlay", href: "/goplay.html" }
+    { id: "goplay", name: "GoPlay", href: "/goplay.html" },
+    { id: "instalively", name: "InstaLively", href: "/instalively.html" },
+    { id: "silent-ninja", name: "Silent Ninja", href: "/silent-ninja-redesign.html" }
   ];
 
   var LARGE = {
@@ -120,8 +120,6 @@
   var best = 0;
   var oldBest = 0;           // high score when this round began
   var total404 = 1;          // dots in the 404 this round
-  var cleared = 0;
-  var reveal = 0;            // 0 hidden … 1 the painting at full strength (eased)
   var bloom = 0;             // 0 … 1 on a win: painted dots grow into a mosaic
   var bloomAt = 0;
   var pointer = null;
@@ -147,8 +145,10 @@
     if (window.Sonic) window.Sonic.tone(freq, dur || 0.08, "sine", vol || 0.5, null, true);
   }
 
+  // Waves through the grid, for the idle cursor and the win. Never during play:
+  // then the grid only reacts where the ball is, and is plain everywhere else.
   function ripple(x, y, power) {
-    if (reduce) return;
+    if (reduce || state === "playing") return;
     ripples.push({ x: x, y: y, power: power || 1, t: performance.now() });
     if (ripples.length > 8) ripples.shift();
   }
@@ -202,11 +202,18 @@
     g.drawImage(work.img, (cols - iw * k) / 2, (rows - ih * k) / 2, iw * k, ih * k);
     var px = g.getImageData(0, 0, cols, rows).data;
     art = [];
+    var lo = 1, hi = 0;
     for (var i = 0; i < cols * rows; i++) {
       var r = px[i * 4], gn = px[i * 4 + 1], b = px[i * 4 + 2];
-      var ink = 1 - (0.2126 * r + 0.7152 * gn + 0.0722 * b) / 255; // how dark: the halftone size
-      art.push([r, gn, b, Math.pow(ink, 0.8)]);
+      // Dot size: how dark, or how colourful, whichever is stronger, so a bright
+      // button on a white screen still gets a full dot.
+      var mx = Math.max(r, gn, b), mn = Math.min(r, gn, b);
+      var ink = Math.max(1 - (0.2126 * r + 0.7152 * gn + 0.0722 * b) / 255, mx ? (mx - mn) / mx * 0.85 : 0);
+      lo = Math.min(lo, ink); hi = Math.max(hi, ink);
+      art.push([r, gn, b, ink]);
     }
+    // Stretch each picture's own range, so a light UI still gets full-size dots in its darkest parts.
+    art.forEach(function (a) { a[3] = Math.pow(clamp((a[3] - lo) / Math.max(0.25, hi - lo), 0, 1), 0.8); });
   }
 
   /* ------------------------------------------------------------------ board */
@@ -356,7 +363,6 @@
     rings = [];
     score = 0;
     combo = 0;
-    cleared = 0;
     bloom = 0;
     drops = [];
     active = {};
@@ -521,7 +527,6 @@
     b.dry = 0;
     d.on = false;
     d.pop = 1;
-    cleared++;
     combo++;
     score += 10 * combo;
     checkRecord();
@@ -903,14 +908,22 @@
     if (reduce) {
       d.dx = tx; d.dy = ty;
     } else {
-      // A damped spring: dots overshoot a little, then settle.
-      d.vx += (tx - d.dx) * 0.0011 * dt;
-      d.vy += (ty - d.dy) * 0.0011 * dt;
-      var damp = Math.pow(0.8, dt / 16);
-      d.vx *= damp;
-      d.vy *= damp;
-      d.dx += d.vx * dt;
-      d.dy += d.vy * dt;
+      if (d.on || d.size > 0.02 || d.vx || d.vy) {
+        // The 404's own dots ride a damped spring: they overshoot a little, then settle.
+        d.vx += (tx - d.dx) * 0.0011 * dt;
+        d.vy += (ty - d.dy) * 0.0011 * dt;
+        var damp = Math.pow(0.8, dt / 16);
+        d.vx *= damp;
+        d.vy *= damp;
+        d.dx += d.vx * dt;
+        d.dy += d.vy * dt;
+        if (!d.on && d.size <= 0.02 && Math.abs(d.vx) + Math.abs(d.vy) < 0.002) d.vx = d.vy = 0;
+      } else {
+        // Plain grid dots just ease to where they should be: no overshoot, no memory.
+        var k = Math.min(1, ease * 1.6);
+        d.dx += (tx - d.dx) * k;
+        d.dy += (ty - d.dy) * k;
+      }
       if (Math.abs(tx - d.dx) + Math.abs(ty - d.dy) + Math.abs(d.vx) + Math.abs(d.vy) > 0.02) moving = true;
       if (d.size > 0.5 && state !== "playing") breathe = Math.sin(now / 700 - d.u * 5) * 0.04;
     }
@@ -929,18 +942,17 @@
     }
     if (!d.shown) return moving;
 
-    // The painting, as a print halftone: dark areas of the work get big dots,
-    // light ones shrink away. It surfaces as the 404 clears, and blooms on a win.
+    // A grid dot keeps no state of its own: plain at rest, it leans and tints
+    // only while the ball (or cursor, or a ripple) is near, then springs back.
+    // The painting appears only on a win, as a print halftone: dark areas of
+    // the work get big dots, light ones shrink away, blooming from the centre.
     var gr = 1 + d.near * 1.8;
     var color = "#000";
-    if (art) {
+    if (art && bloom) {
       var c = art[d.i];
       var full = 0.6 + c[3] * (SPACING * 0.5 - 0.6);         // the halftone size
-      var stage = reveal * 0.35;                              // how far play has brought it up
-      if (bloom) {
-        var from = Math.hypot(d.x - width / 2, d.y - height / 2) / Math.max(width, height);
-        stage = Math.max(stage, easeOut(bloom * 1.7 - from));
-      }
+      var from = Math.hypot(d.x - width / 2, d.y - height / 2) / Math.max(width, height);
+      var stage = easeOut(bloom * 1.7 - from);
       gr += (full - 1) * stage;
       var quiet = d.gap * stage;
       if (quiet) gr *= 1 - 0.82 * quiet;
@@ -1203,9 +1215,7 @@
     var pulls = balls.length ? balls : pointer ? [pointer] : [];
     var ease = 1 - Math.pow(0.86, dt / 16);
 
-    // The painting surfaces as the 404 clears, and blooms on a win.
-    var target = state === "won" ? 1 : total404 ? cleared / total404 : 0;
-    if (Math.abs(target - reveal) > 0.002) { reveal += (target - reveal) * (reduce ? 1 : ease * 0.5); moving = true; }
+    // The painting blooms on a win.
     if (state === "won") {
       var nb = reduce ? 1 : clamp((now - bloomAt - 200) / 1600, 0, 1);
       if (nb !== bloom) { bloom = nb; moving = true; }

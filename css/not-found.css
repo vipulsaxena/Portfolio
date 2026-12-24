@@ -89,10 +89,7 @@ h1 {
   font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1.2;
-  color: transparent;
-  background: linear-gradient(90deg, var(--lum-text-1), var(--lum-text-2) 50%, var(--lum-text-3));
-  -webkit-background-clip: text;
-  background-clip: text;
+  color: #262626; /* solid dark, like the site's headings */
 }
 p { margin: 4px 0 0; font-size: 16px; line-height: 1.45; color: #555; }
 

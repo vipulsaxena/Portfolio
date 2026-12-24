@@ -4,6 +4,12 @@
  * Each card moves from below a single sticky pin into a staggered resting
  * position. The pin stays the same for the entire interaction, so the finished
  * deck leaves as one object — no mode switch at the last card.
+ *
+ * Phones get the same deck in a compact form: the description is clamped to
+ * two lines while stacked, the lips and gaps are tighter, and the heading
+ * scrolls away instead of pinning, so only the cards hold under the header. A screen that
+ * still can't fit the deck (a small phone, a phone held sideways) falls back
+ * to the plain list.
  */
 (function () {
   "use strict";
@@ -25,7 +31,12 @@
       : null;
 
   var STACK_GAP_REM = 2.4;
-  var STACK_LIP_REM = 2;
+  var STACK_LIP_REM = 2;      // desktop; phones use COMPACT_LIP_REM
+  var COMPACT_LIP_REM = 0.875;
+  var COMPACT_GAP_REM = 1;
+  var compactMq = window.matchMedia("(max-width: 39rem)");
+  var lipRem = STACK_LIP_REM;
+  var compact = false;        // phones: the heading scrolls away; only the cards pin
   var ENTRY_GAP_REM = 4;
   var SCALE_STEP = 0.028;
   var BURIED_AT = 0.02;
@@ -90,7 +101,7 @@
   function scrollToItem(i) {
     if (!enabled) return;
     var rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
-    var restingOffset = i * (entryDistance - STACK_LIP_REM * rem);
+    var restingOffset = i * (entryDistance - lipRem * rem);
     window.scrollTo({
       // Place the selected card at its own resting lip. The former i - 1
       // calculation stopped on the preceding card, so GoPlay landed on GoMart.
@@ -192,7 +203,7 @@
   }
 
   function measureHoverLift(rem) {
-    var lipPx = STACK_LIP_REM * rem;
+    var lipPx = lipRem * rem;
     var sample = items[0];
     if (!sample || !cardHeight) return Math.round(5.6 * rem);
     var post = sample.querySelector(".post-item");
@@ -226,9 +237,11 @@
     var vh = window.innerHeight;
     var n = items.length;
 
-    var gapRem =
-      window.matchMedia("(max-width: 39rem)").matches ? 2 : STACK_GAP_REM;
+    compact = compactMq.matches;
+    lipRem = compact ? COMPACT_LIP_REM : STACK_LIP_REM;
+    var gapRem = compact ? COMPACT_GAP_REM : STACK_GAP_REM;
     stack.style.setProperty("--stack-gap", gapRem + "rem");
+    stack.classList.toggle("is-compact", compact); // before measuring: it changes the card height
     stack.classList.add("is-stacked");
 
     cardHeight = 0;
@@ -236,7 +249,8 @@
       cardHeight = Math.max(cardHeight, item.offsetHeight);
     });
     var rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
-    var headPx = head ? head.offsetHeight : 0;
+    if (head && compact) head.style.removeProperty("transform");
+    var headPx = head && !compact ? head.offsetHeight : 0;
     stack.style.setProperty("--stack-head-h", headPx + "px");
     var stackGap =
       parseFloat(getComputedStyle(stack).getPropertyValue("--stack-gap")) ||
@@ -249,13 +263,14 @@
       headPx +
       stackGap * rem;
     hoverLiftPx = measureHoverLift(rem);
-    var pinDeckHeight = cardHeight + (n - 1) * STACK_LIP_REM * rem;
+    var pinDeckHeight = cardHeight + (n - 1) * lipRem * rem;
     var pinHeight = pinDeckHeight;
     var fits = pinHeight <= vh - topOffset - BOTTOM_MARGIN;
 
     enabled = fits && !reduceMq.matches;
     if (!enabled) {
       stack.classList.remove("is-stacked");
+      stack.classList.remove("is-compact"); // the plain list shows the full description
       if (head) head.style.removeProperty("transform");
       tail.style.height = "0";
       items.forEach(function (item, i) {
@@ -275,7 +290,7 @@
     // The final card is fully at rest once it reaches its own lip. Ending
     // the tail there avoids an extra no-op scroll before the More section.
     maxScroll =
-      (n - 1) * (entryDistance - STACK_LIP_REM * rem) +
+      (n - 1) * (entryDistance - lipRem * rem) +
       Math.round(vh * EXIT_HOLD_VH);
     stack.style.setProperty("--stack-pin-h", pinHeight + "px");
     tail.style.height = maxScroll + "px";
@@ -287,7 +302,7 @@
     ticking = false;
     if (!enabled) return;
 
-    if (head) {
+    if (head && !compact) {
       var pinRelease = Math.min(0, pin.getBoundingClientRect().top - topOffset);
       head.style.transform =
         "translate3d(0," + pinRelease.toFixed(1) + "px,0)";
@@ -296,7 +311,7 @@
     var n = items.length;
     var rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
     var scrollInto = clamp(window.pageYOffset - startScroll, 0, maxScroll);
-    var lipSize = STACK_LIP_REM * rem;
+    var lipSize = lipRem * rem;
     var positions = new Array(n);
     var overlap = new Array(n);
     overlap[0] = 0;
@@ -359,6 +374,7 @@
   window.addEventListener("resize", onResize, { passive: true });
   window.addEventListener("load", measure);
   if (reduceMq.addEventListener) reduceMq.addEventListener("change", measure);
+  if (compactMq.addEventListener) compactMq.addEventListener("change", measure);
 
   measure();
 })();

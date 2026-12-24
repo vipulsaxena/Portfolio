@@ -956,7 +956,7 @@
     position: relative;
     z-index: 4;
 }
-.post-list:has(.featured-stack.is-stacked) > .featured-stack__head {
+.post-list:has(.featured-stack.is-stacked:not(.is-compact)) > .featured-stack__head {
     position: sticky;
     top: calc(var(--shell-h, 64px) + var(--stack-head-offset, 0.8rem));
     padding-bottom: 0.4rem;
@@ -965,6 +965,12 @@
 .post-list:has(.featured-stack.is-stacked) {
     --stack-head-offset: 0.8rem;
     overflow: visible;
+}
+.post-list:has(.featured-stack.is-compact) {
+    --stack-head-offset: 0px; /* phones: the heading scrolls away, the cards pin under the header */
+}
+.featured-stack.is-compact {
+    --stack-head-h: 0px !important;
 }
 .featured-stack {
     position: relative;
@@ -1010,10 +1016,15 @@
 .featured-stack.is-stacked .post-item.post.featured:not(.more-work-card) {
     overflow: visible;
 }
-@media screen and (max-width: 39rem) {
-    .featured-stack.is-stacked {
-        --stack-gap: 2rem;
-    }
+/* Phones: the same deck, compact. The description is clamped to two lines
+   while stacked so a whole card fits under the heading; the plain list (when
+   the deck can't fit) shows it in full. Shadow and card style are unchanged. */
+.featured-stack.is-stacked.is-compact .post-item.post.featured .description {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
 }
 .featured-stack.is-stacked .featured-stack__item.is-buried > .post-item {
     pointer-events: none;
