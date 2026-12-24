@@ -30,13 +30,13 @@
   var DARK = "#262626";
   var YELLOW = "#ffda08";
 
-  // The featured work, as on the home page. Small copies: only one colour per dot is read.
+  // Projects from the home page whose case studies are open to everyone. The
+  // password-gated ones (Raisin, OLX, N26, GoMart) are left out on purpose, so
+  // the win never leads to a locked page. Small copies: one colour per dot is read.
   var WORKS = [
-    { id: "raisin", name: "Raisin", href: "/raisin.html" },
-    { id: "olx", name: "OLX", href: "/olx.html" },
-    { id: "n26", name: "N26", href: "/n26.html" },
-    { id: "gomart", name: "GoMart", href: "/gomart.html" },
-    { id: "goplay", name: "GoPlay", href: "/goplay.html" }
+    { id: "goplay", name: "GoPlay", href: "/goplay.html" },
+    { id: "instalively", name: "InstaLively", href: "/instalively.html" },
+    { id: "silent-ninja", name: "Silent Ninja", href: "/silent-ninja-redesign.html" }
   ];
 
   var LARGE = {
@@ -202,11 +202,18 @@
     g.drawImage(work.img, (cols - iw * k) / 2, (rows - ih * k) / 2, iw * k, ih * k);
     var px = g.getImageData(0, 0, cols, rows).data;
     art = [];
+    var lo = 1, hi = 0;
     for (var i = 0; i < cols * rows; i++) {
       var r = px[i * 4], gn = px[i * 4 + 1], b = px[i * 4 + 2];
-      var ink = 1 - (0.2126 * r + 0.7152 * gn + 0.0722 * b) / 255; // how dark: the halftone size
-      art.push([r, gn, b, Math.pow(ink, 0.8)]);
+      // Dot size: how dark, or how colourful, whichever is stronger, so a bright
+      // button on a white screen still gets a full dot.
+      var mx = Math.max(r, gn, b), mn = Math.min(r, gn, b);
+      var ink = Math.max(1 - (0.2126 * r + 0.7152 * gn + 0.0722 * b) / 255, mx ? (mx - mn) / mx * 0.85 : 0);
+      lo = Math.min(lo, ink); hi = Math.max(hi, ink);
+      art.push([r, gn, b, ink]);
     }
+    // Stretch each picture's own range, so a light UI still gets full-size dots in its darkest parts.
+    art.forEach(function (a) { a[3] = Math.pow(clamp((a[3] - lo) / Math.max(0.25, hi - lo), 0, 1), 0.8); });
   }
 
   /* ------------------------------------------------------------------ board */
