@@ -77,8 +77,8 @@ test.describe("navigation", () => {
   });
 
   test("deep links: #/id/step and #n; Home and End", async ({ page }) => {
-    await open(page, "#/before-after/1");
-    expect(await st(page)).toMatchObject({ id: "before-after", step: 1 });
+    await open(page, "#/the-problem/1");
+    expect(await st(page)).toMatchObject({ id: "the-problem", step: 1 });
     await page.evaluate(() => (location.hash = "#16"));
     await expect.poll(async () => (await st(page)).id).toBe("home");
     await page.keyboard.press("End");
@@ -115,7 +115,7 @@ test.describe("presenter", () => {
     await expect(page.locator("#p27-help")).toBeVisible();
     await page.keyboard.press("Escape");
     await page.keyboard.press("g");
-    await page.locator(".jump__item").nth(26).click();
+    await page.locator(".jump__item").nth(23).click();
     expect((await st(page)).id).toBe("the-team");
   });
 
@@ -141,8 +141,8 @@ test.describe("content rules", () => {
       [...document.querySelectorAll("#deck .slide")]
         .map((s) => {
           const c = s.cloneNode(true);
-          /* .is-ui: rebuilt product UI (like a screenshot), not slide copy */
-          c.querySelectorAll(".notes, .sr, .ph, .is-ui, [aria-hidden=\"true\"]").forEach((n) => n.remove());
+          /* .is-ui, .ko-f: rebuilt product UI (like a screenshot), not slide copy */
+          c.querySelectorAll(".notes, .sr, .ph, .is-ui, .ko-f, [aria-hidden=\"true\"]").forEach((n) => n.remove());
           return c.textContent;
         })
         .join(" ")
@@ -253,8 +253,8 @@ test.describe("layout", () => {
   test("reduced motion: counters land on their final values immediately", async ({ browser }) => {
     const ctx = await browser.newContext({ reducedMotion: "reduce", viewport: { width: 1280, height: 720 } });
     const page = await ctx.newPage();
-    await open(page, "#/the-outcome");
-    await expect(page.locator('#the-outcome [data-fx="count"]')).toHaveText("80");
+    await open(page, "#/adoption");
+    await expect(page.locator('#adoption [data-fx="count"]')).toHaveText("80");
     await ctx.close();
   });
 });

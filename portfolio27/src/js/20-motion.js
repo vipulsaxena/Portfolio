@@ -261,12 +261,21 @@
           num(el, "data-dur", 1400),
           function (e) {
             el.style.setProperty("--x", (from + (to - from) * e).toFixed(2));
+            if (e === 1) revealed(el);
           },
           num(el, "data-t", 0)
         );
       },
     },
   };
+
+  /* A video marked data-play-after="swipe" waits for the reveal: it starts when the divider
+     comes to rest, or on release if someone drags before that. */
+  function revealed(el) {
+    P.$$('video[data-play-after="swipe"]', el).forEach(function (v) {
+      if (v.paused && !v.ended && !v.currentTime) P.playVideo(v);
+    });
+  }
 
   function stepOf(el) {
     if (el.hasAttribute("data-fx-step")) return P.int(el.getAttribute("data-fx-step"), 0);
@@ -300,6 +309,11 @@
       });
       el.addEventListener("pointerup", function () {
         on = false;
+        revealed(el);
+      });
+      el.addEventListener("pointercancel", function () {
+        on = false;
+        revealed(el);
       });
       el.addEventListener("click", function (e) {
         e.stopPropagation();

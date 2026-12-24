@@ -17,6 +17,7 @@
 <script src="/js/portfolio-gate.js"></script>
 <script src="/js/portfolio-access-bootstrap.js"></script>
 <script>
+try { if (localStorage.getItem("p27-theme") === "light") document.documentElement.classList.add("p27-light"); } catch (e) {}
 (function () {
   "use strict";
   var K = "portfolio27AccessGranted", L = "portfolio27-locked";
