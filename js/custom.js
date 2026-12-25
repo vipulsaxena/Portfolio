@@ -369,6 +369,10 @@ const app = new PIXI.Application({
   transparent: true
 });
 
+// Nothing on the canvas is clickable, but Pixi's pointer tracking runs its own
+// ticker every frame for as long as the page is open. Turn it off.
+if (app.renderer.plugins.interaction) app.renderer.plugins.interaction.destroy();
+
 // Use the blur filter bundled inside pixi.js so it shares the same @pixi/core
 // as the renderer. (A standalone @pixi/filter-* import pulls in a second,
 // mismatched core and throws here, which previously aborted the whole script
@@ -426,12 +430,19 @@ for (let i = 0; i < 10; i++) {
 const heroGreeting = document.querySelector(".hero-greeting.text-gradient");
 let heroWashPhase = 0;
 
+// Moving the wash restyles and repaints the page, so it only moves while the
+// greeting is on screen (or an about-page name is hovered).
+let greetingVisible = !!heroGreeting;
+let washHovered = false;
+
 function tickHeroWash(delta = 1) {
   if (reduceMotion) return;
   // Same step as Orb.inc — one full colour loop when phase advances by 1.
   heroWashPhase = (heroWashPhase + ORB_INC * delta) % 1;
+  if (!greetingVisible && !washHovered) return;
   const pos = (heroWashPhase * 100).toFixed(3) + "% 0";
-  if (heroGreeting) heroGreeting.style.backgroundPosition = pos;
+  if (heroGreeting && greetingVisible) heroGreeting.style.backgroundPosition = pos;
+  if (!washHovered) return;
   document.querySelectorAll(".about-hover:hover").forEach(function (el) {
     el.style.backgroundPosition = pos;
   });
@@ -469,7 +480,28 @@ function setOrbsPaused(paused) {
   orbsPaused = paused;
   if (paused) app.ticker.remove(app.render, app);
   else app.ticker.add(app.render, app, PIXI.UPDATE_PRIORITY.LOW);
+  syncTicker();
 }
+
+// With the orbs paused and no wash on screen, nothing needs a frame: stop the
+// ticker entirely so the page sits idle (it otherwise runs at the display rate).
+function syncTicker() {
+  if (reduceMotion) return;
+  const idle = orbsPaused && !greetingVisible && !washHovered;
+  if (idle && app.ticker.started) app.ticker.stop();
+  else if (!idle && !app.ticker.started) app.ticker.start();
+}
+
+if (heroGreeting && "IntersectionObserver" in window) {
+  new IntersectionObserver((entries) => {
+    greetingVisible = entries[entries.length - 1].isIntersecting;
+    syncTicker();
+  }).observe(heroGreeting);
+}
+document.addEventListener("pointerover", (e) => {
+  const on = !!(e.target.closest && e.target.closest(".about-hover"));
+  if (on !== washHovered) { washHovered = on; syncTicker(); }
+}, { passive: true });
 
 function syncOrbVisibility() {
   clearTimeout(orbPauseTimer);
