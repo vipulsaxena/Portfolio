@@ -46,6 +46,12 @@
   var EXIT_HOLD_VH = 0;
 
   var reduceMq = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var rem = 16;               // root font size, read in measure(), not per frame
+  var lastW = 0, lastH = 0;   // viewport at the last measure
+  // Last value written to each card, so a scroll frame only touches what changed.
+  var written = items.map(function () {
+    return { t: "", d: "", z: "" };
+  });
   var cardHeight = 0;
   var topOffset = 0;
   var entryDistance = 0;
@@ -102,7 +108,6 @@
 
   function scrollToItem(i) {
     if (!enabled) return;
-    var rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
     var restingOffset = i * (entryDistance - lipRem * rem);
     window.scrollTo({
       // Place the selected card at its own resting lip. The former i - 1
@@ -235,8 +240,15 @@
     else backBtns[i].setAttribute("aria-hidden", "true");
   }
 
+  // The viewport with the phone's address bar showing (100svh), so the deck
+  // still fits when the bar slides back in.
+  var svhProbe = document.createElement("div");
+  svhProbe.style.cssText =
+    "position:fixed;top:0;left:0;width:0;height:100vh;height:100svh;visibility:hidden;pointer-events:none";
+  document.body.appendChild(svhProbe);
+
   function measure() {
-    var vh = window.innerHeight;
+    var vh = Math.min(window.innerHeight, svhProbe.offsetHeight || window.innerHeight);
     var n = items.length;
 
     compact = compactMq.matches;
@@ -246,11 +258,14 @@
     stack.classList.toggle("is-compact", compact); // before measuring: it changes the card height
     stack.classList.add("is-stacked");
 
+    lastW = window.innerWidth;
+    lastH = window.innerHeight;
+    written.forEach(function (w) { w.t = w.d = w.z = ""; });
     cardHeight = 0;
     items.forEach(function (item) {
       cardHeight = Math.max(cardHeight, item.offsetHeight);
     });
-    var rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+    rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
     if (head && compact) head.style.removeProperty("transform");
     var headPx = head && !compact ? head.offsetHeight : 0;
     stack.style.setProperty("--stack-head-h", headPx + "px");
@@ -311,7 +326,6 @@
     }
 
     var n = items.length;
-    var rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
     var scrollInto = clamp(window.pageYOffset - startScroll, 0, maxScroll);
     var lipSize = lipRem * rem;
     var positions = new Array(n);
@@ -347,15 +361,21 @@
       var scale = 1 - SCALE_STEP * depth;
       // Later cards always render over earlier cards: 1 < 2 < … < 6.
       // Interaction remains exclusive to `front` below.
-      item.style.zIndex = String(i + 1);
+      var w = written[i];
+      var z = String(i + 1);
+      if (w.z !== z) item.style.zIndex = w.z = z;
       item.classList.toggle("is-inactive", i !== front);
-      if (depth > 0.001) {
-        item.style.transform =
-          "translate3d(0," + y.toFixed(1) + "px,0) scale(" + scale.toFixed(4) + ")";
-      } else {
-        item.style.transform = "translate3d(0," + y.toFixed(1) + "px,0)";
+      var t = depth > 0.001
+        ? "translate3d(0," + y.toFixed(1) + "px,0) scale(" + scale.toFixed(4) + ")"
+        : "translate3d(0," + y.toFixed(1) + "px,0)";
+      if (w.t !== t) item.style.transform = w.t = t;
+      // A custom property restyles the whole card, so write it only when it
+      // changes visibly (it only tints the buried-card overlay).
+      var d = depth.toFixed(2);
+      if (w.d !== d) {
+        w.d = d;
+        item.style.setProperty("--stack-depth", d);
       }
-      item.style.setProperty("--stack-depth", depth.toFixed(3));
       setBuried(i, i !== front && depth >= BURIED_AT);
     }
   }
@@ -368,6 +388,10 @@
 
   var resizeTimer = 0;
   function onResize() {
+    // Phones fire resize as the address bar slides in and out while scrolling.
+    // Re-measuring then would rebuild the deck mid-scroll, so a small height-only
+    // change is ignored; measure() sizes the deck for the bar-showing height.
+    if (window.innerWidth === lastW && Math.abs(window.innerHeight - lastH) < 160) return;
     window.clearTimeout(resizeTimer);
     resizeTimer = window.setTimeout(measure, 150);
   }
