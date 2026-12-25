@@ -533,8 +533,29 @@
     if (!lb || !lbImg || lb.dataset.portfolioLbMounted) return;
     lb.dataset.portfolioLbMounted = "1";
 
+    // Optional: a <video class="lightbox__video" hidden> in the box lets
+    // video[data-lightbox] open too.
+    var lbVideo = lb.querySelector(".lightbox__video");
+
+    function openFromVideo(video) {
+      lbImg.hidden = true;
+      lbVideo.hidden = false;
+      lbVideo.muted = true;
+      var source = video.querySelector("source");
+      lbVideo.src = video.currentSrc ||
+        (source && (source.getAttribute("src") || source.getAttribute("data-src"))) || "";
+      lbVideo.play().catch(function () {});
+      lb.classList.add("open");
+      lb.setAttribute("aria-hidden", "false");
+    }
+
     function openFromImg(img, opts) {
       opts = opts || {};
+      if (lbVideo) {
+        lbVideo.pause();
+        lbVideo.hidden = true;
+        lbImg.hidden = false;
+      }
       lbImg.src = img.currentSrc || img.src;
       lbImg.alt = img.alt || "";
       lb.classList.add("open");
@@ -551,6 +572,7 @@
       }
       lb.classList.remove("open");
       lb.setAttribute("aria-hidden", "true");
+      if (lbVideo) lbVideo.pause();
       currentFmId = null;
       if (!opts.silent && !applyingRemote) emitChange();
     }
@@ -562,7 +584,12 @@
         openFromImg(t);
         return;
       }
-      if (e.target === lb || e.target === lbImg) closeSimple();
+      if (t && t.tagName === "VIDEO" && lbVideo) {
+        e.preventDefault();
+        openFromVideo(t);
+        return;
+      }
+      if (e.target === lb || e.target === lbImg || e.target === lbVideo) closeSimple();
     });
 
     var api = {
