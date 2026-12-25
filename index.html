@@ -94,14 +94,14 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <script src="js/media-skeletons.js"></script>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap">
-    <link rel="stylesheet" href="css/style.css?v=29">
+    <link rel="stylesheet" href="css/style.css?v=38">
     <link href="css/zoom.css" rel="stylesheet">
     <link rel="stylesheet" href="css/shell.css">
     <link rel="stylesheet" href="css/portfolio-gate-previews.css">
     <link rel="stylesheet" href="css/custom-cursor.css">
     <link rel="stylesheet" href="css/vipul-chat.css?v=16">
     <script src="js/follow-me-bootstrap.js"></script>
-    <script src="js/portfolio-gate.js"></script>
+    <script src="js/portfolio-gate.js?v=2"></script>
 </head>
 
 <body>
@@ -154,6 +154,7 @@
                                 <figure>
 
                                     <img loading="lazy" decoding="async" alt="Raisin brand evolution across product touchpoints" width="auto" height="100%" src="images/raisin_promo.png" style="aspect-ratio:auto 1777/1194">
+                                    <span class="cover-badge" aria-hidden="true"></span>
                                 </figure>
                             </li>
                             <li class="infos">
@@ -176,6 +177,7 @@
                                 <figure>
 
                                     <img loading="lazy" decoding="async" alt="OLX seller ad-package experience" width="auto" height="100%" src="images/olx_mon.png" style="aspect-ratio:auto 1777/1194">
+                                    <span class="cover-badge" aria-hidden="true"></span>
                                 </figure>
                             </li>
                             <li class="infos">
@@ -198,6 +200,7 @@
                                 <figure>
 
                                     <img loading="lazy" decoding="async" alt="N26 premium multi-activity account feed" width="auto" height="100%" src="images/n26_cards.png" style="aspect-ratio:auto 1777/1194">
+                                    <span class="cover-badge" aria-hidden="true"></span>
                                 </figure>
                             </li>
                             <li class="infos">
@@ -220,6 +223,7 @@
                                 <figure>
 
                                     <img loading="lazy" decoding="async" alt="Gojek GoMart instant grocery delivery" width="auto" height="100%" src="images/gomart_gojek.png" style="aspect-ratio:auto 1777/1194">
+                                    <span class="cover-badge" aria-hidden="true"></span>
                                 </figure>
                             </li>
                             <li class="infos">
@@ -245,6 +249,7 @@
                                 <figure>
 
                                     <img loading="lazy" decoding="async" alt="GoPlay, Gojek's on-demand video platform" width="auto" height="100%" src="images/goplay_poster.jpg" style="aspect-ratio:auto 1777/1194">
+                                    <span class="cover-badge" aria-hidden="true"></span>
                                 </figure>
                             </li>
                             <li class="infos">
@@ -274,6 +279,7 @@
                                 <figure>
 
                                     <img loading="lazy" decoding="async" alt="Hike Messenger Camera 2.0 UX case study" width="auto" height="100%" src="images/hike_poster.jpg" style="aspect-ratio:auto 1250/840">
+                                    <span class="cover-badge cover-badge--external" aria-hidden="true"></span>
 
                                 </figure>
                             </li>
@@ -294,6 +300,8 @@
                 </div>
                 <div class="featured-stack__tail" aria-hidden="true"></div>
                 </div>
+                <!-- Before first paint, so an unlocked card never flashes "Locked". -->
+                <script>window.PortfolioGate && PortfolioGate.syncCards();</script>
             </div>
         </div>
         <div class="container">
@@ -708,12 +716,12 @@
     <script defer src="js/scroll-surface.js"></script>
     <script defer src="js/featured-stack.js?v=17"></script>
     <!-- Shared shell header interactions (mobile menu, scrollspy, share) -->
-    <script defer src="js/custom-cursor.js"></script>
+    <script defer src="js/custom-cursor.js?v=2"></script>
     <script defer src="js/password-feedback.js"></script>
     <script defer src="template.js"></script>
 
     <script defer src="js/lazy-third-party.js"></script>
-    <script defer src="js/portfolio-access-index.js"></script>
+    <script defer src="js/portfolio-access-index.js?v=2"></script>
     <script defer src="js/portfolio-access-links.js"></script>
     <script defer src="js/vipul-chat-config.js?v=16"></script>
     <script defer src="js/vipul-chat-knowledge.js?v=16"></script>
