@@ -439,6 +439,12 @@
       return;
     }
 
+    // Plain dot: the lens would cover the switch, and its arrow reads as a link.
+    if (interactive.closest(".theme-switch")) {
+      clearHoverClasses();
+      return;
+    }
+
     if (caseStudyCursor) {
       cursor.classList.add("is-hover-compact");
       return;

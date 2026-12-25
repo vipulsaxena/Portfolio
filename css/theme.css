@@ -86,6 +86,13 @@ html[data-theme="dark"] .theme-pair [data-theme-set="dark"] { color: inherit; }
   animation-duration: var(--theme-fade-time);
   animation-timing-function: var(--theme-fade);
 }
+/* The switch is lifted above the page during the fade, so the custom cursor needs
+   its own layer to stay on top. It follows the pointer live: no fade, no lag. */
+#custom-cursor { view-transition-name: custom-cursor; }
+::view-transition-old(custom-cursor) { display: none; }
+::view-transition-group(custom-cursor),
+::view-transition-new(custom-cursor) { animation: none; }
+
 ::view-transition-group(theme-knob) {
   animation-duration: var(--theme-spring-time);
   animation-timing-function: var(--theme-spring);
