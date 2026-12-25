@@ -5,9 +5,9 @@
  * fast movement. Clicking the hero flips the field between attract and repel.
  * Colors sync with AI palette (window.OrbPalette).
  *
- * There are several hundred dots, so the hot loop avoids per-dot allocation,
- * quantises colors into a lookup table, and skips DOM writes that would not
- * change what is already on screen.
+ * The dots are drawn on one canvas. As several hundred DOM nodes they cost the
+ * browser a restyle and repaint each, every frame, which dropped frames.
+ * Colors are quantised into a lookup table, and the loop stops once settled.
  */
 (function () {
   "use strict";
@@ -19,23 +19,40 @@
   var reduce = mm && mm("(prefers-reduced-motion: reduce)").matches;
 
   var SPACING = 22;
-  var FOLLOW_MIN = 0.07;
-  var FOLLOW_MAX = 0.22;
-  var FOLLOW_REST = 0.1;
+  // Share of the remaining distance covered per 60fps frame. Scaled by elapsed
+  // time in update(), so the motion runs at the same speed on any display.
+  var FOLLOW_MIN = 0.12;
+  var FOLLOW_MAX = 0.32;
+  var FOLLOW_REST = 0.15;
+  var FRAME_MS = 1000 / 60;
+  var MAX_STEP_MS = 50;
   var RIPPLE_DECAY = 0.0013;
   var RIPPLE_LIFE = 3400;
   var MAX_RIPPLES = 8;
   var SETTLE = 0.04;
 
-  // Color buckets. Tinting depends only on angle and influence, so the gradient
+  // Color buckets. Tinting depends only on angle and influence, so the color
   // strings can be built once and reused instead of per dot, per frame.
   var ANG_STEPS = 48;
   var F_STEPS = 24;
   var ANG_SCALE = ANG_STEPS / (Math.PI * 2);
   var IDLE_INDEX = -1;
 
-  var DOT_IDLE =
-    "radial-gradient(circle at center, #000 1px, transparent 1.4px)";
+  var DOT_IDLE = "#000";
+  var DOT_RADIUS = 1.2;
+  var DOT_RADIUS_TINTED = 1.33;
+
+  // Room around the field so dots can bloom past its edges.
+  var BLEED = 120;
+
+  // Intro: rows fade in one after another.
+  var INTRO_ROW_MS = 90;
+  var INTRO_FADE_MS = 500;
+
+  var canvas = document.createElement("canvas");
+  var ctx = canvas.getContext("2d");
+  if (!ctx) return; // the static CSS pattern stays
+  canvas.setAttribute("aria-hidden", "true");
 
   var hero = field.closest(".hero") || field.parentElement;
   var dots = [];
@@ -43,7 +60,7 @@
   var paletteRgb = [];
   var coreRgb = [48, 150, 255];
   var edgeTable = [];
-  var bgCache = [];
+  var colorCache = [];
   var ripples = [];
 
   // Scratch outputs — force and ripple math writes here rather than returning
@@ -150,7 +167,7 @@
       edgeTable.push(paletteSmooth(((i + 0.5) / ANG_STEPS) * Math.PI * 2 - Math.PI));
     }
 
-    bgCache = [];
+    colorCache = [];
   }
 
   function syncPalette() {
@@ -162,9 +179,12 @@
 
   rebuildColors();
   syncPalette();
-  window.addEventListener("orb-palette-change", syncPalette);
+  window.addEventListener("orb-palette-change", function () {
+    syncPalette();
+    schedule();
+  });
 
-  function buildGradient(angIndex, fIndex) {
+  function buildColor(angIndex, fIndex) {
     var fv = (fIndex + 0.5) / F_STEPS;
     var edge = edgeTable[angIndex];
     var coh = smoothstep(Math.min(1, fv * 1.05));
@@ -174,10 +194,7 @@
     var r = Math.round(lerpChannel(edge[0], coreRgb[0], coh) * lift + 12 * rim);
     var g = Math.round(lerpChannel(edge[1], coreRgb[1], coh) * lift + 12 * rim);
     var b = Math.round(lerpChannel(edge[2], coreRgb[2], coh) * lift + 12 * rim);
-    return (
-      "radial-gradient(circle at center, rgb(" +
-      r + "," + g + "," + b + ") 1.1px, transparent 1.55px)"
-    );
+    return "rgb(" + r + "," + g + "," + b + ")";
   }
 
   function colorIndex(dx, dy, f) {
@@ -192,51 +209,62 @@
     return a * F_STEPS + fi;
   }
 
-  function gradientAt(index) {
-    var s = bgCache[index];
+  function colorAt(index) {
+    var s = colorCache[index];
     if (s === undefined) {
-      s = buildGradient((index / F_STEPS) | 0, index % F_STEPS);
-      bgCache[index] = s;
+      s = buildColor((index / F_STEPS) | 0, index % F_STEPS);
+      colorCache[index] = s;
     }
     return s;
   }
 
   function build(intro) {
+    var rect = field.getBoundingClientRect();
     var w = field.clientWidth;
     var h = field.clientHeight;
     var cols = Math.max(1, Math.floor(w / SPACING));
     var rows = Math.max(1, Math.floor(h / SPACING));
 
-    field.style.setProperty("--cols", cols);
-    field.classList.add("dots-live");
-    field.textContent = "";
-    dots = [];
+    // Stop the bleed at the page edges, or it would add a horizontal scrollbar.
+    var pageW = document.documentElement.clientWidth;
+    padL = Math.max(0, Math.min(BLEED, Math.floor(rect.left)));
+    var padR = Math.max(0, Math.min(BLEED, Math.floor(pageW - rect.right)));
 
-    var frag = document.createDocumentFragment();
+    dpr = window.devicePixelRatio || 1;
+    viewW = w + padL + padR;
+    viewH = h + BLEED * 2;
+    canvas.width = Math.round(viewW * dpr);
+    canvas.height = Math.round(viewH * dpr);
+    canvas.style.width = viewW + "px";
+    canvas.style.height = viewH + "px";
+    canvas.style.left = -padL + "px";
+    canvas.style.top = -BLEED + "px";
+
+    if (canvas.parentNode !== field) {
+      field.textContent = "";
+      field.appendChild(canvas);
+      field.classList.add("dots-live");
+    }
+
+    dots = [];
     for (var r = 0; r < rows; r++) {
       for (var c = 0; c < cols; c++) {
-        var d = document.createElement("span");
-        d.className = "d";
-        d.style.setProperty("--row", r);
-        frag.appendChild(d);
         dots.push({
-          el: d,
+          row: r,
           cx: c * SPACING + SPACING / 2,
           cy: r * SPACING + SPACING / 2,
           x: 0,
           y: 0,
-          s: 1,
-          ci: IDLE_INDEX,
-          tf: ""
+          s: 1
         });
       }
     }
-    field.appendChild(frag);
 
     if (intro && !reduce) {
-      field.classList.add("dots-intro");
-      setTimeout(function () { field.classList.remove("dots-intro"); }, 900 + rows * 90);
+      introStart = performance.now();
+      introEnd = introStart + (rows - 1) * INTRO_ROW_MS + INTRO_FADE_MS;
     }
+    schedule();
   }
 
   function pushRipple(x, y, amp) {
@@ -286,12 +314,20 @@
   var ply = 0;
   var active = false;
   var raf = 0;
+  var lastFrame = 0;
+  var dpr = 1;
+  var viewW = 0;
+  var viewH = 0;
+  var padL = 0;
+  var introStart = 0;
+  var introEnd = 0;
   var lastCol = -1;
   var lastRow = -1;
 
   function setMode(next) {
     mode = next;
     field.setAttribute("data-dot-mode", mode.id);
+    schedule();
     if (window.FieldMode) {
       if (window.FieldMode.id !== mode.id) window.FieldMode.setMode(mode.id);
     } else {
@@ -315,6 +351,11 @@
     raf = 0;
 
     var now = performance.now();
+    // lastFrame is 0 after a rest, when the gap says nothing about frame rate.
+    var step = lastFrame ? Math.min(now - lastFrame, MAX_STEP_MS) / FRAME_MS : 1;
+    lastFrame = now;
+    var introducing = now < introEnd;
+    var restFollow = 1 - Math.pow(1 - FOLLOW_REST, step);
     var rect = field.getBoundingClientRect();
     var lx = mx - rect.left;
     var ly = my - rect.top;
@@ -347,7 +388,6 @@
     var dist;
     var f;
     var follow;
-    var tf;
 
     // Drop expired ripples in place — filter() would allocate every frame.
     for (i = ripples.length - 1; i >= 0; i--) {
@@ -356,13 +396,17 @@
     live = ripples.length;
     if (live) moving = true;
 
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, viewW, viewH);
+    ctx.translate(padL, BLEED);
+
     for (i = 0; i < dots.length; i++) {
       dot = dots[i];
       targetX = 0;
       targetY = 0;
       targetS = 1;
       ci = IDLE_INDEX;
-      follow = FOLLOW_REST;
+      follow = restFollow;
 
       // Box test first: most dots sit outside the zone, so they never reach
       // the square root or the force call.
@@ -379,7 +423,7 @@
               mode.force(dx, dy, dist, f);
               targetX = outX;
               targetY = outY;
-              follow = FOLLOW_MIN + f * (FOLLOW_MAX - FOLLOW_MIN);
+              follow = 1 - Math.pow(1 - (FOLLOW_MIN + f * (FOLLOW_MAX - FOLLOW_MIN)), step);
 
               if (f > 0.08) ci = colorIndex(dx, dy, f);
             }
@@ -411,21 +455,27 @@
         }
       }
 
-      tf =
-        "translate3d(" + dot.x.toFixed(1) + "px," + dot.y.toFixed(1) + "px,0) scale(" +
-        dot.s.toFixed(2) + ")";
-      if (tf !== dot.tf) {
-        dot.tf = tf;
-        dot.el.style.transform = tf;
+      if (introducing) {
+        ctx.globalAlpha = smoothstep(
+          Math.max(0, Math.min(1, (now - introStart - dot.row * INTRO_ROW_MS) / INTRO_FADE_MS))
+        );
       }
-
-      if (ci !== dot.ci) {
-        dot.ci = ci;
-        dot.el.style.background = ci === IDLE_INDEX ? DOT_IDLE : gradientAt(ci);
-      }
+      ctx.fillStyle = ci === IDLE_INDEX ? DOT_IDLE : colorAt(ci);
+      ctx.beginPath();
+      ctx.arc(
+        dot.cx + dot.x,
+        dot.cy + dot.y,
+        (ci === IDLE_INDEX ? DOT_RADIUS : DOT_RADIUS_TINTED) * dot.s,
+        0,
+        Math.PI * 2
+      );
+      ctx.fill();
     }
+    ctx.globalAlpha = 1;
 
-    if (active || moving) schedule();
+    // Settled: stop until the pointer, page, palette or mode changes.
+    if (moving || introducing) schedule();
+    else lastFrame = 0;
   }
 
   function schedule() {
@@ -458,6 +508,7 @@
       if (MODES[i].id === id) {
         mode = MODES[i];
         field.setAttribute("data-dot-mode", mode.id);
+        schedule();
         break;
       }
     }
@@ -508,6 +559,11 @@
   }
 
   hero.addEventListener("click", onClick);
+
+  // Scrolling moves the field under a still pointer.
+  window.addEventListener("scroll", function () {
+    if (active) schedule();
+  }, { passive: true });
 
   var rt;
   window.addEventListener("resize", function () {

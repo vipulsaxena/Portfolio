@@ -406,11 +406,15 @@ function tickHeroWash(delta = 1) {
   });
 }
 
+let orbsPaused = false;
+
 function tickOrbs(delta) {
-  orbs.forEach((orb) => {
-    orb.update();
-    orb.render();
-  });
+  if (!orbsPaused) {
+    orbs.forEach((orb) => {
+      orb.update();
+      orb.render();
+    });
+  }
   tickHeroWash(delta);
 }
 
@@ -422,6 +426,34 @@ if (!reduceMotion) {
     orb.render();
   });
 }
+
+// The canvas is faded out over the plain middle section (js/scroll-surface.js),
+// so stop drawing it there. Only the canvas pauses: the ticker keeps running
+// because it also drives the text wash.
+const ORB_FADE_MS = 400; // just past the .orb-canvas opacity transition
+let orbPauseTimer = 0;
+
+function setOrbsPaused(paused) {
+  if (orbsPaused === paused) return;
+  orbsPaused = paused;
+  if (paused) app.ticker.remove(app.render, app);
+  else app.ticker.add(app.render, app, PIXI.UPDATE_PRIORITY.LOW);
+}
+
+function syncOrbVisibility() {
+  clearTimeout(orbPauseTimer);
+  if (document.documentElement.classList.contains("is-plain-surface")) {
+    orbPauseTimer = setTimeout(() => setOrbsPaused(true), ORB_FADE_MS);
+  } else {
+    setOrbsPaused(false);
+  }
+}
+
+new MutationObserver(syncOrbVisibility).observe(document.documentElement, {
+  attributes: true,
+  attributeFilter: ["class"]
+});
+syncOrbVisibility();
 
 function updateColorBadge() {
   const name = colorPalette.name;

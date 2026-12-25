@@ -608,8 +608,8 @@
     }
 }
  /* ---- Interactive magnetic dot grid (JS-enhanced) --------------------------
-    js/dot-grid.js replaces the single background with real dot nodes so each
-    dot can scale toward the cursor. Falls back to the static pattern above
+    js/dot-grid.js replaces the single background with a canvas so each dot can
+    scale toward the cursor. Falls back to the static pattern above
     when JS is off. ------------------------------------------------------- */
  .patterns--dots.dots-live {
      background-image: none;
@@ -617,34 +617,12 @@
              mask-image: none;
      -webkit-animation: none;
              animation: none;
-     display: grid;
-     grid-template-columns: repeat(var(--cols, 40), 2.2rem);
-     grid-auto-rows: 2.2rem;
-     align-content: start;
 }
- /* No will-change / transition here on purpose: there are several hundred dots,
-    so layer promotion and background interpolation cost far more than they save
-    — js/dot-grid.js already eases every frame. */
- .patterns--dots.dots-live .d {
-     width: 2.2rem;
-     height: 2.2rem;
-     background: radial-gradient(circle at center, #000 1px, transparent 1.4px);
-     transform: scale(1);
-     transform-origin: center;
-}
- /* Intro: dots fade in row after row on first load */
- .patterns--dots.dots-intro .d {
-     opacity: 0;
-     -webkit-animation: dot-in 0.5s ease forwards;
-             animation: dot-in 0.5s ease forwards;
-     -webkit-animation-delay: calc(var(--row, 0) * 90ms);
-             animation-delay: calc(var(--row, 0) * 90ms);
-}
- @-webkit-keyframes dot-in { to { opacity: 1; } }
- @keyframes dot-in { to { opacity: 1; } }
- @media (prefers-reduced-motion: reduce) {
-     .patterns--dots.dots-live .d { transition: none; opacity: 1;
-         -webkit-animation: none; animation: none; }
+ /* Size and offset are set in JS: it extends past the field so dots can bloom. */
+ .patterns--dots.dots-live canvas {
+     position: absolute;
+     max-width: none;
+     pointer-events: none;
 }
  .post-list {
      margin: 6rem auto;
