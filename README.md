@@ -117,6 +117,10 @@ Raisin, OLX, N26 and GoMart are gated by `js/portfolio-gate.js`, which compares 
 - **AI Colors** — Procedural background palette randomization (`js/custom.js`).
 - **Liquid glass** — Frosted card hover states (`js/liquid-glass.js`).
 - **Sonic feedback** — Optional UI sounds (`js/sonic.js`).
+- **Haptics** — Small taps on touch devices, home and about pages (`js/haptics.js`, using a committed copy of [web-haptics](https://github.com/lochie/web-haptics) in `js/vendor/`).
+- **Label morphs** — Luminescence and SFX labels morph between values, home and about pages (`js/label-morph.js`, using a committed copy of [torph](https://github.com/lochie/torph)).
+- **Password feedback** — A wrong password shakes the field and eases the message in (`js/password-feedback.js`).
+- **Loading blocks** — Shimmering placeholders for images, videos and embeds on every page except the presentations (`js/media-skeletons.js`, using a committed copy of [skullet](https://github.com/lochie/skullet)).
 - **Avatar morph** — Crossfades between PNG avatars when hovering highlighted bio phrases (`js/about-avatar.js`).
 - **Chat widget** — Step-by-step flow (email → intent → optional password) with built-in answers and AI replies (`js/vipul-chat.js`).
 

@@ -61,3 +61,15 @@
 .pw-preview__slide img.is-loaded {
   opacity: 1;
 }
+
+/* The error message always has its space, so showing it never resizes the box. */
+.pw-form .pw-error[hidden] {
+  display: block;
+  visibility: hidden;
+}
+
+/* Wrong password (js/password-feedback.js). Wins over each page's focus ring. */
+.pw-input[aria-invalid="true"] {
+  border-color: #e0362f !important;
+  box-shadow: 0 0 0 3px rgba(224, 54, 47, 0.18) !important;
+}

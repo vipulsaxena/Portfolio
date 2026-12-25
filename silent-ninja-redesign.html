@@ -45,6 +45,7 @@
     <!-- Fonts (match Portfolio: Inter) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <script src="js/media-skeletons.js"></script>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap">
     <link rel="stylesheet" href="css/shell.css">
     <link rel="stylesheet" href="css/hl.css">
@@ -80,10 +81,10 @@
       html{ scroll-behavior:smooth; }
       body{ background:#ffffff; font-family:"Inter", system-ui, sans-serif; }
 
-      [data-reveal]{ opacity:0; transform:translateY(22px); transition:opacity .6s ease, transform .6s ease; }
-      [data-reveal].is-in{ opacity:1; transform:none; }
+      .reveal-on [data-reveal]{ opacity:0; transform:translateY(22px); transition:opacity .6s ease, transform .6s ease; }
+      .reveal-on [data-reveal].is-in{ opacity:1; transform:none; }
       @media (prefers-reduced-motion: reduce){
-        [data-reveal]{ opacity:1; transform:none; transition:none; }
+        .reveal-on [data-reveal]{ opacity:1; transform:none; transition:none; }
         html{ scroll-behavior:auto; }
       }
 
@@ -234,7 +235,7 @@
       <!-- Key screens -->
       <figure class="mb-16" data-reveal>
         <div class="rounded-2xl ring-1 ring-line bg-card p-4 md:p-8 shadow-sm">
-          <img loading="lazy" decoding="async" src="assets/silent-ninja/ninja-screens.png" alt="Silent Ninja redesigned key screens — call blocking, filters, and auto-respond" data-lightbox class="w-full h-auto object-contain cursor-zoom-in">
+          <img loading="lazy" decoding="async" src="assets/silent-ninja/ninja-screens.png" alt="Silent Ninja redesigned key screens — call blocking, filters, and auto-respond" data-lightbox class="w-full h-auto object-contain cursor-zoom-in" style="aspect-ratio:auto 1373/724">
         </div>
         <figcaption class="mt-4 text-sm text-mute">A compilation of simplified key views from the latest app.</figcaption>
       </figure>

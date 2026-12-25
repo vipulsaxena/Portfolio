@@ -29,6 +29,7 @@
     <link rel="canonical" href="https://vipulsaxena.com/raisin.html">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <script src="js/media-skeletons.js"></script>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap">
     <link rel="stylesheet" href="css/shell.css">
     <link rel="stylesheet" href="css/custom-cursor.css">
@@ -101,7 +102,7 @@
     <p class="pw-eyebrow">🔒 Protected case study</p>
     <h2 class="pw-title" id="raisinGateTitle">Enter password to view</h2>
     <p class="pw-desc">The Raisin brand evolution case study is password-protected. Enter the password to continue.</p>
-    <form id="raisinGateForm" novalidate>
+    <form id="raisinGateForm" class="pw-form" novalidate>
       <input type="password" id="raisinGateInput" class="pw-input" placeholder="Password" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Password">
       <p class="pw-error" id="raisinGateError" role="alert" hidden>Incorrect password. Please try again.</p>
       <div class="pw-actions">
@@ -181,7 +182,7 @@
         </div>
         <div class="why-proof__media why-proof__media--video">
           <div class="why-proof__frame why-proof__frame--video" data-fm-why="3">
-            <video data-src="raisin-assets/assets/video/brand/brand-motion-summary.mp4" muted loop playsinline data-autoplay-inview preload="none" title="Raisin brand motion — built out across product touchpoints"></video>
+            <video data-src="raisin-assets/assets/video/brand/brand-motion-summary.mp4" muted loop playsinline data-autoplay-inview preload="none" title="Raisin brand motion — built out across product touchpoints" style="aspect-ratio:auto 1920/1080"></video>
           </div>
         </div>
       </article>
@@ -279,7 +280,7 @@
         <p class="period__role"><strong>I led</strong> Wealth Hub research, IA, and the design bets. <strong>We shipped</strong> MVP across 12 markets.</p>
       </div>
       <figure class="period__head-visual period__head-visual--problem">
-        <img src="raisin-assets/assets/img/dashboard-web/problem.webp" alt="Frustrated customer at the legacy Raisin dashboard — too much product catalogue, not enough of their wealth" loading="lazy" data-lightbox>
+        <img src="raisin-assets/assets/img/dashboard-web/problem.webp" alt="Frustrated customer at the legacy Raisin dashboard — too much product catalogue, not enough of their wealth" loading="lazy" data-lightbox style="aspect-ratio:auto 1249/1283">
       </figure>
     </header>
     <hr class="rule rule--thick" aria-hidden="true">
@@ -326,13 +327,13 @@
                 <p class="beat__needs"><strong>Orient</strong> — consolidated view across asset classes · <strong>Monitor</strong> — total wealth at a glance · <strong>Act</strong> — maturities and pending tasks surfaced</p>
               </div>
               <figure class="period-split__visual">
-                <img src="raisin-assets/assets/img/dashboard-web/quote.webp?v=1" alt="Baseline research — customer quotes from qualitative interviews" loading="lazy" data-lightbox>
+                <img src="raisin-assets/assets/img/dashboard-web/quote.webp?v=1" alt="Baseline research — customer quotes from qualitative interviews" loading="lazy" data-lightbox style="aspect-ratio:auto 1456/1265">
               </figure>
             </div>
 
             <div class="wealth-hub-beat period-split period-split--50-50 period-split--visual-left reveal" aria-label="Co-creation sprint">
               <figure class="period-split__visual">
-                <img src="raisin-assets/assets/img/dashboard-web/round1-synthesis.webp" alt="Co-creation synthesis — sticky notes on glass clustering research themes into How-Might-We statements" loading="lazy" data-lightbox>
+                <img src="raisin-assets/assets/img/dashboard-web/round1-synthesis.webp" alt="Co-creation synthesis — sticky notes on glass clustering research themes into How-Might-We statements" loading="lazy" data-lightbox style="aspect-ratio:auto 1663/1263">
                 <figcaption class="period-split__caption">Synthesis wall — shared qual themes; dashboard HMWs prioritised; insights routed to partner teams</figcaption>
               </figure>
               <div class="period-split__main">
@@ -378,19 +379,19 @@
                   <div class="exploration-wizard__stage">
                     <div class="exploration-wizard__step exploration-wizard__step--stacked-caption is-active" data-step-panel="1">
                       <div class="exploration-wizard__asset-slot">
-                        <img class="exploration-wizard__asset exploration-wizard__asset--img" src="raisin-assets/assets/img/dashboard-web/stake_comp.webp?v=3" alt="Stakeholder workshop — post-login landing critique and brainstorm with product leadership" loading="lazy" data-lightbox>
+                        <img class="exploration-wizard__asset exploration-wizard__asset--img" src="raisin-assets/assets/img/dashboard-web/stake_comp.webp?v=3" alt="Stakeholder workshop — post-login landing critique and brainstorm with product leadership" loading="lazy" data-lightbox style="aspect-ratio:auto 2862/1868">
                       </div>
                       <p class="exploration-wizard__caption exploration-wizard__caption--below">Stakeholder workshop — synthesis wall.</p>
                     </div>
                     <div class="exploration-wizard__step exploration-wizard__step--stacked-caption" data-step-panel="2" hidden>
                       <div class="exploration-wizard__asset-slot">
-                        <img class="exploration-wizard__asset exploration-wizard__asset--img" src="raisin-assets/assets/img/dashboard-web/early-sketch.webp?v=8" alt="Early block model — consolidated JTBD and first dashboard landing blocks" loading="lazy" data-lightbox>
+                        <img class="exploration-wizard__asset exploration-wizard__asset--img" src="raisin-assets/assets/img/dashboard-web/early-sketch.webp?v=8" alt="Early block model — consolidated JTBD and first dashboard landing blocks" loading="lazy" data-lightbox style="aspect-ratio:auto 2758/1868">
                   </div>
                       <p class="exploration-wizard__caption exploration-wizard__caption--below">Early sketch — landing block model.</p>
                     </div>
                     <div class="exploration-wizard__step exploration-wizard__step--stacked-caption" data-step-panel="3" hidden>
                       <div class="exploration-wizard__asset-slot">
-                        <img class="exploration-wizard__asset exploration-wizard__asset--img" src="raisin-assets/assets/img/dashboard-web/discovery.webp?v=5" alt="Stakeholder showcase and design critique — module wireframes with open debates called out" loading="lazy" data-lightbox>
+                        <img class="exploration-wizard__asset exploration-wizard__asset--img" src="raisin-assets/assets/img/dashboard-web/discovery.webp?v=5" alt="Stakeholder showcase and design critique — module wireframes with open debates called out" loading="lazy" data-lightbox style="aspect-ratio:auto 2862/1981">
                       </div>
                       <p class="exploration-wizard__caption exploration-wizard__caption--below">Critique board — module wireframes.</p>
                     </div>
@@ -400,12 +401,12 @@
                           <div class="exploration-wizard__variant-media">
                             <div class="trade-off-switcher__media exploration-wizard__asset is-active" data-variant-img="a">
                               <div class="wealth-hub-video-frame exploration-wizard__asset">
-                                <video data-src="raisin-assets/assets/video/dashboard-web/treemap.mp4?v=7" muted loop playsinline data-autoplay-inview data-lightbox preload="none" title="Product-first landing — concept A high-fidelity wireframe"></video>
+                                <video data-src="raisin-assets/assets/video/dashboard-web/treemap.mp4?v=7" muted loop playsinline data-autoplay-inview data-lightbox preload="none" title="Product-first landing — concept A high-fidelity wireframe" style="aspect-ratio:auto 1436/1044"></video>
                               </div>
                             </div>
                             <div class="trade-off-switcher__media exploration-wizard__asset" data-variant-img="b" hidden>
                               <div class="wealth-hub-video-frame exploration-wizard__asset">
-                                <video data-src="raisin-assets/assets/video/dashboard-web/wireframe-solution.mp4?v=3" muted loop playsinline data-autoplay-inview data-lightbox preload="none" title="Portfolio-first landing — concept B high-fidelity wireframe"></video>
+                                <video data-src="raisin-assets/assets/video/dashboard-web/wireframe-solution.mp4?v=3" muted loop playsinline data-autoplay-inview data-lightbox preload="none" title="Portfolio-first landing — concept B high-fidelity wireframe" style="aspect-ratio:auto 1436/1042"></video>
                               </div>
                             </div>
                           </div>
@@ -727,14 +728,14 @@
                     <div class="exploration-wizard__step exploration-wizard__step--stacked-caption is-active" data-step-panel="1">
                       <div class="exploration-wizard__asset-slot exploration-wizard__asset-slot--visual-critique-video">
                         <div class="wealth-hub-video-frame exploration-wizard__asset">
-                          <video data-src="raisin-assets/assets/video/dashboard-web/critique.mp4?v=4" muted playsinline data-autoplay-inview data-lightbox preload="metadata" title="Design huddle — Wealth Hub visual exploration, critique, and foundation decisions"></video>
+                          <video data-src="raisin-assets/assets/video/dashboard-web/critique.mp4?v=4" muted playsinline data-autoplay-inview data-lightbox preload="metadata" title="Design huddle — Wealth Hub visual exploration, critique, and foundation decisions" style="aspect-ratio:auto 2876/2088"></video>
                         </div>
                       </div>
                       <p class="exploration-wizard__caption exploration-wizard__caption--below">Design huddle — exploration, critique, locked foundations.</p>
                     </div>
                     <div class="exploration-wizard__step exploration-wizard__step--stacked-caption" data-step-panel="2" hidden>
                       <div class="exploration-wizard__asset-slot exploration-wizard__asset-slot--visual-stage">
-                        <img class="exploration-wizard__asset exploration-wizard__asset--img exploration-wizard__asset--colour-map" src="raisin-assets/assets/img/dashboard-web/design_system.webp?v=1" alt="Product colour map and component anatomy — tokens and Storybook-ready specs for twelve markets" loading="lazy" data-lightbox>
+                        <img class="exploration-wizard__asset exploration-wizard__asset--img exploration-wizard__asset--colour-map" src="raisin-assets/assets/img/dashboard-web/design_system.webp?v=1" alt="Product colour map and component anatomy — tokens and Storybook-ready specs for twelve markets" loading="lazy" data-lightbox style="aspect-ratio:auto 2876/2088">
                       </div>
                       <p class="exploration-wizard__caption exploration-wizard__caption--below">Colour map and component anatomy.</p>
                     </div>
@@ -742,7 +743,7 @@
                       <div class="exploration-wizard__asset-slot exploration-wizard__asset-slot--scroll-explore">
                         <div class="wizard-scroll-viewport" data-wizard-scroll-viewport tabindex="0" role="group" aria-label="Final interface. Scroll or drag to pan; use the zoom buttons or plus and minus keys to zoom, zero to reset.">
                           <div class="wizard-scroll-canvas" data-wizard-scroll-canvas>
-                            <img class="exploration-wizard__asset exploration-wizard__asset--img" src="raisin-assets/assets/img/dashboard-web/final_vd_full.webp?v=2" alt="Final Wealth Hub interface — Investments and Deposits on shared system" loading="lazy" draggable="false" decoding="async">
+                            <img class="exploration-wizard__asset exploration-wizard__asset--img" src="raisin-assets/assets/img/dashboard-web/final_vd_full.webp?v=2" alt="Final Wealth Hub interface — Investments and Deposits on shared system" loading="lazy" draggable="false" decoding="async" style="aspect-ratio:auto 2682/6658">
                           </div>
                         </div>
                         <div class="wizard-scroll-viewport__controls" role="group" aria-label="Zoom controls" data-wizard-scroll-controls>
@@ -803,10 +804,10 @@
                   </div>
                   <div class="compare compare--dashboard" data-fm-widget="raisin-wealth" data-fm-kind="compare">
                     <div class="compare__after">
-                      <img src="raisin-assets/assets/img/proof/dash-new.webp?v=1" alt="Wealth Hub — after, structured hierarchy across savings, investments, and retirement" loading="lazy">
+                      <img src="raisin-assets/assets/img/proof/dash-new.webp?v=1" alt="Wealth Hub — after, structured hierarchy across savings, investments, and retirement" loading="lazy" style="aspect-ratio:auto 1320/1448">
                     </div>
                     <div class="compare__before">
-                      <img src="raisin-assets/assets/img/proof/dash-old.webp" alt="Legacy Weltsparen dashboard — before" loading="lazy">
+                      <img src="raisin-assets/assets/img/proof/dash-old.webp" alt="Legacy Weltsparen dashboard — before" loading="lazy" style="aspect-ratio:auto 1320/1448">
                     </div>
                     <div class="compare__handle" aria-hidden="true"></div>
                   </div>
@@ -891,7 +892,7 @@
         <p class="period__role"><strong>I owned</strong> post-MVP discovery and feedback-led prioritisation. <strong>I led</strong> design enablement and measurement. <strong>We shipped</strong> with engineering.</p>
       </div>
       <figure class="period__head-visual">
-        <img src="raisin-assets/assets/img/brand/iso-dash.webp" alt="Dashboard — isometric view" loading="lazy" data-lightbox>
+        <img src="raisin-assets/assets/img/brand/iso-dash.webp" alt="Dashboard — isometric view" loading="lazy" data-lightbox style="aspect-ratio:auto 2074/1218">
       </figure>
     </header>
     <hr class="rule rule--thick" aria-hidden="true">
@@ -931,7 +932,7 @@
             </div>
 
             <figure class="post-mvp-intro__visual" aria-label="MVP launch survey feedback">
-              <img src="raisin-assets/assets/img/dashboard-mobile/survey.webp" alt="MVP launch survey — top customer signals from Germany and Netherlands" loading="lazy" data-lightbox>
+              <img src="raisin-assets/assets/img/dashboard-mobile/survey.webp" alt="MVP launch survey — top customer signals from Germany and Netherlands" loading="lazy" data-lightbox style="aspect-ratio:auto 1573/1346">
             </figure>
 
             <p class="post-mvp-bridge">Shipped in sequence:</p>
@@ -948,13 +949,13 @@
                 <div class="post-mvp-carousel__viewport">
                   <div class="post-mvp-carousel__track">
                     <figure class="post-mvp-carousel__slide">
-                      <img src="raisin-assets/assets/img/dashboard-web/r1-savings-only.webp" alt="Dashboard filtering — savings-only lens" loading="lazy" data-lightbox>
+                      <img src="raisin-assets/assets/img/dashboard-web/r1-savings-only.webp" alt="Dashboard filtering — savings-only lens" loading="lazy" data-lightbox style="aspect-ratio:auto 1320/900">
                     </figure>
                     <figure class="post-mvp-carousel__slide">
-                      <img src="raisin-assets/assets/img/dashboard-web/r2-all-deposits.webp" alt="Dashboard filtering — all deposits lens" loading="lazy" data-lightbox>
+                      <img src="raisin-assets/assets/img/dashboard-web/r2-all-deposits.webp" alt="Dashboard filtering — all deposits lens" loading="lazy" data-lightbox style="aspect-ratio:auto 1320/900">
                     </figure>
                     <figure class="post-mvp-carousel__slide">
-                      <img src="raisin-assets/assets/img/dashboard-web/r3-category.webp" alt="Dashboard filtering — category lens" loading="lazy" data-lightbox>
+                      <img src="raisin-assets/assets/img/dashboard-web/r3-category.webp" alt="Dashboard filtering — category lens" loading="lazy" data-lightbox style="aspect-ratio:auto 1320/900">
                     </figure>
                   </div>
                 </div>
@@ -967,7 +968,7 @@
               <p class="post-mvp-card__impact"><strong>Impact:</strong> No conversion lift — visual hypothesis without enough upstream qual. Tightened how we form conversion A/Bs after. Shipped for clearer empty-state UX.</p>
               </div>
               <figure class="post-mvp-card__visual post-mvp-card__visual--video">
-                <video data-src="raisin-assets/assets/video/dashboard-web/zero-state-demo.mp4" muted loop playsinline data-autoplay-inview data-lightbox preload="none" title="Zero-state donut carousel"></video>
+                <video data-src="raisin-assets/assets/video/dashboard-web/zero-state-demo.mp4" muted loop playsinline data-autoplay-inview data-lightbox preload="none" title="Zero-state donut carousel" style="aspect-ratio:auto 1662/958"></video>
               </figure>
             </article>
             <article class="post-mvp-card">
@@ -978,13 +979,13 @@
               </div>
               <figure class="post-mvp-card__visual post-mvp-card__visual--wrapped">
                 <div class="post-mvp-card__visual-row post-mvp-card__visual-row--trio">
-                  <img src="raisin-assets/assets/img/brand/wrapped-1-welcome.webp" alt="Raisin Wrapped — welcome screen" loading="lazy" data-lightbox>
-                  <img src="raisin-assets/assets/img/brand/wrapped-2-deposit.webp" alt="Raisin Wrapped — deposits over the year" loading="lazy" data-lightbox>
-                  <img src="raisin-assets/assets/img/brand/wrapped-ipp.webp" alt="Raisin Wrapped — IPP screen" loading="lazy" data-lightbox>
+                  <img src="raisin-assets/assets/img/brand/wrapped-1-welcome.webp" alt="Raisin Wrapped — welcome screen" loading="lazy" data-lightbox style="aspect-ratio:auto 825/1800">
+                  <img src="raisin-assets/assets/img/brand/wrapped-2-deposit.webp" alt="Raisin Wrapped — deposits over the year" loading="lazy" data-lightbox style="aspect-ratio:auto 825/1800">
+                  <img src="raisin-assets/assets/img/brand/wrapped-ipp.webp" alt="Raisin Wrapped — IPP screen" loading="lazy" data-lightbox style="aspect-ratio:auto 780/1702">
                 </div>
                 <div class="post-mvp-card__visual-row post-mvp-card__visual-row--duo">
-                  <img src="raisin-assets/assets/img/brand/wrapped-3-top-banks.webp" alt="Raisin Wrapped — top banks screen" loading="lazy" data-lightbox>
-                  <img src="raisin-assets/assets/img/brand/wrapped-6-outro.webp" alt="Raisin Wrapped — closing screen" loading="lazy" data-lightbox>
+                  <img src="raisin-assets/assets/img/brand/wrapped-3-top-banks.webp" alt="Raisin Wrapped — top banks screen" loading="lazy" data-lightbox style="aspect-ratio:auto 825/1800">
+                  <img src="raisin-assets/assets/img/brand/wrapped-6-outro.webp" alt="Raisin Wrapped — closing screen" loading="lazy" data-lightbox style="aspect-ratio:auto 825/1800">
                 </div>
               </figure>
             </article>
@@ -995,7 +996,7 @@
               <p class="post-mvp-card__impact"><strong>Impact:</strong> Master-template concept · spans every marketing &amp; transactional use case.</p>
               </div>
               <figure class="post-mvp-card__visual">
-                <img src="raisin-assets/assets/img/emails/overview.webp" alt="Governed email system — marketing and transactional templates across use cases" loading="lazy" data-lightbox>
+                <img src="raisin-assets/assets/img/emails/overview.webp" alt="Governed email system — marketing and transactional templates across use cases" loading="lazy" data-lightbox style="aspect-ratio:auto 2139/2293">
               </figure>
             </article>
           </div>
@@ -1192,7 +1193,7 @@
         <p class="period__role"><strong>I led</strong> mobile IA + Maze validation. <strong>I built</strong> the in-flow prototype with One Data. Shipping now.</p>
       </div>
       <figure class="period__head-visual period__head-visual--legacy-mobile">
-        <img src="raisin-assets/assets/img/proof/mobile-problem.webp" alt="Legacy mobile app — disconnected from web" loading="lazy" data-lightbox>
+        <img src="raisin-assets/assets/img/proof/mobile-problem.webp" alt="Legacy mobile app — disconnected from web" loading="lazy" data-lightbox style="aspect-ratio:auto 764/1284">
       </figure>
     </header>
     <hr class="rule rule--thick" aria-hidden="true">
@@ -1210,7 +1211,7 @@
                 <p class="beat__stat">Legacy mobile · interaction data · pre-ideation baseline</p>
               </div>
               <figure class="mobile-journey__visual mobile-journey__visual--research">
-                <img src="raisin-assets/assets/img/dashboard-mobile/mobile-research.webp" alt="Mobile dashboard desk research — interaction data" loading="lazy" data-lightbox>
+                <img src="raisin-assets/assets/img/dashboard-mobile/mobile-research.webp" alt="Mobile dashboard desk research — interaction data" loading="lazy" data-lightbox style="aspect-ratio:auto 1587/1328">
               </figure>
             </div>
 
@@ -1223,7 +1224,7 @@
                 <p class="beat__stat">Inherited: hierarchy + colour system · Redesigned: tabs + Home</p>
               </div>
               <figure class="mobile-journey__visual mobile-journey__visual--compare">
-                <img src="raisin-assets/assets/img/dashboard-mobile/compare.webp" alt="Web and mobile dashboard parity comparison" loading="lazy" data-lightbox>
+                <img src="raisin-assets/assets/img/dashboard-mobile/compare.webp" alt="Web and mobile dashboard parity comparison" loading="lazy" data-lightbox style="aspect-ratio:auto 2527/1713">
               </figure>
             </div>
 
@@ -1250,12 +1251,12 @@
                 <div class="trade-off-switcher mobile-ideation-concepts" data-trade-off-switcher data-trade-off-visual-only data-trade-off-options="[data-mobile-ideate-concept-options]" data-default="a" aria-label="Ideate — two home-screen concepts">
                   <div class="trade-off-switcher__media is-active" data-variant-img="a">
                     <div class="wealth-hub-video-frame wealth-hub-video-frame--mobile-hypothesis">
-                      <video data-src="raisin-assets/assets/video/dashboard-mobile/hypothesis-a.mp4" muted loop playsinline data-autoplay-inview data-lightbox preload="none" title="Hypothesis A — tabbed information architecture"></video>
+                      <video data-src="raisin-assets/assets/video/dashboard-mobile/hypothesis-a.mp4" muted loop playsinline data-autoplay-inview data-lightbox preload="none" title="Hypothesis A — tabbed information architecture" style="aspect-ratio:auto 784/1600"></video>
                     </div>
                   </div>
                   <div class="trade-off-switcher__media" data-variant-img="b" hidden>
                     <div class="wealth-hub-video-frame wealth-hub-video-frame--mobile-hypothesis">
-                      <video data-src="raisin-assets/assets/video/dashboard-mobile/hypothesis-b.mp4" muted loop playsinline data-autoplay-inview data-lightbox preload="none" title="Hypothesis B — portfolio-card home"></video>
+                      <video data-src="raisin-assets/assets/video/dashboard-mobile/hypothesis-b.mp4" muted loop playsinline data-autoplay-inview data-lightbox preload="none" title="Hypothesis B — portfolio-card home" style="aspect-ratio:auto 784/1600"></video>
                     </div>
                   </div>
                   <p class="period-split__caption">Two clickable prototypes — pick a concept card to switch · same wealth jobs, different home structure</p>
@@ -1267,7 +1268,7 @@
               <div class="trade-off-switcher trade-off-switcher--split trade-off-switcher--visual-left mobile-validation-maze" aria-label="Validation — Maze study outcome">
                 <div class="trade-off-switcher__right mobile-validation-maze__visual">
                   <figure class="mobile-journey__visual mobile-journey__visual--maze">
-                    <img src="raisin-assets/assets/img/dashboard-mobile/maze-report.webp" alt="Maze usability study — validation report" loading="lazy" data-lightbox>
+                    <img src="raisin-assets/assets/img/dashboard-mobile/maze-report.webp" alt="Maze usability study — validation report" loading="lazy" data-lightbox style="aspect-ratio:auto 955/657">
                   </figure>
                   <p class="period-split__caption">Two-week unmoderated Maze study — full report in Confluence</p>
                 </div>
@@ -1320,10 +1321,10 @@
                       <div class="tabs-compare__panel" role="tabpanel" id="visual-tabs-panel-0" aria-labelledby="visual-tabs-tab-0" data-tab-panel="0">
                       <div class="compare compare--tabs" data-fm-widget="raisin-tab-0" data-fm-kind="compare">
                         <div class="compare__after">
-                          <img src="raisin-assets/assets/img/dashboard-mobile/tabs/d1.webp" alt="Overview — dark mode" loading="lazy">
+                          <img src="raisin-assets/assets/img/dashboard-mobile/tabs/d1.webp" alt="Overview — dark mode" loading="lazy" style="aspect-ratio:auto 552/1140">
                         </div>
                         <div class="compare__before">
-                          <img src="raisin-assets/assets/img/dashboard-mobile/tabs/l1.webp" alt="Overview — light mode" loading="lazy">
+                          <img src="raisin-assets/assets/img/dashboard-mobile/tabs/l1.webp" alt="Overview — light mode" loading="lazy" style="aspect-ratio:auto 552/1140">
                         </div>
                         <div class="compare__handle" aria-hidden="true"></div>
                       </div>
@@ -1331,10 +1332,10 @@
                       <div class="tabs-compare__panel" role="tabpanel" id="visual-tabs-panel-1" aria-labelledby="visual-tabs-tab-1" data-tab-panel="1" hidden>
                       <div class="compare compare--tabs" data-fm-widget="raisin-tab-1" data-fm-kind="compare">
                         <div class="compare__after">
-                          <img src="raisin-assets/assets/img/dashboard-mobile/tabs/d2.webp" alt="Portfolio — dark mode" loading="lazy">
+                          <img src="raisin-assets/assets/img/dashboard-mobile/tabs/d2.webp" alt="Portfolio — dark mode" loading="lazy" style="aspect-ratio:auto 552/1140">
                         </div>
                         <div class="compare__before">
-                          <img src="raisin-assets/assets/img/dashboard-mobile/tabs/l2.webp" alt="Portfolio — light mode" loading="lazy">
+                          <img src="raisin-assets/assets/img/dashboard-mobile/tabs/l2.webp" alt="Portfolio — light mode" loading="lazy" style="aspect-ratio:auto 552/1140">
                         </div>
                         <div class="compare__handle" aria-hidden="true"></div>
                       </div>
@@ -1342,10 +1343,10 @@
                       <div class="tabs-compare__panel" role="tabpanel" id="visual-tabs-panel-2" aria-labelledby="visual-tabs-tab-2" data-tab-panel="2" hidden>
                       <div class="compare compare--tabs" data-fm-widget="raisin-tab-2" data-fm-kind="compare">
                         <div class="compare__after">
-                          <img src="raisin-assets/assets/img/dashboard-mobile/tabs/d3.webp" alt="Products — dark mode" loading="lazy">
+                          <img src="raisin-assets/assets/img/dashboard-mobile/tabs/d3.webp" alt="Products — dark mode" loading="lazy" style="aspect-ratio:auto 552/1140">
                         </div>
                         <div class="compare__before">
-                          <img src="raisin-assets/assets/img/dashboard-mobile/tabs/l3.webp" alt="Products — light mode" loading="lazy">
+                          <img src="raisin-assets/assets/img/dashboard-mobile/tabs/l3.webp" alt="Products — light mode" loading="lazy" style="aspect-ratio:auto 552/1140">
                         </div>
                         <div class="compare__handle" aria-hidden="true"></div>
                       </div>
@@ -1353,10 +1354,10 @@
                       <div class="tabs-compare__panel" role="tabpanel" id="visual-tabs-panel-3" aria-labelledby="visual-tabs-tab-3" data-tab-panel="3" hidden>
                       <div class="compare compare--tabs" data-fm-widget="raisin-tab-3" data-fm-kind="compare">
                         <div class="compare__after">
-                          <img src="raisin-assets/assets/img/dashboard-mobile/tabs/d4.webp" alt="Wallet — dark mode" loading="lazy">
+                          <img src="raisin-assets/assets/img/dashboard-mobile/tabs/d4.webp" alt="Wallet — dark mode" loading="lazy" style="aspect-ratio:auto 552/1140">
                         </div>
                         <div class="compare__before">
-                          <img src="raisin-assets/assets/img/dashboard-mobile/tabs/l4.webp" alt="Wallet — light mode" loading="lazy">
+                          <img src="raisin-assets/assets/img/dashboard-mobile/tabs/l4.webp" alt="Wallet — light mode" loading="lazy" style="aspect-ratio:auto 552/1140">
                         </div>
                         <div class="compare__handle" aria-hidden="true"></div>
                       </div>
@@ -1386,19 +1387,19 @@
                     <div class="post-mvp-carousel__viewport">
                       <div class="post-mvp-carousel__track">
                         <figure class="post-mvp-carousel__slide">
-                          <img src="raisin-assets/assets/img/dashboard-mobile/feature-discovery-slide-1.webp" alt="In-app feature discovery — screen 1" loading="lazy" data-lightbox>
+                          <img src="raisin-assets/assets/img/dashboard-mobile/feature-discovery-slide-1.webp" alt="In-app feature discovery — screen 1" loading="lazy" data-lightbox style="aspect-ratio:auto 828/1704">
                         </figure>
                         <figure class="post-mvp-carousel__slide">
-                          <img src="raisin-assets/assets/img/dashboard-mobile/feature-discovery-slide-2.webp" alt="In-app feature discovery — screen 2" loading="lazy" data-lightbox>
+                          <img src="raisin-assets/assets/img/dashboard-mobile/feature-discovery-slide-2.webp" alt="In-app feature discovery — screen 2" loading="lazy" data-lightbox style="aspect-ratio:auto 828/1704">
                         </figure>
                         <figure class="post-mvp-carousel__slide">
-                          <img src="raisin-assets/assets/img/dashboard-mobile/feature-discovery-slide-3.webp" alt="In-app feature discovery — screen 3" loading="lazy" data-lightbox>
+                          <img src="raisin-assets/assets/img/dashboard-mobile/feature-discovery-slide-3.webp" alt="In-app feature discovery — screen 3" loading="lazy" data-lightbox style="aspect-ratio:auto 828/1704">
                         </figure>
                         <figure class="post-mvp-carousel__slide">
-                          <img src="raisin-assets/assets/img/dashboard-mobile/feature-discovery-slide-4.webp" alt="In-app feature discovery — screen 4" loading="lazy" data-lightbox>
+                          <img src="raisin-assets/assets/img/dashboard-mobile/feature-discovery-slide-4.webp" alt="In-app feature discovery — screen 4" loading="lazy" data-lightbox style="aspect-ratio:auto 828/1704">
                         </figure>
                         <figure class="post-mvp-carousel__slide">
-                          <img src="raisin-assets/assets/img/dashboard-mobile/feature-discovery-slide-5.webp" alt="In-app feature discovery — screen 5" loading="lazy" data-lightbox>
+                          <img src="raisin-assets/assets/img/dashboard-mobile/feature-discovery-slide-5.webp" alt="In-app feature discovery — screen 5" loading="lazy" data-lightbox style="aspect-ratio:auto 828/1704">
                         </figure>
                       </div>
                     </div>
@@ -1679,7 +1680,7 @@
                   <div class="cura-filmstrip__frame"><img src="raisin-assets/assets/img/vision/cura-slide-1.jpg" alt="Cura narrative slide 1" width="1800" height="1012" loading="lazy"></div>
                 </div>
                 <div class="cura-filmstrip__slide">
-                  <div class="cura-filmstrip__frame"><img src="raisin-assets/assets/img/vision/cura-slide-2.jpg" alt="Cura narrative slide 2" width="1800" height="1012" loading="lazy"></div>
+                  <div class="cura-filmstrip__frame"><img src="raisin-assets/assets/img/vision/cura-slide-2.jpg" alt="Cura narrative slide 2" width="1800" height="1012" loading="lazy" style="aspect-ratio:auto 716/1800"></div>
                 </div>
                 <div class="cura-filmstrip__slide">
                   <div class="cura-filmstrip__frame"><img src="raisin-assets/assets/img/vision/cura-slide-3.jpg" alt="Cura narrative slide 3" width="1800" height="1012" loading="lazy"></div>
@@ -1705,7 +1706,7 @@
                   <div class="cura-filmstrip__frame"><img src="raisin-assets/assets/img/vision/cura-slide-1.jpg" alt="" width="1800" height="1012" loading="lazy"></div>
                 </div>
                 <div class="cura-filmstrip__slide">
-                  <div class="cura-filmstrip__frame"><img src="raisin-assets/assets/img/vision/cura-slide-2.jpg" alt="" width="1800" height="1012" loading="lazy"></div>
+                  <div class="cura-filmstrip__frame"><img src="raisin-assets/assets/img/vision/cura-slide-2.jpg" alt="" width="1800" height="1012" loading="lazy" style="aspect-ratio:auto 716/1800"></div>
                 </div>
                 <div class="cura-filmstrip__slide">
                   <div class="cura-filmstrip__frame"><img src="raisin-assets/assets/img/vision/cura-slide-3.jpg" alt="" width="1800" height="1012" loading="lazy"></div>
@@ -1863,7 +1864,7 @@
 <!-- ============================== BRAND FINALE ============================== -->
 <section class="brand-finale" aria-label="Raisin brand in context">
   <div class="brand-finale__media" aria-hidden="true">
-    <video data-src="raisin-assets/assets/video/brand/brand-motion-summary.mp4" muted loop playsinline data-autoplay-inview preload="none" title=""></video>
+    <video data-src="raisin-assets/assets/video/brand/brand-motion-summary.mp4" muted loop playsinline data-autoplay-inview preload="none" title="" style="aspect-ratio:auto 1920/1080"></video>
   </div>
   <div class="brand-finale__scrim" aria-hidden="true"></div>
   <div class="container brand-finale__content reveal">
@@ -1928,6 +1929,7 @@
   })();
 </script>
 <script defer src="js/custom-cursor.js"></script>
+<script defer src="js/password-feedback.js"></script>
 <script defer src="template.js"></script>
 <script defer src="js/portfolio-access-links.js"></script>
 </body>

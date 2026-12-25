@@ -432,7 +432,10 @@ function updateColorBadge() {
       if (colors[i]) dot.style.background = colors[i];
     });
     const nameEl = btn.querySelector(".color-name");
-    if (nameEl) nameEl.textContent = name;
+    if (nameEl) {
+      if (window.LabelMorph) window.LabelMorph.set(nameEl, name);
+      else nameEl.textContent = name;
+    }
     btn.setAttribute("aria-label", `Luminescence: ${name}. Click to cycle palettes.`);
   });
 }

@@ -47,6 +47,7 @@
     <!-- Fonts (match Portfolio: Inter) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <script src="js/media-skeletons.js"></script>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap">
     <link rel="stylesheet" href="css/shell.css">
     <link rel="stylesheet" href="css/hl.css">
@@ -84,9 +85,9 @@
       .embed{ position:relative; width:100%; aspect-ratio:16/9; border-radius:1rem; overflow:hidden; border:1px solid #e7e7e7; }
       .embed iframe{ position:absolute; inset:0; width:100%; height:100%; border:0; }
 
-      [data-reveal]{ opacity:0; transform:translateY(22px); transition:opacity .6s ease, transform .6s ease; }
-      [data-reveal].is-in{ opacity:1; transform:none; }
-      @media (prefers-reduced-motion: reduce){ [data-reveal]{ opacity:1; transform:none; transition:none; } html{ scroll-behavior:auto; } }
+      .reveal-on [data-reveal]{ opacity:0; transform:translateY(22px); transition:opacity .6s ease, transform .6s ease; }
+      .reveal-on [data-reveal].is-in{ opacity:1; transform:none; }
+      @media (prefers-reduced-motion: reduce){ .reveal-on [data-reveal]{ opacity:1; transform:none; transition:none; } html{ scroll-behavior:auto; } }
 
       #lightbox{ position:fixed; inset:0; z-index:2000; display:none; align-items:center; justify-content:center; background:rgb(255 255 255 / 85%); padding:5vw; }
       #lightbox.open{ display:flex; }
@@ -145,7 +146,7 @@
     </div>
 
     <figure class="mt-12 md:mt-16" data-reveal>
-      <img loading="lazy" decoding="async" src="assets/instalively/video_player.gif" alt="InstaLively video player" data-lightbox class="w-full rounded-2xl border border-line shadow-xl shadow-ink/5">
+      <img loading="lazy" decoding="async" src="assets/instalively/video_player.gif" alt="InstaLively video player" data-lightbox class="w-full rounded-2xl border border-line shadow-xl shadow-ink/5" style="aspect-ratio:auto 700/394">
       <figcaption class="mt-4 text-sm text-mute">InstaLively — go live in a single tap, straight to your YouTube channel.</figcaption>
     </figure>
   </section>
@@ -176,7 +177,7 @@
       </div>
 
       <figure class="mt-12" data-reveal>
-        <img loading="lazy" decoding="async" src="assets/instalively/instalively_cover.png" alt="InstaLively app cover" data-lightbox class="w-full rounded-2xl border border-line">
+        <img loading="lazy" decoding="async" src="assets/instalively/instalively_cover.png" alt="InstaLively app cover" data-lightbox class="w-full rounded-2xl border border-line" style="aspect-ratio:auto 700/316">
         <figcaption class="mt-4 text-sm text-mute">The live video player — optimised for low-bandwidth playback.</figcaption>
       </figure>
     </div>
@@ -232,7 +233,7 @@
 
       <div class="mt-12 grid lg:grid-cols-[1.4fr_1fr] gap-8 items-center" data-reveal>
         <figure>
-          <img loading="lazy" decoding="async" src="assets/instalively/wireframes_collage.jpg" alt="Wireframes collage" data-lightbox class="w-full rounded-2xl border border-line">
+          <img loading="lazy" decoding="async" src="assets/instalively/wireframes_collage.jpg" alt="Wireframes collage" data-lightbox class="w-full rounded-2xl border border-line" style="aspect-ratio:auto 1024/768">
         </figure>
         <blockquote>
           <p class="text-2xl md:text-3xl font-semibold tracking-tight leading-snug mb-4">“The whiteboard was the favourite tool of the moment.”</p>
@@ -254,7 +255,7 @@
       </p>
 
       <figure class="mb-16" data-reveal>
-        <img loading="lazy" decoding="async" src="assets/instalively/Instalive-Meerkat-Periscope.png" alt="InstaLively positioned against Meerkat and Periscope" data-lightbox class="w-full rounded-2xl border border-line">
+        <img loading="lazy" decoding="async" src="assets/instalively/Instalive-Meerkat-Periscope.png" alt="InstaLively positioned against Meerkat and Periscope" data-lightbox class="w-full rounded-2xl border border-line" style="aspect-ratio:auto 800/600">
         <figcaption class="mt-4 text-sm text-mute">Positioning InstaLively against Meerkat and Periscope.</figcaption>
       </figure>
 
@@ -271,7 +272,7 @@
         </div>
       </div>
       <figure class="mb-16" data-reveal>
-        <img loading="lazy" decoding="async" src="assets/instalively/diy.png" alt="DIY and Hire-a-Videographer livestreaming modes" data-lightbox class="w-full rounded-2xl border border-line">
+        <img loading="lazy" decoding="async" src="assets/instalively/diy.png" alt="DIY and Hire-a-Videographer livestreaming modes" data-lightbox class="w-full rounded-2xl border border-line" style="aspect-ratio:auto 3600/2080">
         <figcaption class="mt-4 text-sm text-mute">Livestreaming modes — a web &amp; desktop solution.</figcaption>
       </figure>
 
@@ -282,10 +283,10 @@
       <div data-carousel data-reveal data-fm-widget="instalively-b2c" data-fm-kind="carousel">
         <div class="overflow-hidden rounded-2xl ring-1 ring-line">
           <div class="carousel-track" data-carousel-track>
-            <figure><div class="aspect-video flex items-center justify-center bg-elev overflow-hidden"><img src="images/dribble_optimized.gif" alt="Onboarding prototype" data-lightbox class="w-full h-full object-cover"></div><figcaption class="p-4 text-sm text-mute">Prototype of the onboarding experience.</figcaption></figure>
-            <figure><div class="aspect-video flex items-center justify-center bg-elev p-4"><img src="assets/instalively/insta_home.png" alt="Home screen — content discovery" data-lightbox class="max-w-full max-h-full object-contain rounded-lg"></div><figcaption class="p-4 text-sm text-mute">Home screen — content discovery.</figcaption></figure>
-            <figure><div class="aspect-video flex items-center justify-center bg-elev p-4"><img src="assets/instalively/insta_filter.png" alt="Customise stream" data-lightbox class="max-w-full max-h-full object-contain rounded-lg"></div><figcaption class="p-4 text-sm text-mute">Customise your stream.</figcaption></figure>
-            <figure><div class="aspect-video flex items-center justify-center bg-elev p-4"><img src="assets/instalively/insta_go_live.png" alt="Going live from mobile" data-lightbox class="max-w-full max-h-full object-contain rounded-lg"></div><figcaption class="p-4 text-sm text-mute">Going live from mobile &amp; viewing on web.</figcaption></figure>
+            <figure><div class="aspect-video flex items-center justify-center bg-elev overflow-hidden"><img src="images/dribble_optimized.gif" alt="Onboarding prototype" data-lightbox class="w-full h-full object-cover" style="aspect-ratio:auto 400/300"></div><figcaption class="p-4 text-sm text-mute">Prototype of the onboarding experience.</figcaption></figure>
+            <figure><div class="aspect-video flex items-center justify-center bg-elev p-4"><img src="assets/instalively/insta_home.png" alt="Home screen — content discovery" data-lightbox class="max-w-full max-h-full object-contain rounded-lg" style="aspect-ratio:auto 2396/1669"></div><figcaption class="p-4 text-sm text-mute">Home screen — content discovery.</figcaption></figure>
+            <figure><div class="aspect-video flex items-center justify-center bg-elev p-4"><img src="assets/instalively/insta_filter.png" alt="Customise stream" data-lightbox class="max-w-full max-h-full object-contain rounded-lg" style="aspect-ratio:auto 2647/1642"></div><figcaption class="p-4 text-sm text-mute">Customise your stream.</figcaption></figure>
+            <figure><div class="aspect-video flex items-center justify-center bg-elev p-4"><img src="assets/instalively/insta_go_live.png" alt="Going live from mobile" data-lightbox class="max-w-full max-h-full object-contain rounded-lg" style="aspect-ratio:auto 1588/2216"></div><figcaption class="p-4 text-sm text-mute">Going live from mobile &amp; viewing on web.</figcaption></figure>
           </div>
         </div>
         <div class="mt-4 flex items-center justify-between">
@@ -316,7 +317,7 @@
         <p class="text-lg text-mute max-w-[70ch]">
           Over 1M minutes were broadcast by 25K+ users globally, including 100+ influencers getting over 10K views per stream. In February 2017, InstaLively was acquired by India's leading messaging app, <strong class="text-ink font-semibold">Hike Messenger</strong>.
         </p>
-        <img loading="lazy" decoding="async" src="assets/instalively/logo_gif_xxhdpi.gif" alt="InstaLively logo animation" class="w-40 md:w-52 shrink-0">
+        <img loading="lazy" decoding="async" src="assets/instalively/logo_gif_xxhdpi.gif" alt="InstaLively logo animation" class="w-40 md:w-52 shrink-0" style="aspect-ratio:auto 1080/922">
       </div>
 
       <!-- Video walkthrough -->

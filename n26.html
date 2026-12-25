@@ -30,6 +30,7 @@
     <link rel="preload" as="image" href="assets/n26/overview.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <script src="js/media-skeletons.js"></script>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap">
     <link rel="stylesheet" href="css/shell.css">
     <link rel="stylesheet" href="css/custom-cursor.css">
@@ -68,7 +69,7 @@
         <div class="pw-preview__slide">
           <picture>
             <source type="image/webp" data-srcset="images/previews/N2603.webp">
-            <img data-preview-img data-src="images/previews/N2603.jpg" alt="" width="640" height="360" decoding="async" draggable="false">
+            <img data-preview-img data-src="images/previews/N2603.jpg" alt="" width="640" height="360" decoding="async" draggable="false" style="aspect-ratio:auto 640/356">
           </picture>
         </div>
       </div>
@@ -76,7 +77,7 @@
     <p class="pw-eyebrow">🔒 Protected case study</p>
     <h2 class="pw-title" id="n26GateTitle">Enter password to view</h2>
     <p class="pw-desc">This N26 case study is password-protected. Enter the password to continue.</p>
-    <form id="n26GateForm" novalidate>
+    <form id="n26GateForm" class="pw-form" novalidate>
       <input type="password" id="n26GateInput" class="pw-input" placeholder="Password" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Password">
       <p class="pw-error" id="n26GateError" role="alert" hidden>Incorrect password. Please try again.</p>
       <div class="pw-actions">
@@ -142,7 +143,7 @@
         </ul>
       </div>
       <figure class="n26-figure-plain n26-role-figure reveal">
-        <img src="assets/n26/illust-1.png" alt="Illustration of a cross-functional team building a brick house together" loading="lazy" decoding="async">
+        <img src="assets/n26/illust-1.png" alt="Illustration of a cross-functional team building a brick house together" loading="lazy" decoding="async" style="aspect-ratio:auto 617/463">
       </figure>
     </div>
     <hr class="rule rule--thick" aria-hidden="true">
@@ -177,7 +178,7 @@
       </div>
       <div class="n26-case-intro__media reveal">
         <div class="phone-mock phone-mock--cover">
-          <video loop muted playsinline preload="metadata" data-autoplay-inview aria-hidden="true" tabindex="-1">
+          <video loop muted playsinline preload="metadata" data-autoplay-inview aria-hidden="true" tabindex="-1" style="aspect-ratio:auto 712/1462">
             <source src="assets/n26/final.mov" type="video/mp4">
           </video>
         </div>
@@ -199,7 +200,7 @@
           <p class="beat__text">Spaces now supports up to 10 IBANs across personal &amp; shared Spaces, with Virtual (and potentially Physical) cards in development — plus plans for Crypto, Overdraft and Instalments. Activity from all these spending Spaces needs a unified view on the Home feed.</p>
         </div>
         <figure class="n26-figure-plain n26-figure-plain--contain reveal">
-          <img src="assets/n26/n26-problem.png" alt="N26 Home feed with a transfer flagged as failed for insufficient funds, beside a customer asking why a transfer from a savings space isn't visible on the home feed" data-lightbox loading="lazy" decoding="async">
+          <img src="assets/n26/n26-problem.png" alt="N26 Home feed with a transfer flagged as failed for insufficient funds, beside a customer asking why a transfer from a savings space isn't visible on the home feed" data-lightbox loading="lazy" decoding="async" style="aspect-ratio:auto 850/1071">
         </figure>
       </div>
     </article>
@@ -221,7 +222,7 @@
           </ul>
         </div>
         <figure class="n26-figure-plain n26-figure-plain--contain reveal">
-          <img src="assets/n26/effort-impact-matric.png" alt="Effort–Impact matrix mapping ideas across Quick-wins, Big bets, Maybe and Time-sink quadrants" data-lightbox loading="lazy" decoding="async">
+          <img src="assets/n26/effort-impact-matric.png" alt="Effort–Impact matrix mapping ideas across Quick-wins, Big bets, Maybe and Time-sink quadrants" data-lightbox loading="lazy" decoding="async" style="aspect-ratio:auto 1103/790">
           <figcaption class="n26-figure-caption">Effort–Impact matrix we used to prioritise ideas and land on the bet.</figcaption>
         </figure>
       </div>
@@ -264,7 +265,7 @@
           </div>
         </div>
         <figure class="n26-figure-plain n26-figure-plain--contain reveal">
-          <img src="assets/n26/internview.png" alt="Moderated customer interviews mapping how users think about transactions across their accounts" data-lightbox loading="lazy" decoding="async">
+          <img src="assets/n26/internview.png" alt="Moderated customer interviews mapping how users think about transactions across their accounts" data-lightbox loading="lazy" decoding="async" style="aspect-ratio:auto 1026/908">
           <figcaption class="n26-figure-caption">Six moderated interviews to map the mental model: what they pay for → which account → where they expect to see it.</figcaption>
         </figure>
       </div>
@@ -290,7 +291,7 @@
           <p class="beat__text">Agenda included reviewing existing research, assessing competitive solutions, and a sketching session with "How Might We" prompts to generate divergent concepts.</p>
         </div>
         <figure class="n26-figure-plain n26-figure-plain--contain n26-figure-plain--board reveal">
-          <img src="assets/n26/slide11-visible.png" alt="Cross-functional workshop board — use cases, considerations, competitor benchmark, brainstorming and next steps" data-lightbox loading="lazy" decoding="async">
+          <img src="assets/n26/slide11-visible.png" alt="Cross-functional workshop board — use cases, considerations, competitor benchmark, brainstorming and next steps" data-lightbox loading="lazy" decoding="async" style="aspect-ratio:auto 1547/810">
         </figure>
       </div>
     </article>
@@ -302,7 +303,7 @@
         <article class="n26-hypo-card">
           <div class="n26-hypo-card__media">
             <div class="phone-mock">
-              <video muted playsinline loop preload="metadata" data-autoplay-inview aria-label="Concept A — All Accounts view prototype recording">
+              <video muted playsinline loop preload="metadata" data-autoplay-inview aria-label="Concept A — All Accounts view prototype recording" style="aspect-ratio:auto 724/1560">
                 <source src="assets/n26/hyp1.mov" type="video/mp4">
               </video>
             </div>
@@ -317,7 +318,7 @@
         <article class="n26-hypo-card">
           <div class="n26-hypo-card__media">
             <div class="phone-mock">
-              <video muted playsinline loop preload="metadata" data-autoplay-inview aria-label="Concept B — Multi-select Accounts prototype recording">
+              <video muted playsinline loop preload="metadata" data-autoplay-inview aria-label="Concept B — Multi-select Accounts prototype recording" style="aspect-ratio:auto 724/1560">
                 <source src="assets/n26/hyp2.mov" type="video/mp4">
               </video>
             </div>
@@ -332,7 +333,7 @@
         <article class="n26-hypo-card">
           <div class="n26-hypo-card__media">
             <div class="phone-mock">
-              <video muted playsinline loop preload="metadata" data-autoplay-inview aria-label="Concept C — Switch between accounts prototype recording">
+              <video muted playsinline loop preload="metadata" data-autoplay-inview aria-label="Concept C — Switch between accounts prototype recording" style="aspect-ratio:auto 724/1560">
                 <source src="assets/n26/hyp3.mov" type="video/mp4">
               </video>
             </div>
@@ -375,10 +376,10 @@
       </div>
       <div class="n26-photo-strip reveal">
         <figure class="n26-photo-strip__item">
-          <img src="assets/n26/usa-1.png" alt="Moderated remote usability session testing a concept prototype over video call" data-lightbox loading="lazy" decoding="async">
+          <img src="assets/n26/usa-1.png" alt="Moderated remote usability session testing a concept prototype over video call" data-lightbox loading="lazy" decoding="async" style="aspect-ratio:auto 842/426">
         </figure>
         <figure class="n26-photo-strip__item">
-          <img src="assets/n26/usa-2.png" alt="Moderated remote usability session testing a concept prototype over video call" data-lightbox loading="lazy" decoding="async">
+          <img src="assets/n26/usa-2.png" alt="Moderated remote usability session testing a concept prototype over video call" data-lightbox loading="lazy" decoding="async" style="aspect-ratio:auto 524/247">
         </figure>
       </div>
       <p class="n26-photo-strip__caption">8 moderated remote usability sessions run over video call.</p>
@@ -392,7 +393,7 @@
           <p class="beat__text">Participants included Engagement-team designers, Lead designers from different segments, PMs, Engineering, and the Head of Product.</p>
         </div>
         <figure class="n26-figure-plain n26-figure-plain--contain n26-figure-plain--board reveal">
-          <img src="assets/n26/slide14-visible.png" alt="Design-review board — Visual Design Exploration of tab designs, feed designs and UX writing" data-lightbox loading="lazy" decoding="async">
+          <img src="assets/n26/slide14-visible.png" alt="Design-review board — Visual Design Exploration of tab designs, feed designs and UX writing" data-lightbox loading="lazy" decoding="async" style="aspect-ratio:auto 1547/810">
         </figure>
       </div>
     </article>
@@ -424,7 +425,7 @@
       <div class="n26-launch-phones reveal-stagger">
         <figure class="n26-launch-phone">
           <div class="phone-mock">
-            <video muted playsinline loop preload="metadata" data-autoplay-inview aria-label="Final Concept C build — Home and All activity feed recording">
+            <video muted playsinline loop preload="metadata" data-autoplay-inview aria-label="Final Concept C build — Home and All activity feed recording" style="aspect-ratio:auto 712/1462">
               <source src="assets/n26/final.mov" type="video/mp4">
             </video>
           </div>
@@ -433,7 +434,7 @@
         </figure>
         <figure class="n26-launch-phone">
           <div class="phone-mock">
-            <img src="assets/n26/next-steps.png" alt="In-app survey asking which transactions to filter from the all-activity feed" data-lightbox loading="lazy" decoding="async">
+            <img src="assets/n26/next-steps.png" alt="In-app survey asking which transactions to filter from the all-activity feed" data-lightbox loading="lazy" decoding="async" style="aspect-ratio:auto 530/1121">
           </div>
           <figcaption class="n26-launch-phone__caption">In-app survey feeding the v1 refinements</figcaption>
         </figure>
@@ -462,11 +463,11 @@
         </div>
         <div class="n26-dual-screens">
           <figure class="n26-dual-screens__item n26-figure-plain">
-            <img src="assets/n26/moneybeam-receiver.png" alt="MoneyBeam receiver screen — Myles sent thanks" data-lightbox loading="lazy" decoding="async">
+            <img src="assets/n26/moneybeam-receiver.png" alt="MoneyBeam receiver screen — Myles sent thanks" data-lightbox loading="lazy" decoding="async" style="aspect-ratio:auto 752/742">
             <figcaption class="n26-figure-caption">Receiver side</figcaption>
           </figure>
           <figure class="n26-dual-screens__item n26-figure-plain">
-            <img src="assets/n26/moneybeam-sender.png" alt="MoneyBeam sender screen — Send thanks action" data-lightbox loading="lazy" decoding="async">
+            <img src="assets/n26/moneybeam-sender.png" alt="MoneyBeam sender screen — Send thanks action" data-lightbox loading="lazy" decoding="async" style="aspect-ratio:auto 728/742">
             <figcaption class="n26-figure-caption">Sender side</figcaption>
           </figure>
         </div>
@@ -486,7 +487,7 @@
           </ul>
         </div>
         <figure class="n26-figure-plain n26-figure-plain--contain reveal">
-          <img src="assets/n26/feed-crypto.png" alt="N26 Home feed surfacing Bitcoin activity alongside a crypto transaction detail screen" data-lightbox loading="lazy" decoding="async">
+          <img src="assets/n26/feed-crypto.png" alt="N26 Home feed surfacing Bitcoin activity alongside a crypto transaction detail screen" data-lightbox loading="lazy" decoding="async" style="aspect-ratio:auto 1054/1256">
         </figure>
       </div>
     </article>
@@ -504,7 +505,7 @@
           </div>
         </div>
         <figure class="n26-figure-plain n26-figure-plain--contain reveal">
-          <img src="assets/n26/search.png" alt="Search filters and suggestions across the N26 desktop WebApp and mobile app" data-lightbox loading="lazy" decoding="async">
+          <img src="assets/n26/search.png" alt="Search filters and suggestions across the N26 desktop WebApp and mobile app" data-lightbox loading="lazy" decoding="async" style="aspect-ratio:auto 1265/1149">
         </figure>
       </div>
     </article>
@@ -564,6 +565,7 @@
   })();
 </script>
 <script defer src="js/custom-cursor.js"></script>
+<script defer src="js/password-feedback.js"></script>
 <script defer src="js/portfolio-access-links.js"></script>
 </body>
 </html>
