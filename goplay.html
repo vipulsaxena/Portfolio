@@ -47,6 +47,7 @@
     <!-- Fonts (match Portfolio: Inter) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <script src="js/media-skeletons.js"></script>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap">
     <link rel="stylesheet" href="css/shell.css">
     <link rel="stylesheet" href="css/hl.css">
@@ -84,9 +85,9 @@
       .marquee-track{ display:inline-flex; gap:1rem; white-space:nowrap; animation:marquee 34s linear infinite; }
       @keyframes marquee{ from{transform:translateX(0)} to{transform:translateX(-50%)} }
 
-      [data-reveal]{ opacity:0; transform:translateY(22px); transition:opacity .6s ease, transform .6s ease; }
-      [data-reveal].is-in{ opacity:1; transform:none; }
-      @media (prefers-reduced-motion: reduce){ [data-reveal]{ opacity:1; transform:none; transition:none; } .marquee-track{ animation:none; } html{ scroll-behavior:auto; } }
+      .reveal-on [data-reveal]{ opacity:0; transform:translateY(22px); transition:opacity .6s ease, transform .6s ease; }
+      .reveal-on [data-reveal].is-in{ opacity:1; transform:none; }
+      @media (prefers-reduced-motion: reduce){ .reveal-on [data-reveal]{ opacity:1; transform:none; transition:none; } .marquee-track{ animation:none; } html{ scroll-behavior:auto; } }
 
       /* Redesigned experience — TV/web: full-width horizontal scroll; height matches mobile */
       [data-fm-widget="goplay-surface"]{
@@ -208,7 +209,7 @@
     </div>
 
     <figure class="mt-12 md:mt-16" data-reveal>
-      <img loading="lazy" decoding="async" src="assets/goplay/goplay_cover.png" alt="GoPlay app hero cover" data-lightbox class="w-full rounded-2xl border border-line shadow-xl shadow-ink/5">
+      <img loading="lazy" decoding="async" src="assets/goplay/goplay_cover.png" alt="GoPlay app hero cover" data-lightbox class="w-full rounded-2xl border border-line shadow-xl shadow-ink/5" style="aspect-ratio:auto 700/316">
       <figcaption class="mt-4 text-sm text-mute">GoPlay — exclusive Indonesian movies and series, across every screen.</figcaption>
     </figure>
 
@@ -246,13 +247,13 @@
       <!-- Mobile app preview -->
       <div class="mt-14 grid sm:grid-cols-2 gap-6" data-reveal>
         <figure>
-          <video class="w-full rounded-2xl border border-line bg-black" autoplay muted loop playsinline controls>
+          <video class="w-full rounded-2xl border border-line bg-black" autoplay muted loop playsinline controls style="aspect-ratio:auto 978/1788">
             <source src="assets/goplay/tabs.mp4" type="video/mp4">
           </video>
           <figcaption class="mt-3 text-sm text-mute">Browsing across tabs on the mobile app.</figcaption>
         </figure>
         <figure>
-          <video class="w-full rounded-2xl border border-line bg-black" autoplay muted loop playsinline controls>
+          <video class="w-full rounded-2xl border border-line bg-black" autoplay muted loop playsinline controls style="aspect-ratio:auto 608/1080">
             <source src="assets/goplay/details_page.mp4" type="video/mp4">
           </video>
           <figcaption class="mt-3 text-sm text-mute">The redesigned content details experience.</figcaption>
@@ -317,7 +318,7 @@
           </div>
         </article>
         <figure data-reveal>
-          <img loading="lazy" decoding="async" src="assets/goplay/goplay_persona.png" alt="GoPlay proto persona — Bayu" data-lightbox class="w-full rounded-2xl border border-line">
+          <img loading="lazy" decoding="async" src="assets/goplay/goplay_persona.png" alt="GoPlay proto persona — Bayu" data-lightbox class="w-full rounded-2xl border border-line" style="aspect-ratio:auto 548/363">
           <figcaption class="mt-3 text-sm text-mute">The proto-persona that anchored our decisions.</figcaption>
         </figure>
       </div>
@@ -366,7 +367,7 @@
       </ol>
 
       <figure class="mt-14" data-reveal>
-        <img loading="lazy" decoding="async" src="assets/goplay/goplay_design_process.png" alt="GoPlay design process" data-lightbox class="w-full rounded-2xl border border-line">
+        <img loading="lazy" decoding="async" src="assets/goplay/goplay_design_process.png" alt="GoPlay design process" data-lightbox class="w-full rounded-2xl border border-line" style="aspect-ratio:auto 3434/976">
         <figcaption class="mt-3 text-sm text-mute">The design process we ran at GoPlay.</figcaption>
       </figure>
 
@@ -376,11 +377,11 @@
 
       <div class="grid md:grid-cols-2 gap-6 mb-10" data-reveal>
         <figure>
-          <img loading="lazy" decoding="async" src="assets/goplay/goplay_flow.png" alt="High-level flow diagram" data-lightbox class="w-full rounded-2xl border border-line">
+          <img loading="lazy" decoding="async" src="assets/goplay/goplay_flow.png" alt="High-level flow diagram" data-lightbox class="w-full rounded-2xl border border-line" style="aspect-ratio:auto 2064/976">
           <figcaption class="mt-3 text-sm text-mute">High-level flow diagram.</figcaption>
         </figure>
         <figure>
-          <img loading="lazy" decoding="async" src="assets/goplay/goplay_flow_1.png" alt="High-level flow diagram, continued" data-lightbox class="w-full rounded-2xl border border-line">
+          <img loading="lazy" decoding="async" src="assets/goplay/goplay_flow_1.png" alt="High-level flow diagram, continued" data-lightbox class="w-full rounded-2xl border border-line" style="aspect-ratio:auto 1819/567">
           <figcaption class="mt-3 text-sm text-mute">SVOD, AVOD and TVOD models — shipped by v1.</figcaption>
         </figure>
       </div>
@@ -389,11 +390,11 @@
       <div data-carousel data-reveal data-fm-widget="goplay-dls" data-fm-kind="carousel">
         <div class="overflow-hidden rounded-2xl ring-1 ring-line">
           <div class="carousel-track" data-carousel-track>
-            <figure><div class="aspect-video flex items-center justify-center bg-elev"><img src="assets/goplay/gp_6.png" alt="Dark-mode design language system" data-lightbox class="max-w-full max-h-full object-contain"></div><figcaption class="p-4 text-sm text-mute">Theming the light DLS into a hot-pink dark mode.</figcaption></figure>
-            <figure><div class="aspect-video flex items-center justify-center bg-elev"><img src="assets/goplay/gp_5.png" alt="Component theming" data-lightbox class="max-w-full max-h-full object-contain"></div><figcaption class="p-4 text-sm text-mute">Typography made compatible with the dark theme.</figcaption></figure>
-            <figure><div class="aspect-video flex items-center justify-center bg-elev"><img src="assets/goplay/gp_7.png" alt="Essential components in dark mode" data-lightbox class="max-w-full max-h-full object-contain"></div><figcaption class="p-4 text-sm text-mute">Essential components converted for mobile and web.</figcaption></figure>
-            <figure><div class="aspect-video flex items-center justify-center bg-elev"><img src="assets/goplay/gp_9.png" alt="Dark-mode component set" data-lightbox class="max-w-full max-h-full object-contain"></div><figcaption class="p-4 text-sm text-mute">A cohesive, scalable component set.</figcaption></figure>
-            <figure><div class="aspect-video flex items-center justify-center bg-elev"><img src="assets/goplay/gp_8.png" alt="GoPlay themed UI" data-lightbox class="max-w-full max-h-full object-contain"></div><figcaption class="p-4 text-sm text-mute">GoPlay's identity, systematised.</figcaption></figure>
+            <figure><div class="aspect-video flex items-center justify-center bg-elev"><img src="assets/goplay/gp_6.png" alt="Dark-mode design language system" data-lightbox class="max-w-full max-h-full object-contain" style="aspect-ratio:auto 956/462"></div><figcaption class="p-4 text-sm text-mute">Theming the light DLS into a hot-pink dark mode.</figcaption></figure>
+            <figure><div class="aspect-video flex items-center justify-center bg-elev"><img src="assets/goplay/gp_5.png" alt="Component theming" data-lightbox class="max-w-full max-h-full object-contain" style="aspect-ratio:auto 985/480"></div><figcaption class="p-4 text-sm text-mute">Typography made compatible with the dark theme.</figcaption></figure>
+            <figure><div class="aspect-video flex items-center justify-center bg-elev"><img src="assets/goplay/gp_7.png" alt="Essential components in dark mode" data-lightbox class="max-w-full max-h-full object-contain" style="aspect-ratio:auto 985/480"></div><figcaption class="p-4 text-sm text-mute">Essential components converted for mobile and web.</figcaption></figure>
+            <figure><div class="aspect-video flex items-center justify-center bg-elev"><img src="assets/goplay/gp_9.png" alt="Dark-mode component set" data-lightbox class="max-w-full max-h-full object-contain" style="aspect-ratio:auto 956/462"></div><figcaption class="p-4 text-sm text-mute">A cohesive, scalable component set.</figcaption></figure>
+            <figure><div class="aspect-video flex items-center justify-center bg-elev"><img src="assets/goplay/gp_8.png" alt="GoPlay themed UI" data-lightbox class="max-w-full max-h-full object-contain" style="aspect-ratio:auto 985/480"></div><figcaption class="p-4 text-sm text-mute">GoPlay's identity, systematised.</figcaption></figure>
           </div>
         </div>
         <div class="mt-4 flex items-center justify-between">
@@ -417,9 +418,9 @@
       </div>
 
       <div class="grid md:grid-cols-3 gap-6" data-reveal>
-        <figure><img loading="lazy" decoding="async" src="assets/goplay/goplay_comp_1.png" alt="UX competitive analysis" data-lightbox class="w-full rounded-2xl border border-line"></figure>
-        <figure><img loading="lazy" decoding="async" src="assets/goplay/goplay_comp_2.png" alt="UX competitive analysis" data-lightbox class="w-full rounded-2xl border border-line"></figure>
-        <figure><img loading="lazy" decoding="async" src="assets/goplay/goplay_comp_3.png" alt="UX competitive analysis" data-lightbox class="w-full rounded-2xl border border-line"></figure>
+        <figure><img loading="lazy" decoding="async" src="assets/goplay/goplay_comp_1.png" alt="UX competitive analysis" data-lightbox class="w-full rounded-2xl border border-line" style="aspect-ratio:auto 1034/559"></figure>
+        <figure><img loading="lazy" decoding="async" src="assets/goplay/goplay_comp_2.png" alt="UX competitive analysis" data-lightbox class="w-full rounded-2xl border border-line" style="aspect-ratio:auto 937/585"></figure>
+        <figure><img loading="lazy" decoding="async" src="assets/goplay/goplay_comp_3.png" alt="UX competitive analysis" data-lightbox class="w-full rounded-2xl border border-line" style="aspect-ratio:auto 972/570"></figure>
       </div>
       <p class="mt-4 text-sm text-mute" data-reveal>UX analysis across competing streaming services.</p>
 
@@ -427,9 +428,9 @@
       <h3 class="mt-20 mb-4 text-xl md:text-2xl font-bold tracking-tight" data-reveal>Turning insight into bets</h3>
       <p class="text-lg text-mute max-w-[70ch] mb-8" data-reveal>With the research in hand, I applied design-thinking to identify multiple “How might we…” statements and ran them through a prioritisation framework — desirability, feasibility and profitability — to decide where to invest.</p>
       <div class="grid md:grid-cols-3 gap-6" data-reveal>
-        <figure><img loading="lazy" decoding="async" src="assets/goplay/goplay_prio.png" alt="Prioritisation" data-lightbox class="w-full rounded-2xl border border-line"><figcaption class="mt-3 text-sm text-mute">Prioritisation framework.</figcaption></figure>
-        <figure><img loading="lazy" decoding="async" src="assets/goplay/goplay_hmw.png" alt="User job stories" data-lightbox class="w-full rounded-2xl border border-line"><figcaption class="mt-3 text-sm text-mute">User job stories.</figcaption></figure>
-        <figure><img loading="lazy" decoding="async" src="assets/goplay/goplay_prio_2.png" alt="Most desirable, feasible, profitable" data-lightbox class="w-full rounded-2xl border border-line"><figcaption class="mt-3 text-sm text-mute">Most desirable? Feasible? Profitable?</figcaption></figure>
+        <figure><img loading="lazy" decoding="async" src="assets/goplay/goplay_prio.png" alt="Prioritisation" data-lightbox class="w-full rounded-2xl border border-line" style="aspect-ratio:auto 828/256"><figcaption class="mt-3 text-sm text-mute">Prioritisation framework.</figcaption></figure>
+        <figure><img loading="lazy" decoding="async" src="assets/goplay/goplay_hmw.png" alt="User job stories" data-lightbox class="w-full rounded-2xl border border-line" style="aspect-ratio:auto 1187/632"><figcaption class="mt-3 text-sm text-mute">User job stories.</figcaption></figure>
+        <figure><img loading="lazy" decoding="async" src="assets/goplay/goplay_prio_2.png" alt="Most desirable, feasible, profitable" data-lightbox class="w-full rounded-2xl border border-line" style="aspect-ratio:auto 1081/559"><figcaption class="mt-3 text-sm text-mute">Most desirable? Feasible? Profitable?</figcaption></figure>
       </div>
 
       <!-- Experiments -->
@@ -438,7 +439,7 @@
 
       <div class="grid md:grid-cols-3 gap-6 mb-12" data-reveal>
         <article class="rounded-2xl border border-line bg-card shadow-sm overflow-hidden">
-          <div class="aspect-video flex items-center justify-center bg-elev border-b border-line"><img src="assets/goplay/goplay_idn_1.png" alt="Continue-watching experiment" class="max-w-full max-h-full object-contain"></div>
+          <div class="aspect-video flex items-center justify-center bg-elev border-b border-line"><img src="assets/goplay/goplay_idn_1.png" alt="Continue-watching experiment" class="max-w-full max-h-full object-contain" style="aspect-ratio:auto 100/100"></div>
           <div class="p-8">
             <div class="inline-block bg-accent text-accink text-lg font-extrabold px-2.5 py-0.5 rounded mb-4">01</div>
             <h4 class="text-xl font-bold mb-2">Usability test — Continue Watching</h4>
@@ -447,7 +448,7 @@
           </div>
         </article>
         <article class="rounded-2xl border border-line bg-card shadow-sm overflow-hidden">
-          <div class="aspect-video flex items-center justify-center bg-elev border-b border-line"><img src="assets/goplay/goplay_idn_2.png" alt="Card-sort experiment" class="max-w-full max-h-full object-contain"></div>
+          <div class="aspect-video flex items-center justify-center bg-elev border-b border-line"><img src="assets/goplay/goplay_idn_2.png" alt="Card-sort experiment" class="max-w-full max-h-full object-contain" style="aspect-ratio:auto 100/100"></div>
           <div class="p-8">
             <div class="inline-block bg-accent text-accink text-lg font-extrabold px-2.5 py-0.5 rounded mb-4">02</div>
             <h4 class="text-xl font-bold mb-2">Card sort — Details page &amp; trailers</h4>
@@ -456,7 +457,7 @@
           </div>
         </article>
         <article class="rounded-2xl border border-line bg-card shadow-sm overflow-hidden">
-          <div class="aspect-video flex items-center justify-center bg-elev border-b border-line"><img src="assets/goplay/goplay_idn_3.png" alt="A/B test experiment" class="max-w-full max-h-full object-contain"></div>
+          <div class="aspect-video flex items-center justify-center bg-elev border-b border-line"><img src="assets/goplay/goplay_idn_3.png" alt="A/B test experiment" class="max-w-full max-h-full object-contain" style="aspect-ratio:auto 100/100"></div>
           <div class="p-8">
             <div class="inline-block bg-accent text-accink text-lg font-extrabold px-2.5 py-0.5 rounded mb-4">03</div>
             <h4 class="text-xl font-bold mb-2">A/B test — Personalised home</h4>
@@ -469,7 +470,7 @@
       <!-- Experiment outcomes — zig-zag -->
       <div class="mt-20 space-y-16">
         <div class="grid md:grid-cols-2 gap-8 md:gap-14 items-center" data-reveal>
-          <img src="assets/goplay/goplay_ss2.png" alt="Redesigned Continue Watching rail" data-lightbox class="w-full block img-plain">
+          <img src="assets/goplay/goplay_ss2.png" alt="Redesigned Continue Watching rail" data-lightbox class="w-full block img-plain" style="aspect-ratio:auto 1199/330">
           <div>
             <p class="text-mute text-xs font-bold uppercase tracking-[0.16em] mb-3">Continue Watching</p>
             <h3 class="text-2xl md:text-3xl font-extrabold tracking-tight mb-4">Play and details, finally separate</h3>
@@ -478,7 +479,7 @@
           </div>
         </div>
         <div class="grid md:grid-cols-2 gap-8 md:gap-14 items-center" data-reveal>
-          <img src="assets/goplay/goplay_ss5.png" alt="Details page information architecture" data-lightbox class="md:order-2 w-full rounded-2xl border border-line">
+          <img src="assets/goplay/goplay_ss5.png" alt="Details page information architecture" data-lightbox class="md:order-2 w-full rounded-2xl border border-line" style="aspect-ratio:auto 1144/387">
           <div class="md:order-1">
             <p class="text-mute text-xs font-bold uppercase tracking-[0.16em] mb-3">Details page &amp; trailers</p>
             <h3 class="text-2xl md:text-3xl font-extrabold tracking-tight mb-4">An information hierarchy users voted for</h3>
@@ -486,7 +487,7 @@
           </div>
         </div>
         <div class="grid md:grid-cols-2 gap-8 md:gap-14 items-center" data-reveal>
-          <img src="assets/goplay/goplay_ur_4.png" alt="Personalised home feed" data-lightbox class="w-full block img-plain">
+          <img src="assets/goplay/goplay_ur_4.png" alt="Personalised home feed" data-lightbox class="w-full block img-plain" style="aspect-ratio:auto 1288/597">
           <div>
             <p class="text-mute text-xs font-bold uppercase tracking-[0.16em] mb-3">Personalised home</p>
             <h3 class="text-2xl md:text-3xl font-extrabold tracking-tight mb-4">Setting context and tone</h3>
@@ -499,15 +500,15 @@
       <div data-carousel data-reveal data-fm-widget="goplay-ia" data-fm-kind="carousel">
         <div class="carousel-viewport overflow-hidden rounded-2xl ring-1 ring-line">
           <div class="carousel-track" data-carousel-track>
-            <figure><div class="aspect-video flex items-center justify-center bg-elev"><img src="assets/goplay/goplay_ur_1.png" alt="Moderated research session" data-lightbox class="max-w-full max-h-full object-contain"></div><figcaption class="p-4 text-sm text-mute">A moderated research session with a GoPlay viewer.</figcaption></figure>
-            <figure data-slide-plain><div class="aspect-video flex items-center justify-center bg-elev"><img src="assets/goplay/goplay_ss2.png" alt="Continue-watching alternatives" data-lightbox class="max-w-full max-h-full object-contain img-plain"></div><figcaption class="p-4 text-sm text-mute">Six alternatives tested — #1 and #6 preferred.</figcaption></figure>
-            <figure><div class="aspect-video flex items-center justify-center bg-elev"><img src="assets/goplay/decide.gif" alt="User types emerged" data-lightbox class="max-w-full max-h-full object-contain"></div><figcaption class="p-4 text-sm text-mute">Two distinct user types emerged for viewing &amp; deleting.</figcaption></figure>
-            <figure><div class="aspect-video flex items-center justify-center bg-elev"><img src="assets/goplay/goplay_ur_2.png" alt="Synthesis" data-lightbox class="max-w-full max-h-full object-contain"></div><figcaption class="p-4 text-sm text-mute">Synthesising the continue-watching findings.</figcaption></figure>
-            <figure data-slide-plain><div class="aspect-video flex items-center justify-center bg-elev"><img src="assets/goplay/goplay_ss3.png" alt="Details-page variations" data-lightbox class="max-w-full max-h-full object-contain img-plain"></div><figcaption class="p-4 text-sm text-mute">Details-page layout variations for review.</figcaption></figure>
-            <figure><div class="aspect-video flex items-center justify-center bg-elev"><img src="assets/goplay/goplay_ss4.png" alt="Card sorting exercise" data-lightbox class="max-w-full max-h-full object-contain"></div><figcaption class="p-4 text-sm text-mute">An online hybrid card-sort exercise.</figcaption></figure>
-            <figure><div class="aspect-video flex items-center justify-center bg-elev"><img src="assets/goplay/goplay_ss5.png" alt="Similarity matrix" data-lightbox class="max-w-full max-h-full object-contain"></div><figcaption class="p-4 text-sm text-mute">Similarity matrix → the final details-page IA.</figcaption></figure>
-            <figure><div class="aspect-video flex items-center justify-center bg-elev"><img src="assets/goplay/goplay_ur_3.png" alt="A/B testing home feed" data-lightbox class="max-w-full max-h-full object-contain"></div><figcaption class="p-4 text-sm text-mute">A/B testing presentation layers on the home feed.</figcaption></figure>
-            <figure data-slide-plain><div class="aspect-video flex items-center justify-center bg-elev"><img src="assets/goplay/goplay_ur_4.png" alt="Poster and tone A/B tests" data-lightbox class="max-w-full max-h-full object-contain img-plain"></div><figcaption class="p-4 text-sm text-mute">Poster and tone A/B tests to set expectation.</figcaption></figure>
+            <figure><div class="aspect-video flex items-center justify-center bg-elev"><img src="assets/goplay/goplay_ur_1.png" alt="Moderated research session" data-lightbox class="max-w-full max-h-full object-contain" style="aspect-ratio:auto 1081/490"></div><figcaption class="p-4 text-sm text-mute">A moderated research session with a GoPlay viewer.</figcaption></figure>
+            <figure data-slide-plain><div class="aspect-video flex items-center justify-center bg-elev"><img src="assets/goplay/goplay_ss2.png" alt="Continue-watching alternatives" data-lightbox class="max-w-full max-h-full object-contain img-plain" style="aspect-ratio:auto 1199/330"></div><figcaption class="p-4 text-sm text-mute">Six alternatives tested — #1 and #6 preferred.</figcaption></figure>
+            <figure><div class="aspect-video flex items-center justify-center bg-elev"><img src="assets/goplay/decide.gif" alt="User types emerged" data-lightbox class="max-w-full max-h-full object-contain" style="aspect-ratio:auto 1600/531"></div><figcaption class="p-4 text-sm text-mute">Two distinct user types emerged for viewing &amp; deleting.</figcaption></figure>
+            <figure><div class="aspect-video flex items-center justify-center bg-elev"><img src="assets/goplay/goplay_ur_2.png" alt="Synthesis" data-lightbox class="max-w-full max-h-full object-contain" style="aspect-ratio:auto 970/268"></div><figcaption class="p-4 text-sm text-mute">Synthesising the continue-watching findings.</figcaption></figure>
+            <figure data-slide-plain><div class="aspect-video flex items-center justify-center bg-elev"><img src="assets/goplay/goplay_ss3.png" alt="Details-page variations" data-lightbox class="max-w-full max-h-full object-contain img-plain" style="aspect-ratio:auto 1490/650"></div><figcaption class="p-4 text-sm text-mute">Details-page layout variations for review.</figcaption></figure>
+            <figure><div class="aspect-video flex items-center justify-center bg-elev"><img src="assets/goplay/goplay_ss4.png" alt="Card sorting exercise" data-lightbox class="max-w-full max-h-full object-contain" style="aspect-ratio:auto 1145/598"></div><figcaption class="p-4 text-sm text-mute">An online hybrid card-sort exercise.</figcaption></figure>
+            <figure><div class="aspect-video flex items-center justify-center bg-elev"><img src="assets/goplay/goplay_ss5.png" alt="Similarity matrix" data-lightbox class="max-w-full max-h-full object-contain" style="aspect-ratio:auto 1144/387"></div><figcaption class="p-4 text-sm text-mute">Similarity matrix → the final details-page IA.</figcaption></figure>
+            <figure><div class="aspect-video flex items-center justify-center bg-elev"><img src="assets/goplay/goplay_ur_3.png" alt="A/B testing home feed" data-lightbox class="max-w-full max-h-full object-contain" style="aspect-ratio:auto 1288/597"></div><figcaption class="p-4 text-sm text-mute">A/B testing presentation layers on the home feed.</figcaption></figure>
+            <figure data-slide-plain><div class="aspect-video flex items-center justify-center bg-elev"><img src="assets/goplay/goplay_ur_4.png" alt="Poster and tone A/B tests" data-lightbox class="max-w-full max-h-full object-contain img-plain" style="aspect-ratio:auto 1288/597"></div><figcaption class="p-4 text-sm text-mute">Poster and tone A/B tests to set expectation.</figcaption></figure>
           </div>
         </div>
         <div class="mt-4 flex items-center justify-between">
@@ -543,18 +544,18 @@
         <div data-panel="1" hidden>
           <div class="surface-scroll-bleed">
             <div class="surface-device-strip" tabindex="0" aria-label="Smart TV screens — scroll horizontally">
-              <div class="surface-device-frame"><img loading="lazy" decoding="async" src="assets/goplay/goplay_ss6.png" alt="Smart TV interface" data-lightbox></div>
-              <div class="surface-device-frame"><img loading="lazy" decoding="async" src="assets/goplay/goplay_ss7.png" alt="Smart TV interface" data-lightbox></div>
-              <div class="surface-device-frame"><img loading="lazy" decoding="async" src="assets/goplay/goplay_ss8.png" alt="Smart TV interface" data-lightbox></div>
+              <div class="surface-device-frame"><img loading="lazy" decoding="async" src="assets/goplay/goplay_ss6.png" alt="Smart TV interface" data-lightbox style="aspect-ratio:auto 843/486"></div>
+              <div class="surface-device-frame"><img loading="lazy" decoding="async" src="assets/goplay/goplay_ss7.png" alt="Smart TV interface" data-lightbox style="aspect-ratio:auto 845/486"></div>
+              <div class="surface-device-frame"><img loading="lazy" decoding="async" src="assets/goplay/goplay_ss8.png" alt="Smart TV interface" data-lightbox style="aspect-ratio:auto 845/486"></div>
             </div>
           </div>
         </div>
         <div data-panel="2" hidden>
           <div class="surface-scroll-bleed">
             <div class="surface-device-strip" tabindex="0" aria-label="Web screens — scroll horizontally">
-              <div class="surface-device-frame"><img loading="lazy" decoding="async" src="assets/goplay/goplay_ss12.png" alt="Web interface" data-lightbox></div>
-              <div class="surface-device-frame"><img loading="lazy" decoding="async" src="assets/goplay/goplay_ss13.png" alt="Web interface" data-lightbox></div>
-              <div class="surface-device-frame"><img loading="lazy" decoding="async" src="assets/goplay/goplay_ss14.png" alt="Web interface" data-lightbox></div>
+              <div class="surface-device-frame"><img loading="lazy" decoding="async" src="assets/goplay/goplay_ss12.png" alt="Web interface" data-lightbox style="aspect-ratio:auto 853/635"></div>
+              <div class="surface-device-frame"><img loading="lazy" decoding="async" src="assets/goplay/goplay_ss13.png" alt="Web interface" data-lightbox style="aspect-ratio:auto 853/635"></div>
+              <div class="surface-device-frame"><img loading="lazy" decoding="async" src="assets/goplay/goplay_ss14.png" alt="Web interface" data-lightbox style="aspect-ratio:auto 853/550"></div>
             </div>
           </div>
         </div>
@@ -570,7 +571,7 @@
       <p class="text-lg text-mute max-w-[60ch] mb-10" data-reveal>Over three quarters the experiments compounded into clearly positive results across engagement — and set up the next bet: the Smart TV app.</p>
 
       <figure data-reveal>
-        <img loading="lazy" decoding="async" src="assets/goplay/goplay_mvp_messure.png" alt="GoPlay experiment outcomes — MAU, minutes watched, continue-watching, and task satisfaction vs MVP baseline" data-lightbox class="w-full block img-plain">
+        <img loading="lazy" decoding="async" src="assets/goplay/goplay_mvp_messure.png" alt="GoPlay experiment outcomes — MAU, minutes watched, continue-watching, and task satisfaction vs MVP baseline" data-lightbox class="w-full block img-plain" style="aspect-ratio:auto 1388/788">
         <figcaption class="mt-4 text-sm text-mute">Experiment impact across three quarters — engagement, continue-watching, and satisfaction vs the MVP baseline.</figcaption>
       </figure>
 
@@ -678,6 +679,7 @@
 })();
 </script>
 <script defer src="js/portfolio-gate.js"></script>
+<script defer src="js/portfolio-access-links.js"></script>
 <script defer src="js/vipul-chat-config.js?v=16"></script>
 <script defer src="js/vipul-chat-knowledge.js?v=16"></script>
 <script defer src="js/vipul-chat.js?v=17"></script>

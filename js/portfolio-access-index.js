@@ -67,8 +67,13 @@
       return;
     }
 
-    if (!portfolioUnlocked(G)) return;
+    G.syncCards();
+    // Coming back with the browser's Back button can restore this page as it was.
+    window.addEventListener("pageshow", function () {
+      G.syncCards();
+    });
 
+    // Always bound: the restored page may have been unlocked since it loaded.
     document.addEventListener(
       "click",
       function (e) {

@@ -403,7 +403,7 @@
   }
 
   function isLockedCard(el) {
-    return !!(el && el.closest && el.closest(".trg_cnt[data-company]"));
+    return !!(el && el.closest && el.closest('.trg_cnt[data-company]:not([data-access="open"])'));
   }
 
   function isCloseControl(el) {

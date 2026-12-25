@@ -179,6 +179,28 @@
     return ok;
   }
 
+  /** Each case study page checks its own key, so each card has its own state. */
+  function companyUnlocked(company) {
+    if (hasUrlAccess()) return true;
+    try {
+      return sessionStorage.getItem(company + "AccessGranted") === "1";
+    } catch (_) {
+      return false;
+    }
+  }
+
+  /** Home cards: drives the cover badge, the hover cursor and the screen reader label. */
+  function syncCards() {
+    document.querySelectorAll(".trg_cnt[data-company]").forEach(function (card) {
+      var open = companyUnlocked(card.getAttribute("data-company"));
+      var title = card.querySelector(".title");
+      card.setAttribute("data-access", open ? "open" : "locked");
+      if (title) {
+        card.setAttribute("aria-label", title.textContent.trim() + (open ? "" : ", password protected"));
+      }
+    });
+  }
+
   global.PortfolioGate = {
     ACCESS_PARAM: ACCESS_PARAM,
     CHAT_UNLOCK_KEY: CHAT_UNLOCK_KEY,
@@ -192,5 +214,6 @@
     hasUrlAccess: hasUrlAccess,
     appendAccessParam: appendAccessParam,
     applyUrlAccessGrant: applyUrlAccessGrant,
+    syncCards: syncCards,
   };
 })(window);

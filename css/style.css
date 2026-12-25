@@ -872,6 +872,64 @@
      border-radius: 16px;
 }
 
+/* Cover badge — "View", "External" when it leaves the site, or "Locked" when it
+   needs a password.
+   Glass, but a soft rectangle so it never reads as the round hover cursor.
+   portfolio-gate.js sets data-access. */
+.cover-badge {
+    position: absolute;
+    --badge-gap: 12px;
+    right: var(--badge-gap);
+    /* The covers are a little shorter than the figure and centred in it; 1.62% of
+       its height is the strip below them, so both gaps match the picture. */
+    bottom: calc(var(--badge-gap) + 1.62%);
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: 36px;
+    padding: 0 14px;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.62);
+    -webkit-backdrop-filter: blur(12px) saturate(180%);
+    backdrop-filter: blur(12px) saturate(180%);
+    color: #262626;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1;
+    pointer-events: none;
+}
+.cover-badge::before {
+    content: "View";
+}
+.cover-badge::after {
+    content: "";
+    width: 16px;
+    height: 16px;
+    background: url("../images/icon-badge-arrow.svg") center / contain no-repeat;
+}
+.cover-badge--external::before {
+    content: "External";
+}
+.cover-badge--external::after {
+    transform: rotate(-45deg);
+}
+.trg_cnt[data-company]:not([data-access="open"]) .cover-badge::before {
+    content: "Locked";
+}
+.trg_cnt[data-company]:not([data-access="open"]) .cover-badge::after {
+    order: -1;
+    background-image: url("../images/icon-badge-lock.svg");
+}
+@media screen and (max-width: 39rem) {
+    .cover-badge {
+        --badge-gap: 10px;
+        height: 32px;
+        padding: 0 12px;
+    }
+}
+
 /* Featured case study cards — gated + public (index) */
 .post-list > hr {
     margin: 4rem auto;

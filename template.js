@@ -247,6 +247,11 @@
     const io = new IntersectionObserver((entries) => {
       entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("is-in"); io.unobserve(en.target); } });
     }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
-    items.forEach((i) => io.observe(i));
+    /* What's already on screen stays put; only what's further down is hidden to fade up. */
+    items.forEach((i) => {
+      if (i.getBoundingClientRect().top < innerHeight) i.classList.add("is-in");
+      else io.observe(i);
+    });
+    document.documentElement.classList.add("reveal-on");
   })();
 })();
