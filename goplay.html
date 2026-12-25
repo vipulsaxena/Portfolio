@@ -247,14 +247,14 @@
       <!-- Mobile app preview -->
       <div class="mt-14 grid sm:grid-cols-2 gap-6" data-reveal>
         <figure>
-          <video class="w-full rounded-2xl border border-line bg-black" autoplay muted loop playsinline controls style="aspect-ratio:auto 978/1788">
-            <source src="assets/goplay/tabs.mp4" type="video/mp4">
+          <video class="w-full rounded-2xl border border-line bg-black" muted loop playsinline controls style="aspect-ratio:auto 978/1788" data-lazy-video data-autoplay preload="none" poster="assets/goplay/opt/tabs-720-poster.webp">
+            <source data-src="assets/goplay/opt/tabs-720.mp4" type="video/mp4">
           </video>
           <figcaption class="mt-3 text-sm text-mute">Browsing across tabs on the mobile app.</figcaption>
         </figure>
         <figure>
-          <video class="w-full rounded-2xl border border-line bg-black" autoplay muted loop playsinline controls style="aspect-ratio:auto 608/1080">
-            <source src="assets/goplay/details_page.mp4" type="video/mp4">
+          <video class="w-full rounded-2xl border border-line bg-black" muted loop playsinline controls style="aspect-ratio:auto 608/1080" data-lazy-video data-autoplay preload="none" poster="assets/goplay/opt/details_page-poster.webp">
+            <source data-src="assets/goplay/opt/details_page.mp4" type="video/mp4">
           </video>
           <figcaption class="mt-3 text-sm text-mute">The redesigned content details experience.</figcaption>
         </figure>
@@ -537,8 +537,8 @@
         </div>
         <div data-panel="0">
           <div class="surface-mobile-grid grid sm:grid-cols-2 gap-6 max-w-3xl">
-            <video class="w-full border border-line bg-black" autoplay muted loop playsinline controls><source src="assets/goplay/tabs.mp4" type="video/mp4"></video>
-            <video class="w-full border border-line bg-black" autoplay muted loop playsinline controls><source src="assets/goplay/details_page.mp4" type="video/mp4"></video>
+            <video class="w-full border border-line bg-black" muted loop playsinline controls data-lazy-video data-autoplay preload="none" poster="assets/goplay/opt/tabs-720-poster.webp"><source data-src="assets/goplay/opt/tabs-720.mp4" type="video/mp4"></video>
+            <video class="w-full border border-line bg-black" muted loop playsinline controls data-lazy-video data-autoplay preload="none" poster="assets/goplay/opt/details_page-poster.webp"><source data-src="assets/goplay/opt/details_page.mp4" type="video/mp4"></video>
           </div>
         </div>
         <div data-panel="1" hidden>
@@ -678,6 +678,7 @@
   syncGoplayIaFrame(parseInt(document.querySelector('[data-fm-widget="goplay-ia"]')?.getAttribute("data-fm-value") || "0", 10));
 })();
 </script>
+<script defer src="js/lazy-video.js"></script>
 <script defer src="js/portfolio-gate.js"></script>
 <script defer src="js/portfolio-access-links.js"></script>
 <script defer src="js/vipul-chat-config.js?v=16"></script>
