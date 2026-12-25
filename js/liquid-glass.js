@@ -20,6 +20,8 @@
 
   var RIPPLE_EXCLUDE = "input, textarea, select, [contenteditable='true']";
   var RIPPLE_MS = 720;
+  var TAP_SLOP = 10;          // px a finger may move and still count as a tap
+  var PRESS_DELAY_MS = 90;    // a scroll gets this long to move before a card shows as pressed
   var LUMINANCE_INFLUENCE = 1;
   var rippleCore = "255,255,255";
   var TILT_SEL = ".liquid, .lg-tilt";
@@ -126,10 +128,27 @@
     syncRippleTint();
     window.addEventListener("orb-palette-change", syncRippleTint);
 
+    // A mouse click ripples at once. A finger ripples only on a tap, when it
+    // lifts without having moved: every scroll starts with a finger down, and
+    // a ripple there competes with the scroll (the card stack most of all).
+    var down = null;
     document.addEventListener("pointerdown", function (e) {
       if (rippleBlocked(e)) return;
-      rippleOnSurface(e.clientX, e.clientY);
+      if (e.pointerType === "mouse") {
+        rippleOnSurface(e.clientX, e.clientY);
+        return;
+      }
+      down = { id: e.pointerId, x: e.clientX, y: e.clientY, t: e.timeStamp };
     });
+    document.addEventListener("pointerup", function (e) {
+      if (!down || e.pointerId !== down.id) return;
+      var tap = Math.abs(e.clientX - down.x) < TAP_SLOP &&
+        Math.abs(e.clientY - down.y) < TAP_SLOP &&
+        e.timeStamp - down.t < 600;
+      if (tap) rippleOnSurface(down.x, down.y);
+      down = null;
+    });
+    document.addEventListener("pointercancel", function () { down = null; });
   }
 
   function setTilt(card, rotateX, rotateY) {
@@ -142,16 +161,51 @@
       rotateX.toFixed(3) + "deg) rotateY(" + rotateY.toFixed(3) + "deg)";
   }
 
+  // Touch press state, for taps only. The pressed card animates a large
+  // shadow, which repaints the card on every frame; a scroll that starts on a
+  // card (every scroll through the featured stack) must not trigger it. So it
+  // waits a moment after the finger lands, and a finger that moves, or any
+  // scroll, drops it.
+  var pressReleases = [];
+  window.addEventListener("scroll", function () {
+    // Any scroll means the touch was not a tap.
+    for (var i = 0; i < pressReleases.length; i++) pressReleases[i]();
+  }, { passive: true });
+
+  function pressOnTap(card) {
+    var timer = 0, x = 0, y = 0;
+    function release() {
+      if (!timer && !card.classList.contains("lg-active")) return;
+      clearTimeout(timer);
+      timer = 0;
+      card.classList.remove("lg-active");
+    }
+    pressReleases.push(release);
+    card.addEventListener("touchstart", function (e) {
+      var t = e.touches[0];
+      if (!t || e.touches.length > 1) return release();
+      x = t.clientX;
+      y = t.clientY;
+      clearTimeout(timer);
+      timer = setTimeout(function () {
+        timer = 0;
+        card.classList.add("lg-active");
+      }, PRESS_DELAY_MS);
+    }, { passive: true });
+    card.addEventListener("touchmove", function (e) {
+      var t = e.touches[0];
+      if (t && Math.abs(t.clientX - x) < TAP_SLOP && Math.abs(t.clientY - y) < TAP_SLOP) return;
+      release();
+    }, { passive: true });
+    card.addEventListener("touchend", release, { passive: true });
+    card.addEventListener("touchcancel", release, { passive: true });
+  }
+
   function initCardMotion() {
     var cards = document.querySelectorAll(TILT_SEL);
     if (!cards.length || coarse || reduce) {
       cards.forEach(function (card) {
-        card.addEventListener("touchstart", function () {
-          card.classList.add("lg-active");
-        }, { passive: true });
-        card.addEventListener("touchend", function () {
-          card.classList.remove("lg-active");
-        }, { passive: true });
+        pressOnTap(card);
       });
       return;
     }
@@ -246,6 +300,9 @@
     }
 
     function onPointerMove(e) {
+      // Hover tilt follows a mouse or pen. A finger (on a device that also has
+      // a fine pointer) gets the tap-only press state from pressOnTap instead.
+      if (e.pointerType === "touch") return;
       var x = e.clientX;
       var y = e.clientY;
 
@@ -308,12 +365,7 @@
         tgtY: 0
       });
 
-      card.addEventListener("touchstart", function () {
-        card.classList.add("lg-active");
-      }, { passive: true });
-      card.addEventListener("touchend", function () {
-        card.classList.remove("lg-active");
-      }, { passive: true });
+      pressOnTap(card);
     });
 
     document.addEventListener("pointermove", onPointerMove, { passive: true });
