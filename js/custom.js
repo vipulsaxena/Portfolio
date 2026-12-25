@@ -359,6 +359,12 @@ class Orb {
   }
 }
 
+// The orbs are blurred into a soft glow, so the canvas renders at half
+// resolution (a quarter of the pixels) and the browser scales it up. It
+// looks the same and costs 2.5 to 4 times less per frame. The blur radius
+// is in rendered pixels, so it is scaled to match.
+const ORB_RESOLUTION = 0.5;
+
 // Create PixiJS app
 const app = new PIXI.Application({
   // render to <canvas class="orb-canvas"></canvas>
@@ -366,7 +372,10 @@ const app = new PIXI.Application({
   // auto adjust size to fit the current window
   resizeTo: window,
   // transparent background, we will be creating a gradient background later using CSS
-  transparent: true
+  transparent: true,
+  resolution: ORB_RESOLUTION,
+  // keep the canvas at full CSS size while its pixel buffer is smaller
+  autoDensity: true
 });
 
 // Nothing on the canvas is clickable, but Pixi's pointer tracking runs its own
@@ -379,7 +388,8 @@ if (app.renderer.plugins.interaction) app.renderer.plugins.interaction.destroy()
 // and left the "AI Colors" button dead.)
 // Kawase blur gives the wide, even, soft spread used on the live site
 // (a Gaussian PIXI.filters.BlurFilter falls off too fast and looks sharp).
-const kawaseBlur = new KawaseBlurFilter(40, 10, true);
+const kawaseBlur = new KawaseBlurFilter(40 * ORB_RESOLUTION, 10, true);
+kawaseBlur.resolution = ORB_RESOLUTION;
 
 // Dark theme only: the canvas shows at 12% there (css/theme.css), which leaves so
 // few shades that the glow breaks into visible contour lines. Noise worth one
@@ -405,6 +415,7 @@ const dither = new PIXI.Filter(
   }`,
   { uAmount: 1 / 255 / DARK_GLOW_OPACITY }
 );
+dither.resolution = ORB_RESOLUTION;
 app.stage.filters = [kawaseBlur, dither];
 
 function syncDither() {

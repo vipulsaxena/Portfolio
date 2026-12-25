@@ -20,6 +20,17 @@
     4, -4, 5, -3, 4, 3, -4, 5, -3, 4, -5, 5, -3, 4, -5
   ];
 
+  // With a mouse, fetch them quietly once the page has loaded, so the first
+  // hover shows its photo at once.
+  if (window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    var prefetch = function () {
+      var idle = window.requestIdleCallback || function (fn) { return setTimeout(fn, 200); };
+      idle(function () { sourceImgs.forEach(function (img) { ensureLoaded(img); }); });
+    };
+    if (document.readyState === "complete") prefetch();
+    else window.addEventListener("load", prefetch, { once: true });
+  }
+
   var mouseX = 0;
   var mouseY = 0;
   var prevX = 0;
@@ -32,9 +43,16 @@
     return stage.querySelector(".about-hover__sources img[data-hover=\"" + index + "\"]");
   }
 
+  // The photos load on demand (data-src): fifteen of them were downloaded
+  // up front on every visit, phones included, which never hover.
+  function ensureLoaded(img) {
+    if (!img.getAttribute("src") && img.dataset.src) img.src = img.dataset.src;
+  }
+
   function setActiveImage(index) {
     var src = getSourceImg(index);
     if (!src) return;
+    ensureLoaded(src);
 
     function apply() {
       displayImg.src = src.currentSrc || src.src;
