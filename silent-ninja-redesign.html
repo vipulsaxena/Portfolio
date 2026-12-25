@@ -53,28 +53,6 @@
     <link rel="stylesheet" href="css/vipul-chat.css?v=16">
 
     <!-- Tailwind (Play CDN) + theme config -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-      tailwind.config = {
-        theme: {
-          extend: {
-            colors: {
-              base:  '#ffffff',
-              elev:  '#f7f7f7',
-              card:  '#ffffff',
-              line:  '#e7e7e7',
-              ink:   '#262626',
-              mute:  '#6e6e6e',
-              accent:'#ffda08',
-              accink:'#262626',
-            },
-            fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
-            borderRadius: { '2xl': '1.25rem', '3xl': '1.75rem' },
-            maxWidth: { content: '80rem' },
-          }
-        }
-      }
-    </script>
 
     <!-- Component styles Tailwind can't express cleanly (reveal, lightbox) -->
     <style type="text/css">
@@ -93,6 +71,7 @@
       #lightbox img{ max-width:100%; max-height:90vh; border-radius:.75rem; }
     </style>
     <script src="js/follow-me-bootstrap.js"></script>
+    <link rel="stylesheet" href="css/tailwind-case.css?v=1">
 </head>
 
 <body class="bg-base text-ink font-sans antialiased">
