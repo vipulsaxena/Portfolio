@@ -1,11 +1,10 @@
 /**
  * Clear the 404 — the game on 404.html.
  *
- * The page's dot grid (the same 22 px field as the home hero) secretly holds
- * one of the featured projects, painted dot by dot. A ball and paddle knock
- * out the dots that spell 404. During play the grid stays plain, reacting only
- * where the ball passes. Clear them all and it blooms into the painting, with
- * your score written across it.
+ * A ball and paddle knock out the dots that spell 404 on the page's dot grid
+ * (the same 22 px field as the home hero). The grid stays plain, reacting only
+ * where the ball passes. Clear them all and the grid spells your score, with a
+ * link to one of the open case studies.
  *
  * Physics run on a fixed 240 Hz step. The ball is heavy and floaty: gravity
  * arcs it, every bounce loses a little energy, and friction at each contact
@@ -32,7 +31,7 @@
 
   // Projects from the home page whose case studies are open to everyone. The
   // password-gated ones (Raisin, OLX, N26, GoMart) are left out on purpose, so
-  // the win never leads to a locked page. Small copies: one colour per dot is read.
+  // the win never leads to a locked page.
   var WORKS = [
     { id: "goplay", name: "GoPlay", href: "/goplay.html" },
     { id: "instalively", name: "InstaLively", href: "/instalively.html" },
@@ -65,7 +64,7 @@
   };
 
   var TEXT = {
-    idle: ["Nothing here", "This page moved, or never existed. There’s a project hidden in the dots. Clear the 404 to find it.", "Play"],
+    idle: ["Nothing here", "This page moved, or never existed. Clear the 404 to uncover a project.", "Play"],
     playing: ["Clear the 404", "Move to steer. Hit with a moving paddle to curve the ball.", "Pause"],
     paused: ["Paused", "The 404 can wait.", "Resume"]
   };
@@ -120,8 +119,6 @@
   var best = 0;
   var oldBest = 0;           // high score when this round began
   var total404 = 1;          // dots in the 404 this round
-  var bloom = 0;             // 0 … 1 on a win: painted dots grow into a mosaic
-  var bloomAt = 0;
   var pointer = null;
   var keys = {};
   var ripples = [];
@@ -132,8 +129,7 @@
   var animating = false;
   var lastFrame = 0;
   var born = performance.now();
-  var work = null;           // { id, name, href, img, ready }
-  var art = null;            // per-dot [r, g, b] sampled from the work
+  var work = null;           // { id, name, href }: the project the win links to
 
   try { best = Number(localStorage.getItem(BEST_KEY)) || 0; } catch (e) {}
 
@@ -177,43 +173,13 @@
   function lit() { return dots.filter(function (d) { return d.on; }); }
 
   /* --------------------------------------------------------------- the work */
-  // A different project each visit, so the dots hold something new.
+  // A different project each visit.
   function pickWork() {
     var last = null;
     try { last = localStorage.getItem(LAST_WORK_KEY); } catch (e) {}
     var pool = WORKS.filter(function (w) { return w.id !== last; });
-    var w = pool[Math.floor(Math.random() * pool.length)];
-    try { localStorage.setItem(LAST_WORK_KEY, w.id); } catch (e) {}
-    work = { id: w.id, name: w.name, href: w.href, img: new Image(), ready: false };
-    work.img.decoding = "async";
-    work.img.onload = function () { work.ready = true; sampleArt(); wake(); };
-    work.img.src = "/images/404/" + w.id + ".webp";
-  }
-
-  // One colour per grid dot: the image, cropped to cover the board.
-  function sampleArt() {
-    if (!work || !work.ready || !cols || !rows) return;
-    var c = document.createElement("canvas");
-    c.width = cols;
-    c.height = rows;
-    var g = c.getContext("2d");
-    var iw = work.img.naturalWidth, ih = work.img.naturalHeight;
-    var k = Math.max(cols / iw, rows / ih);
-    g.drawImage(work.img, (cols - iw * k) / 2, (rows - ih * k) / 2, iw * k, ih * k);
-    var px = g.getImageData(0, 0, cols, rows).data;
-    art = [];
-    var lo = 1, hi = 0;
-    for (var i = 0; i < cols * rows; i++) {
-      var r = px[i * 4], gn = px[i * 4 + 1], b = px[i * 4 + 2];
-      // Dot size: how dark, or how colourful, whichever is stronger, so a bright
-      // button on a white screen still gets a full dot.
-      var mx = Math.max(r, gn, b), mn = Math.min(r, gn, b);
-      var ink = Math.max(1 - (0.2126 * r + 0.7152 * gn + 0.0722 * b) / 255, mx ? (mx - mn) / mx * 0.85 : 0);
-      lo = Math.min(lo, ink); hi = Math.max(hi, ink);
-      art.push([r, gn, b, ink]);
-    }
-    // Stretch each picture's own range, so a light UI still gets full-size dots in its darkest parts.
-    art.forEach(function (a) { a[3] = Math.pow(clamp((a[3] - lo) / Math.max(0.25, hi - lo), 0, 1), 0.8); });
+    work = pool[Math.floor(Math.random() * pool.length)];
+    try { localStorage.setItem(LAST_WORK_KEY, work.id); } catch (e) {}
   }
 
   /* ------------------------------------------------------------------ board */
@@ -243,7 +209,7 @@
     dotR = step === 2 ? 14 : 8;
     ballR = step === 2 ? 8 : 6;
     var count = 0;
-    dots.forEach(function (d) { d.on = false; d.ink = false; d.gap = 0; });
+    dots.forEach(function (d) { d.on = false; d.ink = false; });
 
     word.split("").forEach(function (ch, digit) {
       glyphs[ch].forEach(function (line, r) {
@@ -268,15 +234,6 @@
         });
       });
     });
-    if (ink) { // the painting steps back around the score: a quiet block with a soft edge
-      var top = row0 - 1, bottom = row0 + (glyphH - 1) * step + 1;
-      var left = col0 - 1, right = col0 + (total - 1) * step + 1;
-      dots.forEach(function (d) {
-        var r = Math.floor(d.i / cols), c = d.i % cols;
-        var out = Math.max(top - r, r - bottom, left - c, c - right, 0); // cells outside the block
-        d.gap = out === 0 ? 1 : out === 1 ? 0.7 : out === 2 ? 0.35 : 0;
-      });
-    }
     return count;
   }
 
@@ -305,7 +262,7 @@
           shown: reduce ? 1 : 0,      // intro fade
           size: 0,                    // 0 grid dot … 1 lit dot
           pop: 0,                     // knock-out flash
-          on: false, ink: false, gap: 0, digit: -1, u: 0, wait: 0, launch: null
+          on: false, ink: false, digit: -1, u: 0, wait: 0, launch: null
         });
       }
     }
@@ -313,7 +270,6 @@
     paddle.w = paddle.base = Math.max(84, width * 0.13);
     paddle.x = paddle.last = width / 2;
     paddle.y = height - 14;
-    sampleArt();
     reset();
   }
 
@@ -363,7 +319,6 @@
     rings = [];
     score = 0;
     combo = 0;
-    bloom = 0;
     drops = [];
     active = {};
     clock = 0;
@@ -420,7 +375,6 @@
 
     if (won) {
       spell(String(score), false, true, true);
-      bloomAt = performance.now();
       show(newBest ? "You win! New high score" : "You win!",
         "Final score " + score + (newBest ? (oldBest ? ". You beat your old best of " + oldBest + "." : ".")
           : best ? ". High score to beat: " + best + "." : "."), "Play again");
@@ -812,7 +766,7 @@
 
   // A lit dot: soft halo, the colour, light from the top left. Each colour is
   // drawn once into a small image and reused. Ink dots (the final score) use
-  // the site's text colour, with a white rim so they read on the painting.
+  // the site's text colour.
   var sprites = {};
   var litQueue = [];
   var SHADES = 24;
@@ -943,30 +897,13 @@
     if (!d.shown) return moving;
 
     // A grid dot keeps no state of its own: plain at rest, it leans and tints
-    // only while the ball (or cursor, or a ripple) is near, then springs back.
-    // The painting appears only on a win, as a print halftone: dark areas of
-    // the work get big dots, light ones shrink away, blooming from the centre.
-    var gr = 1 + d.near * 1.8;
-    var color = "#000";
-    if (art && bloom) {
-      var c = art[d.i];
-      var full = 0.6 + c[3] * (SPACING * 0.5 - 0.6);         // the halftone size
-      var from = Math.hypot(d.x - width / 2, d.y - height / 2) / Math.max(width, height);
-      var stage = easeOut(bloom * 1.7 - from);
-      gr += (full - 1) * stage;
-      var quiet = d.gap * stage;
-      if (quiet) gr *= 1 - 0.82 * quiet;
-      var mix = clamp(stage * 1.6, 0, 1), qz = 24;            // black grid dot → the work's colour
-      var fade = (quiet || 0) * 0.7; // and toward the page's white
-      color = "rgb(" + [0, 1, 2].map(function (j) {
-        return Math.round((c[j] * mix * (1 - fade) + 255 * fade) / qz) * qz;
-      }).join(",") + ")";
-    }
-    if (d.near > 0.12 && !bloom) {
+    // only while the ball (or cursor, or a ripple) is near, then eases back.
+    var gr = (1 + d.near * 1.8) * d.shown;
+    if (d.near > 0.12) {
       ctx.fillStyle = colorAt(d.x / width);
-      circle(x, y, gr * d.shown);
+      circle(x, y, gr);
     } else {
-      batch(color, x, y, gr * d.shown);
+      batch("#000", x, y, gr);
     }
     return moving;
   }
@@ -1215,14 +1152,6 @@
     var pulls = balls.length ? balls : pointer ? [pointer] : [];
     var ease = 1 - Math.pow(0.86, dt / 16);
 
-    // The painting blooms on a win.
-    if (state === "won") {
-      var nb = reduce ? 1 : clamp((now - bloomAt - 200) / 1600, 0, 1);
-      if (nb !== bloom) { bloom = nb; moving = true; }
-    } else if (bloom) {
-      bloom = 0;
-    }
-
     // The score rolls up to its value.
     if (shown !== score) {
       shown = score < shown ? score : Math.min(score, shown + Math.max(1, Math.ceil((score - shown) * (1 - Math.pow(0.82, dt / 16)))));
@@ -1350,12 +1279,11 @@
       for (var c = 0; c < cols; c++) {
         dots.push({ x: left + c * SPACING + SPACING / 2, y: rows * SPACING + SPACING / 2, i: rows * cols + c,
           dx: 0, dy: 0, vx: 0, vy: 0, near: 0, shown: 1, size: 0, pop: 0,
-          on: false, ink: false, gap: 0, digit: -1, u: 0, wait: 0, launch: null });
+          on: false, ink: false, digit: -1, u: 0, wait: 0, launch: null });
       }
       rows++;
     }
     paddle.y = height - 14;
-    sampleArt();
     wake();
   }
   new ResizeObserver(function () {
