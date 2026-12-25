@@ -376,7 +376,38 @@ const app = new PIXI.Application({
 // Kawase blur gives the wide, even, soft spread used on the live site
 // (a Gaussian PIXI.filters.BlurFilter falls off too fast and looks sharp).
 const kawaseBlur = new KawaseBlurFilter(40, 10, true);
-app.stage.filters = [kawaseBlur];
+
+// Dark theme only: the canvas shows at 12% there (css/theme.css), which leaves so
+// few shades that the glow breaks into visible contour lines. Noise worth one
+// on-screen shade blends them away. It fades out with the glow, so the edge of
+// the filtered area never shows.
+const DARK_GLOW_OPACITY = 0.12;
+const dither = new PIXI.Filter(
+  undefined,
+  `precision highp float;
+  varying vec2 vTextureCoord;
+  uniform sampler2D uSampler;
+  uniform float uAmount;
+  vec3 hash(vec2 p) {
+    vec3 q = fract(vec3(p.xyx) * vec3(0.1031, 0.1030, 0.0973));
+    q += dot(q, q.yxz + 33.33);
+    return fract((q.xxy + q.yzz) * q.zyx);
+  }
+  void main() {
+    vec4 c = texture2D(uSampler, vTextureCoord);
+    vec3 n = hash(gl_FragCoord.xy) + hash(gl_FragCoord.xy + 171.7) - 1.0;
+    c.rgb = max(c.rgb + n * uAmount * smoothstep(0.0, 0.03, c.a), 0.0);
+    gl_FragColor = c;
+  }`,
+  { uAmount: 1 / 255 / DARK_GLOW_OPACITY }
+);
+app.stage.filters = [kawaseBlur, dither];
+
+function syncDither() {
+  dither.enabled = document.documentElement.getAttribute("data-theme") === "dark";
+}
+syncDither();
+window.addEventListener("theme-change", syncDither);
 
 // Create colour palette
 const colorPalette = new ColorPalette();

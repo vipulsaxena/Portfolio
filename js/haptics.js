@@ -8,7 +8,7 @@ import { b as WebHaptics } from "./vendor/web-haptics.js";
 
 // First match wins, so a link inside a card feels like the card.
 const TAPS = [
-  [".orb-cta", "light"],
+  [".orb-cta, .theme-switch, [data-theme-set]", "light"],
   [
     ".gfq-badge, .vipul-chat-close, #footer-contact-trigger, [data-chat-open], [data-pw-request]",
     "light",

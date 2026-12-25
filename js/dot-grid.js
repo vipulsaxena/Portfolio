@@ -38,7 +38,14 @@
   var ANG_SCALE = ANG_STEPS / (Math.PI * 2);
   var IDLE_INDEX = -1;
 
-  var DOT_IDLE = "#000";
+  // Tinted dots fade to `rim` at the edge of the pointer's reach, so it has to
+  // match the resting dot; otherwise the edge shows as a ring. `glow` lifts the
+  // tint toward white so deep blues never drop below the resting grey.
+  var LOOKS = {
+    light: { idle: "#000", rim: [12, 12, 12], minLift: 0.25, glow: 0 },
+    dark: { idle: "#8b8e95", rim: [139, 142, 149], minLift: 0, glow: 0.35 }
+  };
+  var look = currentLook();
   var DOT_RADIUS = 1.2;
   var DOT_RADIUS_TINTED = 1.33;
 
@@ -48,6 +55,10 @@
   // Intro: rows fade in one after another.
   var INTRO_ROW_MS = 90;
   var INTRO_FADE_MS = 500;
+
+  function currentLook() {
+    return document.documentElement.getAttribute("data-theme") === "dark" ? LOOKS.dark : LOOKS.light;
+  }
 
   var canvas = document.createElement("canvas");
   var ctx = canvas.getContext("2d");
@@ -179,6 +190,12 @@
 
   rebuildColors();
   syncPalette();
+  window.addEventListener("theme-change", function () {
+    look = currentLook();
+    colorCache = [];
+    schedule();
+  });
+
   window.addEventListener("orb-palette-change", function () {
     syncPalette();
     schedule();
@@ -189,12 +206,14 @@
     var edge = edgeTable[angIndex];
     var coh = smoothstep(Math.min(1, fv * 1.05));
     coh = coh * coh;
-    var lift = 0.25 + 0.75 * fv;
-    var rim = 1 - lift;
-    var r = Math.round(lerpChannel(edge[0], coreRgb[0], coh) * lift + 12 * rim);
-    var g = Math.round(lerpChannel(edge[1], coreRgb[1], coh) * lift + 12 * rim);
-    var b = Math.round(lerpChannel(edge[2], coreRgb[2], coh) * lift + 12 * rim);
-    return "rgb(" + r + "," + g + "," + b + ")";
+    var lift = look.minLift + (1 - look.minLift) * fv;
+    var out = [];
+    for (var i = 0; i < 3; i++) {
+      var tint = lerpChannel(edge[i], coreRgb[i], coh);
+      tint += (255 - tint) * look.glow;
+      out.push(Math.round(tint * lift + look.rim[i] * (1 - lift)));
+    }
+    return "rgb(" + out.join(",") + ")";
   }
 
   function colorIndex(dx, dy, f) {
@@ -460,7 +479,7 @@
           Math.max(0, Math.min(1, (now - introStart - dot.row * INTRO_ROW_MS) / INTRO_FADE_MS))
         );
       }
-      ctx.fillStyle = ci === IDLE_INDEX ? DOT_IDLE : colorAt(ci);
+      ctx.fillStyle = ci === IDLE_INDEX ? look.idle : colorAt(ci);
       ctx.beginPath();
       ctx.arc(
         dot.cx + dot.x,
@@ -483,7 +502,7 @@
   }
 
   function onClick(e) {
-    if (e.target.closest && e.target.closest("a, button, .tooltip")) return;
+    if (e.target.closest && e.target.closest("a, button, .tooltip, .theme-pair")) return;
     cycleMode();
   }
 

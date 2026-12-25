@@ -1,0 +1,247 @@
+/* Theme switch + dark theme for home (index.html only). Loaded after every other
+   stylesheet; js/theme.js sets data-theme on <html>. Light needs no overrides. */
+
+/* Motion: the knob moves on a soft spring (0.45s, 15% bounce, as in Apple's
+   guidance); colours fade without any bounce. */
+:root {
+  --theme-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --theme-spring-time: 0.6s;
+  --theme-fade: cubic-bezier(0.4, 0, 0.2, 1);
+  --theme-fade-time: 0.4s;
+}
+@supports (transition-timing-function: linear(0, 1)) {
+  :root {
+    --theme-spring: linear(0, 0.05, 0.164, 0.3031, 0.4433, 0.5714, 0.6812, 0.7708, 0.8412, 0.8945, 0.9336, 0.9612, 0.98, 0.9922, 0.9996, 1.0038, 1.0057, 1.0063, 1.006, 1.0053, 1.0045, 1.0036, 1.0028, 1.0021, 1);
+  }
+}
+
+/* ---- iOS-style switch ----------------------------------------------------
+   A choice between two equal sides, not on/off: the track follows the page
+   (light or dark) and the knob always carries the Luminescence colours. */
+.theme-switch {
+  position: relative;
+  flex: none;
+  width: 1.65em;
+  height: 1em;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: #e6e7ea;
+  box-shadow: inset 0 0 0 1px #85878d;
+  font-size: 24px;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+  view-transition-name: theme-switch;
+}
+/* Finger-sized target without changing the layout. */
+.theme-switch::before {
+  content: "";
+  position: absolute;
+  inset: 50% 0 auto;
+  height: 44px;
+  transform: translateY(-50%);
+}
+.theme-switch .theme-switch__knob {
+  position: absolute;
+  top: 0.065em;
+  left: 0.065em;
+  width: 0.87em;
+  height: 0.87em;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--lum-text-1), var(--lum-text-2) 55%, var(--lum-text-3));
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.22), 0 2px 5px rgba(0, 0, 0, 0.2);
+  transition: width 0.2s var(--theme-fade), left 0.2s var(--theme-fade);
+  view-transition-name: theme-knob;
+}
+/* The knob leans toward the other side while pressed. */
+.theme-switch:active .theme-switch__knob { width: 1.04em; border-radius: 0.435em; }
+html[data-theme="dark"] .theme-switch:active .theme-switch__knob { left: 0.545em; }
+html[data-theme="dark"] .theme-switch { background: #24272d; box-shadow: inset 0 0 0 1px #7b7e86; }
+html[data-theme="dark"] .theme-switch__knob { left: 0.715em; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.3), 0 2px 5px rgba(0, 0, 0, 0.5); }
+.theme-switch:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+@supports not (view-transition-name: none) {
+  .theme-switch { transition: background-color var(--theme-fade-time) var(--theme-fade); }
+  .theme-switch__knob { transition: width 0.2s var(--theme-fade), left var(--theme-spring-time) var(--theme-spring); }
+}
+
+/* Words either side of the switch, inside the hero sentence. */
+.hero .theme-pair {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.36em;
+  white-space: nowrap;
+}
+.theme-pair .theme-switch { font-size: 1em; }
+@media (max-width: 360px) { .hero .theme-pair { gap: 0.26em; } }
+.theme-pair [data-theme-set] { cursor: pointer; color: #5f5f5f; }
+html:not([data-theme="dark"]) .theme-pair [data-theme-set="light"],
+html[data-theme="dark"] .theme-pair [data-theme-set="dark"] { color: inherit; }
+
+::view-transition { pointer-events: none; } /* keep the page clickable during the fade */
+::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: var(--theme-fade-time);
+  animation-timing-function: var(--theme-fade);
+}
+::view-transition-group(theme-knob) {
+  animation-duration: var(--theme-spring-time);
+  animation-timing-function: var(--theme-spring);
+}
+@media (prefers-reduced-motion: reduce) {
+  .theme-switch, .theme-switch .theme-switch__knob { transition: none; }
+}
+
+/* ---- Dark ---------------------------------------------------------------- */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --d-page: #0d0e11;
+  --d-card: #17191d;
+  --d-raise: #24272d;
+  --d-line: #30333a;
+  --d-text: #f0f0ee;
+  --d-mute: #a4a7ae;
+  --liquid-shadow:
+    0 10px 30px rgba(0, 0, 0, 0.28),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  --liquid-shadow-active:
+    0 14px 40px rgba(0, 0, 0, 0.45),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.16);
+  --liquid-outline: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+}
+html[data-theme="dark"] body { background-color: var(--d-page); color: var(--d-text); }
+html[data-theme="dark"].is-plain-surface::before { background: var(--d-page); }
+html[data-theme="dark"] .zoom-overlay { background: var(--d-page); }
+/* The glow reads stronger on near-black: 0.12 here looks as soft as light's 0.20.
+   The plain middle section still hides it completely. Keep in step with
+   DARK_GLOW_OPACITY in js/custom.js. */
+html[data-theme="dark"]:not(.is-plain-surface) .orb-canvas { opacity: 0.12; }
+
+/* Text */
+html[data-theme="dark"] :is(.post-item .title, .more-work-card__title) { color: var(--d-text); }
+html[data-theme="dark"] :is(.date, .post-item .description, .more-work-card__desc) { color: var(--d-mute); }
+html[data-theme="dark"] .theme-pair [data-theme-set="light"] { color: var(--d-mute); }
+/* Same palette hues, lifted so every palette stays readable on dark. */
+html[data-theme="dark"] :is(.text-gradient, .theme-switch) {
+  --lum-text-1: hsl(var(--hue), 88%, 77%);
+  --lum-text-2: hsl(var(--hue-complimentary1), 88%, 77%);
+  --lum-text-3: hsl(var(--hue-complimentary2), 88%, 77%);
+}
+:where(html[data-theme="dark"]) a:link:not(.button) { background: rgba(255, 255, 255, 0.08); }
+html[data-theme="dark"] .post-item a:link { background: transparent; }
+html[data-theme="dark"] .l i { color: #58b4e8; border-bottom-color: #58b4e8; }
+html[data-theme="dark"] .d i { color: #f27aab; border-bottom-color: #f27aab; }
+
+/* Tags stay neutral so yellow is kept for links and actions. */
+html[data-theme="dark"] .ski-pill {
+  background-color: rgba(255, 255, 255, 0.07);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  color: #d3d5d9;
+}
+
+/* Cards */
+html[data-theme="dark"] :is(.liquid, .lg-tilt, .post-item.liquid, .post-item.lg-tilt) {
+  background: rgba(23, 25, 29, 0.35);
+}
+html[data-theme="dark"] :is(.liquid, .lg-tilt)::before { background: rgba(23, 25, 29, 0.78) !important; }
+html[data-theme="dark"] .liquid::after {
+  background: radial-gradient(16rem 16rem at var(--mx) var(--my), rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0) 60%);
+}
+html[data-theme="dark"] .featured-stack.is-stacked .post-item.liquid { background: var(--d-card); }
+/* Hairline edge with a lit top, in place of the light theme's black outline. */
+html[data-theme="dark"] :is(.post-item.liquid, .post-item.lg-tilt) {
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    0 14px 40px rgba(0, 0, 0, 0.3);
+}
+html[data-theme="dark"] :is(.post-item.liquid, .post-item.lg-tilt):is(:hover, .lg-active) {
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.17),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 18px 48px rgba(0, 0, 0, 0.5);
+}
+html[data-theme="dark"] .cover-badge {
+  background: rgba(13, 14, 17, 0.74);
+  border-color: rgba(255, 255, 255, 0.18);
+  color: var(--d-text);
+}
+html[data-theme="dark"] .cover-badge::after { filter: invert(1); }
+/* Third-party frame, shown as is; the radius matches its header so no white corners show. */
+html[data-theme="dark"] .adplist-embed {
+  border-radius: 18px;
+  background: transparent;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.3);
+}
+html[data-theme="dark"] .adplist-embed iframe { color-scheme: light; }
+html[data-theme="dark"] .featured-stack__back { background: rgba(0, 0, 0, calc(var(--stack-depth, 0) * 0.14)); }
+html[data-theme="dark"] .more-work-card__link:focus-visible { outline-color: var(--d-text); }
+
+/* Header, HUD, footer */
+html[data-theme="dark"] .shell-header { background: rgba(13, 14, 17, 0.86); }
+html[data-theme="dark"] .shell-footer { background: rgba(13, 14, 17, 0.55); }
+html[data-theme="dark"] :is(.shell-header, .shell-footer) {
+  border-color: rgba(255, 255, 255, 0.1);
+  color: var(--d-text);
+}
+html[data-theme="dark"] .shell-header .shell-pagenav a.shell-link { color: var(--d-mute); background: transparent; }
+html[data-theme="dark"] .shell-header .shell-pagenav a.shell-link:hover { color: var(--d-text); }
+html[data-theme="dark"] .shell-header .shell-pagenav a.shell-link.is-active { color: var(--d-text); background: var(--d-raise); }
+html[data-theme="dark"] :is(.shell-footer-copy, .shell-footer-base) { color: var(--d-mute); }
+html[data-theme="dark"] .shell-footer-base { border-top-color: var(--d-line); }
+html[data-theme="dark"] .shell-footer-social .hotlinks:is(:hover, :focus-visible)::after { background-color: var(--d-text); }
+html[data-theme="dark"] :is(.orb-cta, #sonic-toggle) {
+  color: var(--d-mute);
+  background: rgba(40, 43, 49, 0.6);
+  border-color: rgba(255, 255, 255, 0.16);
+}
+html[data-theme="dark"] :is(.orb-cta, #sonic-toggle):hover {
+  color: var(--d-text);
+  background: rgba(40, 43, 49, 0.9);
+  border-color: rgba(255, 255, 255, 0.32);
+}
+html[data-theme="dark"] .orb-cta .hud-value { color: var(--d-text); }
+html[data-theme="dark"] .orb-cta__icon,
+html[data-theme="dark"] #sonic-toggle[aria-pressed="true"],
+html[data-theme="dark"] #sonic-toggle[aria-pressed="true"] :is(.hud-value, .orb-cta__icon) { color: var(--d-mute); }
+html[data-theme="dark"] #sonic-toggle[aria-pressed="true"] .dot { background: #6d7076; }
+html[data-theme="dark"] #custom-cursor:is(.is-native, .is-over-media) { background-color: #ececea; }
+
+/* Password dialogs */
+html[data-theme="dark"] .pw-backdrop { background: rgba(0, 0, 0, 0.65); }
+html[data-theme="dark"] .pw-card { background: var(--d-card); border-color: var(--d-line); }
+html[data-theme="dark"] :is(.pw-title, .pw-btn--ghost) { color: var(--d-text); }
+html[data-theme="dark"] :is(.pw-eyebrow, .pw-desc, .pw-close) { color: var(--d-mute); }
+html[data-theme="dark"] .pw-close:hover { background: var(--d-raise); color: var(--d-text); }
+html[data-theme="dark"] .pw-input { background: var(--d-page); border-color: #6d7076; color: var(--d-text); }
+html[data-theme="dark"] .pw-input:focus-visible { border-color: #ffda08; }
+html[data-theme="dark"] .pw-btn--ghost { border-color: #6d7076; }
+html[data-theme="dark"] .pw-error { color: #ff8a80; }
+html[data-theme="dark"] :is(.pw-preview__slide, .pw-preview__slide picture, .pw-preview__slide img) {
+  background: var(--d-raise);
+  border-color: var(--d-line);
+}
+
+/* Chat */
+html[data-theme="dark"] :is(.gfq-panel, .vipul-chat-panel, .vipul-chat-form) { background: var(--d-card); border-color: var(--d-line); }
+html[data-theme="dark"] .vipul-chat-header {
+  background: var(--d-raise);
+  border-color: var(--d-line);
+}
+html[data-theme="dark"] .vipul-chat-header__title { color: var(--d-text); }
+html[data-theme="dark"] :is(.vipul-chat-header__sub, .vipul-chat-msg--system) { color: var(--d-mute); }
+html[data-theme="dark"] .vipul-chat-messages { background: var(--d-page); }
+html[data-theme="dark"] :is(.vipul-chat-msg--bot, .vipul-chat-typing, .vipul-chat-chip, .vipul-chat-close) {
+  background: var(--d-raise);
+  border-color: var(--d-line);
+  color: var(--d-text);
+}
+html[data-theme="dark"] .vipul-chat-typing span { background: var(--d-mute); }
+html[data-theme="dark"] .vipul-chat-chip:hover { background: var(--d-line); border-color: #ffda08; }
+html[data-theme="dark"] .vipul-chat-close:hover { background: var(--d-line); color: var(--d-text); }
+html[data-theme="dark"] .vipul-chat-input { background: var(--d-page); border-color: #6d7076; color: var(--d-text); }
+html[data-theme="dark"] .vipul-chat-input:focus-visible { border-color: #ffda08; }
+html[data-theme="dark"] .gfq-badge::after { background: var(--d-raise); }
+html[data-theme="dark"] .gfq-badge::before { border-top-color: var(--d-raise); }

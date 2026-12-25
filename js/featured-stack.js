@@ -30,7 +30,9 @@
       ? stack.previousElementSibling
       : null;
 
-  var STACK_GAP_REM = 2.4;
+  // 0 so the heading and the deck pin at the same scroll position; any extra
+  // gap here makes the space between them grow as the heading sticks.
+  var STACK_GAP_REM = 0;
   var STACK_LIP_REM = 2;      // desktop; phones use COMPACT_LIP_REM
   var COMPACT_LIP_REM = 0.875;
   var COMPACT_GAP_REM = 1;

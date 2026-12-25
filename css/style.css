@@ -994,12 +994,12 @@
 }
 .post-list:has(.featured-stack.is-stacked:not(.is-compact)) > .featured-stack__head {
     position: sticky;
-    top: calc(var(--shell-h, 64px) + var(--stack-head-offset, 0.8rem));
+    top: calc(var(--shell-h, 64px) + var(--stack-head-offset, 1.7rem));
     padding-bottom: 0.4rem;
     background: transparent;
 }
 .post-list:has(.featured-stack.is-stacked) {
-    --stack-head-offset: 0.8rem;
+    --stack-head-offset: 1.7rem; /* + 7px of line-height above the label = 24px under the header */
     overflow: visible;
 }
 .post-list:has(.featured-stack.is-compact) {
@@ -1035,7 +1035,7 @@
         var(--shell-h, 64px) +
         var(--stack-head-offset, 0px) +
         var(--stack-head-h, 0px) +
-        var(--stack-gap, 2.4rem)
+        var(--stack-gap, 0rem)
     );
     height: var(--stack-pin-h, auto);
     overflow: visible;
@@ -1942,6 +1942,58 @@ html.is-plain-surface::before {
 .liquid.more-work-card::before,
 .liquid.post-item.more-work-card::before {
     display: block !important;
+}
+
+/* GitHub graph: one column of the More grid, graph above the text. */
+.git-graph-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.2rem;
+    align-content: start;
+    container-type: inline-size;
+}
+.git-graph-card__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin: 0.5rem 0 0.6rem;
+}
+.git-graph-card__tags .ski-pill { margin: 0; }
+/* The embed breaks below 691px, so it keeps
+   its size and the panel scrolls instead; rtl makes it open on the latest months. */
+.git-graph {
+    direction: rtl;
+    min-width: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    border-radius: 4px;
+    background: #000; /* same as the embed */
+    color-scheme: dark;
+}
+.git-graph iframe {
+    display: block;
+    width: 691px;
+    max-width: none;
+    height: 157px;
+    margin: 0 auto;
+    border: 0;
+    clip-path: inset(4px); /* hides the embed's own rounded corners */
+    pointer-events: none; /* static picture: let swipes reach the panel */
+}
+/* Slightly too narrow: shrink the whole year to fit. Below 520px the labels would
+   get too small, so it stays full size and scrolls. */
+@container (min-width: 520px) and (max-width: 690.98px) {
+    .git-graph { overflow: clip; } /* nothing left to scroll to */
+    .git-graph iframe {
+        --fit: tan(atan2(100cqw, 691px)); /* panel width / graph width */
+        transform: scale(var(--fit));
+        transform-origin: top right;
+        margin-bottom: calc(157px * (var(--fit) - 1));
+    }
+}
+.git-graph:focus-visible {
+    outline: 2px solid #3096FF;
+    outline-offset: 3px;
 }
 
 /* ============================================================
