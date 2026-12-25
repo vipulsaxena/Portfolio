@@ -32,7 +32,7 @@
     document.querySelectorAll(".theme-switch").forEach(function (el) {
       el.setAttribute(
         "aria-label",
-        theme === "dark" ? "Switch to Designer, light mode" : "Switch to Developer, dark mode"
+        theme === "dark" ? "Switch to Designer, light mode" : "Switch to AI builder, dark mode"
       );
     });
     window.dispatchEvent(new CustomEvent("theme-change", { detail: { theme: theme } }));
