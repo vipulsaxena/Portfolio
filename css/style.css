@@ -1911,7 +1911,8 @@ html.is-plain-surface::before {
     -webkit-transition: none;
     transition: none;
 }
-.post-item.more-work-card figure.more-work-card__media img {
+.post-item.more-work-card figure.more-work-card__media img,
+.post-item.more-work-card figure.more-work-card__media video {
     position: static;
     top: auto;
     left: auto;
