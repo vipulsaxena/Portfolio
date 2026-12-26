@@ -74,11 +74,11 @@ html[data-theme="dark"] .theme-switch__knob { left: 0.715em; box-shadow: inset 0
   white-space: nowrap;
 }
 .theme-pair .theme-switch { font-size: 1em; }
-/* Small phones: the pair can't fit next to "I'm a", so let "developer" take the
-   next line rather than leave "a" stranded on a line of its own. */
-@media (max-width: 360px) {
+/* Phones: the pair is wider than the column, so it wraps like normal text. */
+@media (max-width: 430px) {
   .hero .theme-pair { display: inline; white-space: normal; }
-  .hero .theme-pair .theme-switch { vertical-align: -0.12em; margin: 0 0.26em; }
+  /* Centred, not on the baseline: Safari places an empty button's baseline lower. */
+  .hero .theme-pair .theme-switch { vertical-align: middle; top: -0.07em; margin: 0 0.26em; }
 }
 .theme-pair [data-theme-set] { cursor: pointer; color: #5f5f5f; }
 html:not([data-theme="dark"]) .theme-pair [data-theme-set="light"],
@@ -131,15 +131,37 @@ html[data-theme="dark"] .zoom-overlay { background: var(--d-page); }
    DARK_GLOW_OPACITY in js/custom.js. */
 html[data-theme="dark"]:not(.is-plain-surface) .orb-canvas { opacity: 0.12; }
 
+/* On home the dark blobs are patches of code symbols (js/glyph-field.js) in place
+   of the glow. */
+.glyph-field { display: none; }
+html[data-theme="dark"] .orb-canvas:has(+ .glyph-field) { visibility: hidden; }
+html[data-theme="dark"] .glyph-field {
+  display: block;
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  z-index: -2;
+  pointer-events: none;
+  opacity: 0.4;
+  transition: opacity 0.35s ease;
+}
+html[data-theme="dark"].is-plain-surface .glyph-field { opacity: 0; }
+
+/* Phones: js/dot-grid.js dims the dots itself in dark, so its words stay readable. */
+html[data-theme="dark"] .patterns--hero { opacity: 1; }
+
 /* Text */
 html[data-theme="dark"] :is(.post-item .title, .more-work-card__title) { color: var(--d-text); }
 html[data-theme="dark"] :is(.date, .post-item .description, .more-work-card__desc) { color: var(--d-mute); }
 html[data-theme="dark"] .theme-pair [data-theme-set="light"] { color: var(--d-mute); }
-/* Same palette hues, lifted so every palette stays readable on dark. */
+/* Same palette hues at the contrast they have in light mode (matchToDark in
+   js/custom.js). The hsl values only show until that has run. */
 html[data-theme="dark"] :is(.text-gradient, .theme-switch) {
-  --lum-text-1: hsl(var(--hue), 88%, 77%);
-  --lum-text-2: hsl(var(--hue-complimentary1), 88%, 77%);
-  --lum-text-3: hsl(var(--hue-complimentary2), 88%, 77%);
+  --lum-text-1: var(--lum-dark-1, hsl(var(--hue), 65%, 66%));
+  --lum-text-2: var(--lum-dark-2, hsl(var(--hue-complimentary1), 65%, 66%));
+  --lum-text-3: var(--lum-dark-3, hsl(var(--hue-complimentary2), 65%, 66%));
 }
 :where(html[data-theme="dark"]) a:link:not(.button) { background: rgba(255, 255, 255, 0.08); }
 html[data-theme="dark"] .post-item a:link { background: transparent; }

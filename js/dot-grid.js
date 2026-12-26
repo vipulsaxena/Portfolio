@@ -39,11 +39,10 @@
   var IDLE_INDEX = -1;
 
   // Tinted dots fade to `rim` at the edge of the pointer's reach, so it has to
-  // match the resting dot; otherwise the edge shows as a ring. `glow` lifts the
-  // tint toward white so deep blues never drop below the resting grey.
+  // match the resting dot; otherwise the edge shows as a ring.
   var LOOKS = {
-    light: { idle: "#000", rim: [12, 12, 12], minLift: 0.25, glow: 0 },
-    dark: { idle: "#8b8e95", rim: [139, 142, 149], minLift: 0, glow: 0.35 }
+    light: { idle: "#000", rim: [12, 12, 12], minLift: 0.25 },
+    dark: { idle: "#8b8e95", rim: [139, 142, 149], minLift: 0 }
   };
   var look = currentLook();
   var DOT_RADIUS = 1.2;
@@ -51,6 +50,151 @@
 
   // Room around the field so dots can bloom past its edges.
   var BLEED = 120;
+
+  // Dark mode: the dots gather into AI pieces around the pointer (see
+  // updateBuild). Each piece is a small dot matrix, tested cell by cell around
+  // the round cursor at 0,0, which sits in it as the missing part.
+  //   w, h   reach from its middle, in cells; ox: where that is, if not the cursor
+  //   slack  how far the cursor can slide inside before the piece follows
+  //   tint   0 for a part that is off, 1 for on; slide runs -1 to 1
+  //   extra  added dot radius; mark: drawn in the cursor's colour
+  var SPARK = { // the AI spark: its core
+    w: 7, h: 7, slack: 0,
+    has: function (x, y) {
+      return Math.pow(Math.abs(x), 0.75) + Math.pow(Math.abs(y), 0.75) < 4.32 || Math.abs(x - 6) + Math.abs(y + 5) < 1.1;
+    }
+  };
+  // Two sets, a slot each along the strip; a click swaps one for the other.
+  var SETS = [[
+    { // prompt box: the point that writes; what is behind it is written
+      w: 10, h: 3, slack: 7,
+      has: function (x, y) {
+        if (y === 0 && Math.abs(x) <= 7) return x !== -4 && x !== -1 && x !== 4;
+        return (Math.abs(x) === 10 && Math.abs(y) <= 2) || (Math.abs(y) === 3 && Math.abs(x) <= 9);
+      },
+      tint: function (x, y, slide) { return y !== 0 || x <= slide * 7 ? 1 : 0; }
+    },
+    { // neural network: the middle node
+      w: 10, h: 5, slack: 0,
+      points: network,
+      extra: function (x, y, node) { return node ? 5.5 : 0.3; }
+    },
+    SPARK,
+    { // chip: the core
+      w: 6, h: 6, slack: 0,
+      has: function (x, y) {
+        var a = Math.abs(x), b = Math.abs(y), m = Math.max(a, b);
+        return m === 2 || m === 4 || (m <= 6 && Math.min(a, b) <= 3 && Math.min(a, b) % 2 === 1);
+      }
+    },
+    { // bot: one of its eyes
+      w: 8, h: 6, ox: 3, slack: 0,
+      has: function (x, y) {
+        var c = Math.abs(x - 3);
+        if (y < -3) return c === 0 || (y === -6 && c === 1);
+        if (c === 8) return Math.abs(y) <= 1;
+        if (c > 6 || y > 5 || (c === 6 && (y === -3 || y === 5))) return false;
+        if (y === 3 && c <= 2) return false; // mouth
+        return Math.hypot(c - 3, y) > 1.9 || this.mark(x, y);
+      },
+      mark: function (x, y) { return Math.abs(x - 6) + Math.abs(y) <= 1; }
+    },
+    { // voice: the playhead
+      w: 10, h: 6, slack: 10,
+      has: function (x, y) { return x % 2 === 0 && Math.abs(y) <= VOICE[(x + 10) / 2]; },
+      tint: function (x, y, slide) { return x <= slide * 10 ? 1 : 0; }
+    }
+  ], [
+    { // chat: the middle of the three typing dots
+      w: 8, h: 5, slack: 0,
+      has: function (x, y) {
+        var body = Math.abs(x) <= 8 && Math.abs(y) <= 3 && !(Math.abs(x) === 8 && Math.abs(y) === 3);
+        var tail = (y === 4 && x >= -6 && x <= -4) || (y === 5 && x === -6);
+        return (body || tail) && (Math.hypot(Math.abs(x) - 4, y) > 1.5 || this.mark(x, y));
+      },
+      mark: function (x, y) { return Math.abs(Math.abs(x) - 4) + Math.abs(y) <= 1; }
+    },
+    { // model: what everything orbits
+      w: 8, h: 7, slack: 0,
+      points: orbits,
+      extra: function (x, y, node) { return node ? 3.6 : 0.8; }
+    },
+    { // magic wand: its glowing tip
+      w: 7, h: 7, slack: 0,
+      has: function (x, y) {
+        var a = Math.abs(x), b = Math.abs(y), m = Math.max(a, b);
+        if (x < 0 && y > 0) return Math.abs(x + y) < 1.1 && m > 1 && x > -8;
+        return (a === 0 || b === 0) ? m === 3 || m === 4 || m === 5 : a === b && (m === 3 || m === 4);
+      }
+    },
+    { // vision: the pupil
+      w: 9, h: 5, slack: 0,
+      has: function (x, y) {
+        var d = Math.hypot(x, y), lid = 5 * (1 - (x * x) / 90);
+        return Math.abs(Math.abs(y) - lid) < 0.6 || (d > 2.3 && d < 3.5);
+      }
+    },
+    { // code: what goes between the brackets
+      w: 9, h: 5, slack: 0,
+      has: function (x, y) { var n = Math.abs(x) + Math.abs(y); return Math.abs(y) <= 5 && (n === 8 || n === 9); }
+    },
+    { // image: the sun in the picture being made
+      w: 8, h: 7, ox: 3, slack: 0,
+      has: function (x, y) {
+        if (y < -4) return false;
+        var c = Math.abs(x - 3);
+        if (c === 8 || y === -4 || y === 7) return !(c === 8 && (y === -4 || y === 7));
+        return y > 6 - Math.max(3 - Math.abs(x + 1), 6 - Math.abs(x - 6));
+      }
+    }
+  ]];
+  var VOICE = [0, 2, 1, 4, 6, 3, 5, 2, 4, 1, 0];
+
+  // Two inputs, three hidden nodes, two outputs, joined by lines of dots.
+  function network() {
+    var layers = [[[-10, -3], [-10, 3]], [[0, -5], [0, 0], [0, 5]], [[10, -3], [10, 3]]];
+    var out = [];
+    layers.forEach(function (layer, n) {
+      layer.forEach(function (a) {
+        if (a[0] || a[1]) out.push({ x: a[0], y: a[1], node: true });
+        (layers[n + 1] || []).forEach(function (b) {
+          for (var i = 2; i <= 7; i++) out.push({ x: lerp(a[0], b[0], i / 9), y: lerp(a[1], b[1], i / 9) });
+        });
+      });
+    });
+    return out.sort(function (a, b) { return a.x - b.x || a.y - b.y; });
+  }
+
+  // Three tilted orbits, each carrying one body.
+  function orbits() {
+    var out = [];
+    [0, 1, 2].forEach(function (n) {
+      var tilt = n * Math.PI / 3;
+      for (var i = 0; i < 26; i++) {
+        var a = (i / 26) * Math.PI * 2, x = Math.cos(a) * 8, y = Math.sin(a) * 2.9;
+        out.push({
+          x: x * Math.cos(tilt) - y * Math.sin(tilt), y: x * Math.sin(tilt) + y * Math.cos(tilt),
+          node: i === [2, 11, 24][n]
+        });
+      }
+    });
+    return out.sort(function (a, b) { return a.x - b.x || a.y - b.y; });
+  }
+
+  var UNIT = 9; // px between dots in a piece
+  var KNOB = 11; // the custom cursor's radius (js/custom-cursor.js)
+  var COLOR_TURN = 45; // px of travel per radian of the colour wheel, so ~280 a turn
+  var CLEAR = 18; // room the dots leave around it
+  var TAP_MS = 4000; // how long a tapped piece stays
+  var narrow = false;
+  var topEdge = 0; // the site header's bottom edge, within the strip
+  var piece = null; // { shape, points, cx, cy }
+  var set = 0; // which of the two sets is up
+  var zone = -1;
+  var tap = null; // { x, y, t }
+  var knob = { x: 0, y: 0, a: 0 };
+  var CREAM = [240, 240, 238]; // the cursor's own colour
+  var OFF = [82, 86, 96]; // a part that is switched off
 
   // Intro: rows fade in one after another.
   var INTRO_ROW_MS = 90;
@@ -184,7 +328,7 @@
   function syncPalette() {
     var p = window.OrbPalette;
     if (!p || !p.colors || !p.colors.length) return;
-    palette = p.colors.slice();
+    palette = (look === LOOKS.dark && p.dark ? p.dark : p.colors).slice();
     rebuildColors();
   }
 
@@ -192,7 +336,8 @@
   syncPalette();
   window.addEventListener("theme-change", function () {
     look = currentLook();
-    colorCache = [];
+    syncPalette();
+    resetBuild();
     schedule();
   });
 
@@ -210,7 +355,6 @@
     var out = [];
     for (var i = 0; i < 3; i++) {
       var tint = lerpChannel(edge[i], coreRgb[i], coh);
-      tint += (255 - tint) * look.glow;
       out.push(Math.round(tint * lift + look.rim[i] * (1 - lift)));
     }
     return "rgb(" + out.join(",") + ")";
@@ -274,10 +418,15 @@
           cy: r * SPACING + SPACING / 2,
           x: 0,
           y: 0,
-          s: 1
+          s: 1,
+          e: 0, // dark mode: how much it belongs to a piece, 0 to 1
+          loose: 0.7 + Math.random() * 1.5, // how readily it is taken: low goes first
+          part: null // its place in the piece
         });
       }
     }
+
+    layoutBuild(rect);
 
     if (intro && !reduce) {
       introStart = performance.now();
@@ -286,11 +435,25 @@
     schedule();
   }
 
+  function liveRipples(now) {
+    // Drop expired ripples in place — filter() would allocate every frame.
+    for (var i = ripples.length - 1; i >= 0; i--) {
+      if (now - ripples[i].t >= RIPPLE_LIFE) ripples.splice(i, 1);
+    }
+    return ripples.length;
+  }
+
   function pushRipple(x, y, amp) {
     ripples.push({ x: x, y: y, t: performance.now(), amp: amp });
     if (ripples.length > MAX_RIPPLES) ripples.shift();
   }
 
+  // How quickly a dot follows: faster the nearer it is to the pointer (f, 0 to 1).
+  function followAt(f, step) {
+    return 1 - Math.pow(1 - (FOLLOW_MIN + f * (FOLLOW_MAX - FOLLOW_MIN)), step);
+  }
+
+  // Waves left by fast movement, at cx, cy.
   function rippleOffset(dot, now, reach) {
     var i;
     var rip;
@@ -391,6 +554,11 @@
       lastCol = lastRow = -1;
     }
 
+    if (look === LOOKS.dark) {
+      updateBuild(now, step, restFollow, lx, ly, introducing);
+      return;
+    }
+
     var radius = mode.radius;
     var reach = radius * 1.2;
     var maxScale = mode.max;
@@ -408,11 +576,7 @@
     var f;
     var follow;
 
-    // Drop expired ripples in place — filter() would allocate every frame.
-    for (i = ripples.length - 1; i >= 0; i--) {
-      if (now - ripples[i].t >= RIPPLE_LIFE) ripples.splice(i, 1);
-    }
-    live = ripples.length;
+    live = liveRipples(now);
     if (live) moving = true;
 
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -442,7 +606,7 @@
               mode.force(dx, dy, dist, f);
               targetX = outX;
               targetY = outY;
-              follow = 1 - Math.pow(1 - (FOLLOW_MIN + f * (FOLLOW_MAX - FOLLOW_MIN)), step);
+              follow = followAt(f, step);
 
               if (f > 0.08) ci = colorIndex(dx, dy, f);
             }
@@ -497,12 +661,229 @@
     else lastFrame = 0;
   }
 
+  /* ---- Dark mode: dots that build ----------------------------------------
+     Light mode's gesture with a different result: there the pointer pulls the
+     dots about, here they leave the grid and assemble into an AI piece
+     around it. No dots are added; the gap they leave shows where they came
+     from. Moving along the strip re-forms them into the next piece.
+     -------------------------------------------------------------------- */
+  function layoutBuild(rect) {
+    var header = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--shell-h")) || 64;
+    narrow = window.innerWidth <= 624; // where css/style.css fades the strip
+    topEdge = header - (rect.top + window.scrollY);
+    resetBuild();
+  }
+
+  function resetBuild() {
+    piece = null;
+    zone = -1;
+    tap = null;
+    dots.forEach(function (d) { d.part = null; d.x = d.y = d.e = 0; d.s = 1; });
+  }
+
+  function unit() { return narrow ? 7.5 : UNIT; }
+
+  function pointsOf(shape) {
+    if (shape.points) return shape.points();
+    var out = [], ox = shape.ox || 0;
+    for (var x = ox - shape.w; x <= ox + shape.w; x++) {
+      for (var y = -shape.h; y <= shape.h; y++) if (shape.has(x, y)) out.push({ x: x, y: y, dot: null });
+    }
+    return out; // column by column, like the grid dots that fill it
+  }
+
+  function form(shape, x, y) {
+    dots.forEach(function (d) { d.part = null; });
+    piece = { shape: shape, points: pointsOf(shape), cx: x, cy: y, fresh: true };
+  }
+
+  // The nearest dots take the free places; ones already placed keep theirs
+  // unless the pointer has clearly left them behind.
+  function recruit(x, y) {
+    var need = Math.min(piece.points.length, dots.length);
+    var near = dots.slice().sort(function (a, b) { return far(a) - far(b); }).slice(0, need);
+    // Everything behind the piece goes, then the grid thins out around it.
+    function far(d) {
+      var dx = Math.abs(d.cx - x - (piece.shape.ox || 0) * unit()), dy = Math.abs(d.cy - y);
+      if (dx < piece.shape.w * unit() + 12 && dy < piece.shape.h * unit() + 12) return dx * 0.01;
+      return Math.hypot(dx, dy * 0.6) * d.loose - (d.part ? 40 : 0);
+    }
+    near.forEach(function (d) { d.near = true; });
+    piece.points.forEach(function (p) {
+      if (p.dot && !p.dot.near) { p.dot.part = null; p.dot = null; }
+    });
+    var free = piece.points.filter(function (p) { return !p.dot; });
+    var idle = near.filter(function (d) { return !d.part; });
+    if (piece.fresh) {
+      idle.sort(function (a, b) { return a.cx - b.cx || a.cy - b.cy; });
+      piece.fresh = false;
+    }
+    idle.forEach(function (d, i) {
+      if (!free[i]) return;
+      free[i].dot = d;
+      d.part = free[i];
+    });
+    near.forEach(function (d) { d.near = false; });
+  }
+
+  // Where the piece is wanted: the pointer or a tap. Otherwise there is none.
+  function buildTarget(now, lx, ly) {
+    var h = field.clientHeight;
+    if (active && ly > -24 && ly < h + 34 && lx > -30 && lx < field.clientWidth + 30) {
+      return { x: lx, y: ly, knob: false };
+    }
+    var room = topEdge > 0 ? topEdge + 54 : h / 2; // phones: the strip runs under the header
+    if (tap) {
+      if (now - tap.t < TAP_MS) return { x: tap.x, from: tap.from, y: room, knob: true };
+      tap = null;
+    }
+    return null;
+  }
+
+  function wheelColor(ang) {
+    var turn = ang / (Math.PI * 2);
+    return edgeTable[Math.floor((turn - Math.floor(turn)) * ANG_STEPS) % ANG_STEPS];
+  }
+
+  function updateBuild(now, step, restFollow, lx, ly, introducing) {
+    var live = reduce ? 0 : liveRipples(now);
+    var reach = Math.max(mode.radius * 1.2, mode.radius * 3.4);
+    var spot = { cx: 0, cy: 0 };
+    var moving = !!(tap || live);
+    var at = buildTarget(now, lx, ly);
+    var u = unit();
+    var slide = 0;
+    var i, dot, p, tx, ty, d, k, rgb, tint, size, show, mark, extra, was, goal, c;
+
+    if (at) {
+      // The strip is split between the pieces, with some give at the borders.
+      var zones = SETS[set].length;
+      var place = ((at.from === undefined ? at.x : at.from) / field.clientWidth) * zones;
+      if (zone < 0 || place < zone - 0.12 || place > zone + 1.12) {
+        zone = Math.max(0, Math.min(zones - 1, Math.floor(place)));
+      }
+      var shape = SETS[set][zone];
+      if (!piece || piece.shape !== shape) form(shape, at.x, at.y);
+      var slack = shape.slack * u;
+      piece.cx = Math.max(at.x - slack, Math.min(at.x + slack, piece.cx));
+      piece.cy = at.y;
+      slide = slack ? (at.x - piece.cx) / slack : 0;
+      if (piece.fresh || piece.atX !== piece.cx || piece.atY !== piece.cy) {
+        recruit(piece.cx, piece.cy);
+        piece.atX = piece.cx;
+        piece.atY = piece.cy;
+      }
+    } else if (piece) {
+      piece = null;
+      zone = -1;
+      dots.forEach(function (o) { o.part = null; });
+    }
+
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, viewW, viewH);
+    ctx.translate(padL, BLEED);
+
+    for (i = 0; i < dots.length; i++) {
+      dot = dots[i];
+      p = dot.part;
+      tx = ty = 0;
+      show = 1;
+      if (p) {
+        tx = piece.cx + p.x * u;
+        ty = piece.cy + p.y * u;
+        // The cursor takes the place of the dots it covers.
+        show = smoothstep(Math.max(0, Math.min(1, (Math.hypot(tx - at.x, ty - at.y) - CLEAR + 5) / 5)));
+      }
+      // Same movement as light mode: ripples, then easing towards the target.
+      // Ripples shrink with the spacing, so they bend a piece, not scramble it.
+      if (live) {
+        spot.cx = p ? tx : dot.cx;
+        spot.cy = p ? ty : dot.cy;
+        rippleOffset(spot, now, reach);
+        d = p ? u / SPACING : 1;
+        tx += ripX * d;
+        ty += ripY * d;
+      }
+      if (p) {
+        tx -= dot.cx;
+        ty -= dot.cy;
+      }
+      d = p ? Math.hypot(at.x - dot.cx, at.y - dot.cy) / mode.radius : 1;
+      k = reduce ? 1 : p ? followAt(Math.max(0, 1 - d), step) : restFollow;
+      dot.x = lerp(dot.x, tx, k);
+      dot.y = lerp(dot.y, ty, k);
+      d = Math.hypot(tx - dot.x, ty - dot.y);
+      size = p ? 1 : 0;
+      mark = !!(p && piece.shape.mark && piece.shape.mark(p.x, p.y));
+      extra = p && piece.shape.extra ? piece.shape.extra(p.x, p.y, p.node) : narrow ? 1.3 : 1.7;
+      dot.r = lerp(dot.r || 1.7, p ? extra : 1.7, k);
+      dot.e = lerp(dot.e, size, k);
+      if (d > SETTLE || Math.abs(size - dot.e) > 0.004) moving = true;
+
+      tint = 1;
+      if (p) {
+        if (piece.shape.tint) tint = piece.shape.tint(p.x, p.y, slide);
+        // Light mode's colour wheel around the cursor. The piece moves with the
+        // cursor here, so the wheel is turned by how far the cursor has moved.
+        rgb = wheelColor(Math.atan2(p.y - 0.01, p.x - (piece.shape.ox || 0)) + (at.x + at.y) / COLOR_TURN);
+        if (mark) rgb = CREAM;
+        was = dot.rgb || rgb;
+        dot.rgb = [0, 0, 0];
+        for (c = 0; c < 3; c++) {
+          goal = mark ? rgb[c] : lerp(OFF[c], rgb[c], tint);
+          dot.rgb[c] = lerp(was[c], goal, Math.min(1, k * 1.4));
+          if (Math.abs(goal - dot.rgb[c]) > 1) moving = true;
+        }
+      }
+      ctx.globalAlpha = (introducing
+        ? smoothstep(Math.max(0, Math.min(1, (now - introStart - dot.row * INTRO_ROW_MS) / INTRO_FADE_MS)))
+        : 1) * (narrow ? lerp(0.45, 1, dot.e) : 1) * show;
+      rgb = dot.rgb || look.rim;
+      ctx.fillStyle = "rgb(" + look.rim.map(function (v, c) { return Math.round(lerp(v, rgb[c], dot.e)); }).join(",") + ")";
+      ctx.beginPath();
+      ctx.arc(dot.cx + dot.x, dot.cy + dot.y, DOT_RADIUS + dot.e * dot.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+
+    // With no cursor to be the missing part, draw one.
+    knob.a = lerp(knob.a, at && at.knob ? 1 : 0, reduce ? 1 : 1 - Math.pow(0.85, step));
+    if (at) { knob.x = at.x; knob.y = at.y; }
+    if (knob.a > 0.01) {
+      if (!at) moving = true;
+      ctx.fillStyle = "rgba(" + CREAM + "," + knob.a + ")";
+      ctx.beginPath();
+      ctx.arc(knob.x, knob.y, KNOB * (0.6 + 0.4 * knob.a), 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    if ((moving && !reduce) || introducing) schedule();
+    else lastFrame = 0;
+  }
+
+  // Swap sets: the dots glide over to the other set's piece, as a click does in
+  // light mode. On touch the first tap only shows a piece; the next one swaps.
+  function clickBuild(lx, ly, touch) {
+    if (!touch || tap) set = 1 - set;
+    if (touch) tap = { from: lx, x: Math.max(90, Math.min(field.clientWidth - 110, lx)), y: ly, t: performance.now() };
+    schedule();
+  }
+
   function schedule() {
     if (!raf) raf = requestAnimationFrame(update);
   }
 
+  var pressedBy = "";
+
   function onClick(e) {
     if (e.target.closest && e.target.closest("a, button, .tooltip, .theme-pair")) return;
+    if (look === LOOKS.dark) {
+      var rect = field.getBoundingClientRect();
+      var touch = pressedBy === "touch";
+      if (touch) active = false;
+      clickBuild(e.clientX - rect.left, e.clientY - rect.top, touch);
+      return;
+    }
     cycleMode();
   }
 
@@ -535,6 +916,7 @@
 
   if (!reduce) {
     hero.addEventListener("pointermove", function (e) {
+      if (e.pointerType === "touch" && look === LOOKS.dark) return; // taps build there
       var rect = field.getBoundingClientRect();
       var nlx = e.clientX - rect.left;
       var nly = e.clientY - rect.top;
@@ -577,6 +959,8 @@
     }, { passive: true });
   }
 
+  // Safari on iPhone calls the click after a tap a mouse click, so go by the press.
+  hero.addEventListener("pointerdown", function (e) { pressedBy = e.pointerType; });
   hero.addEventListener("click", onClick);
 
   // Scrolling moves the field under a still pointer.

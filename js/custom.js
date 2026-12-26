@@ -32,6 +32,71 @@ function hslToHex(h, s, l) {
   return `#${f(0)}${f(8)}${f(4)}`;
 }
 
+/* ---- Dark theme colours --------------------------------------------------
+   Each palette colour matched to near-black, with light mode as the baseline:
+   - hue is kept (OKLCH, so blues and yellows don't drift);
+   - contrast is light mode's average on white, APCA Lc 53. APCA because it
+     allows for light-on-dark looking stronger than dark-on-light;
+   - chroma is 75% of light's, as saturated colour glows on near-black.
+   ----------------------------------------------------------------------- */
+const DARK_BG = [13, 14, 17]; // --d-page in css/theme.css
+const DARK_CONTRAST = 53;
+const DARK_CHROMA = 0.75;
+
+const toLinear = (v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
+const toGamma = (v) => (v <= 0.0031308 ? 12.92 * v : 1.055 * v ** (1 / 2.4) - 0.055);
+
+// APCA 0.1.9 screen luminance (channels 0 to 1).
+function apcaY([r, g, b]) {
+  const y = 0.2126729 * r ** 2.4 + 0.7151522 * g ** 2.4 + 0.072175 * b ** 2.4;
+  return y < 0.022 ? y + (0.022 - y) ** 1.414 : y;
+}
+const DARK_BG_Y = apcaY(DARK_BG.map((v) => v / 255));
+
+function contrastOnDark(rgb) {
+  return -((DARK_BG_Y ** 0.65 - apcaY(rgb) ** 0.62) * 1.14 + 0.027) * 100;
+}
+
+function oklabToRgb(L, a, b) {
+  const l = (L + 0.3963377774 * a + 0.2158037573 * b) ** 3;
+  const m = (L - 0.1055613458 * a - 0.0638541728 * b) ** 3;
+  const s = (L - 0.0894841775 * a - 1.291485548 * b) ** 3;
+  return [
+    4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s,
+    -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s,
+    -0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s
+  ];
+}
+
+function matchToDark(hex) {
+  const n = parseInt(hex.slice(1), 16);
+  const [r, g, b] = [n >> 16, (n >> 8) & 255, n & 255].map((v) => toLinear(v / 255));
+  const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b);
+  const m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b);
+  const s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
+  const a0 = (1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s) * DARK_CHROMA;
+  const b0 = (0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s) * DARK_CHROMA;
+
+  // Chroma eases off only where the screen can't show the colour.
+  const colourAt = (L) => {
+    let rgb;
+    for (let k = 1; k > 0.02; k *= 0.97) {
+      rgb = oklabToRgb(L, a0 * k, b0 * k);
+      if (rgb.every((v) => v >= -0.0005 && v <= 1.0005)) break;
+    }
+    return rgb.map((v) => toGamma(Math.min(1, Math.max(0, v))));
+  };
+
+  let lo = 0.3;
+  let hi = 1;
+  for (let i = 0; i < 20; i++) {
+    const mid = (lo + hi) / 2;
+    if (contrastOnDark(colourAt(mid)) < DARK_CONTRAST) lo = mid;
+    else hi = mid;
+  }
+  return "#" + colourAt(hi).map((v) => Math.round(v * 255).toString(16).padStart(2, "0")).join("");
+}
+
 // Compact 2D simplex noise (adapted from simplex-noise.js by Jonas Wagner, MIT)
 function makeNoise2D(rand = Math.random) {
   const F2 = 0.5 * (Math.sqrt(3) - 1);
@@ -158,6 +223,7 @@ class ColorPalette {
       this.complimentaryColor1,
       this.complimentaryColor2
     ];
+    this.darkChoices = this.colorChoices.map(matchToDark);
   }
 
   next() {
@@ -191,6 +257,9 @@ class ColorPalette {
       "--lum-text-3",
       this.complimentaryColor2
     );
+    this.darkChoices.forEach((c, i) => {
+      document.documentElement.style.setProperty(`--lum-dark-${i + 1}`, c);
+    });
   }
 }
 
@@ -438,6 +507,9 @@ for (let i = 0; i < 10; i++) {
   orbs.push(orb);
 }
 
+// In dark mode home draws these same blobs as symbols (js/glyph-field.js).
+window.OrbField = orbs;
+
 const heroGreeting = document.querySelector(".hero-greeting.text-gradient");
 let heroWashPhase = 0;
 
@@ -489,10 +561,30 @@ let orbPauseTimer = 0;
 function setOrbsPaused(paused) {
   if (orbsPaused === paused) return;
   orbsPaused = paused;
-  if (paused) app.ticker.remove(app.render, app);
-  else app.ticker.add(app.render, app, PIXI.UPDATE_PRIORITY.LOW);
+  syncDrawing();
   syncTicker();
 }
+
+// Dark home shows symbols instead (js/glyph-field.js): the blobs keep drifting,
+// but the hidden glow isn't drawn.
+let orbsDrawing = true;
+
+function syncDrawing() {
+  const symbols =
+    document.documentElement.getAttribute("data-theme") === "dark" &&
+    !!document.querySelector(".glyph-field");
+  const draw = !orbsPaused && !symbols;
+  if (orbsDrawing === draw) return;
+  orbsDrawing = draw;
+  if (draw) {
+    app.ticker.add(app.render, app, PIXI.UPDATE_PRIORITY.LOW);
+    app.render(); // a fresh frame for the fade to light
+  } else {
+    app.ticker.remove(app.render, app);
+  }
+}
+window.addEventListener("theme-change", syncDrawing);
+window.addEventListener("load", syncDrawing); // the symbols load after this file
 
 // With the orbs paused and no wash on screen, nothing needs a frame: stop the
 // ticker entirely so the page sits idle (it otherwise runs at the display rate).
@@ -531,7 +623,8 @@ syncOrbVisibility();
 
 function updateColorBadge() {
   const name = colorPalette.name;
-  const colors = colorPalette.colorChoices;
+  const dark = document.documentElement.getAttribute("data-theme") === "dark";
+  const colors = dark ? colorPalette.darkChoices : colorPalette.colorChoices;
   document.querySelectorAll(".overlay__btn--colors").forEach((btn) => {
     const dots = btn.querySelectorAll(".dot");
     dots.forEach((dot, i) => {
@@ -549,7 +642,8 @@ function updateColorBadge() {
 function publishOrbPalette() {
   window.OrbPalette = {
     base: colorPalette.baseColor,
-    colors: colorPalette.colorChoices.slice()
+    colors: colorPalette.colorChoices.slice(),
+    dark: colorPalette.darkChoices.slice() // the same colours, matched to near-black
   };
   window.dispatchEvent(
     new CustomEvent("orb-palette-change", { detail: window.OrbPalette })
@@ -558,6 +652,7 @@ function publishOrbPalette() {
 
 updateColorBadge();
 publishOrbPalette();
+window.addEventListener("theme-change", updateColorBadge);
 
 const colorsBtns = document.querySelectorAll(".overlay__btn--colors");
 colorsBtns.forEach((colorsBtn) => {
