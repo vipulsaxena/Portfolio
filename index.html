@@ -95,13 +95,13 @@
     <script src="js/theme.js"></script>
     <script src="js/media-skeletons.js"></script>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap">
-    <link rel="stylesheet" href="css/style.css?v=45">
+    <link rel="stylesheet" href="css/style.css?v=46">
     <link href="css/zoom.css" rel="stylesheet">
     <link rel="stylesheet" href="css/shell.css">
     <link rel="stylesheet" href="css/portfolio-gate-previews.css">
     <link rel="stylesheet" href="css/custom-cursor.css">
     <link rel="stylesheet" href="css/vipul-chat.css?v=16">
-    <link rel="stylesheet" href="css/theme.css?v=6">
+    <link rel="stylesheet" href="css/theme.css?v=7">
     <script src="js/follow-me-bootstrap.js"></script>
     <script src="js/portfolio-gate.js?v=2"></script>
 </head>
@@ -392,7 +392,16 @@
                         <span class="app-shelf__name">Vibe.type</span>
                     </a>
                     <div class="app-shelf__app app-shelf__app--soon" role="listitem" aria-label="Another experiment, coming soon">
-                        <span class="app-shelf__icon app-shelf__icon--placeholder" aria-hidden="true"></span>
+                        <svg class="app-shelf__icon app-shelf__icon--placeholder" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+                            <defs><clipPath id="app-grid-clip"><rect x="1" y="1" width="98" height="98" rx="22"/></clipPath></defs>
+                            <rect class="app-shelf__grid-tile" x="1" y="1" width="98" height="98" rx="22"/>
+                            <g class="app-shelf__grid-lines" clip-path="url(#app-grid-clip)">
+                                <path d="M1 1 99 99M99 1 1 99M50 1V99M1 50H99M24 1V99M76 1V99M1 24H99M1 76H99"/>
+                                <circle cx="50" cy="50" r="38"/>
+                                <circle cx="50" cy="50" r="24"/>
+                                <circle cx="50" cy="50" r="15.5"/>
+                            </g>
+                        </svg>
                         <span class="app-shelf__name" aria-hidden="true">Coming soon</span>
                     </div>
                 </div>
