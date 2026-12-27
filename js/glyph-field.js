@@ -42,8 +42,11 @@
   var BEHIND_TEXT = 0.6;
   var REACH = 170;
   var SHADE_PX = 6; // the shade is all soft gradients, so it is kept small
-  var shade = document.createElement("canvas");
-  var shadeAt = null; // { x, y, w, h } in page coordinates
+  // Text the symbols dim behind: the hero heading, and the footer's text,
+  // where the blobs show again at the end of the page.
+  var SHADED = [heading].concat(Array.prototype.slice.call(
+    document.querySelectorAll(".shell-footer-lead, .shell-footer-base")));
+  var shades = []; // { canvas, x, y, w, h }, position in page coordinates
   var raf = 0, last = 0;
 
   canvas.className = "glyph-field";
@@ -67,11 +70,11 @@
     mtx.fillText(GLYPHS[Math.floor(Math.random() * GLYPHS.length)], (c + 0.5) * CELL_W, (r + 0.5) * CELL_H);
   }
 
-  // A soft shadow of the heading, used to dim the symbols around it.
-  function shadeHeading() {
+  // A soft shadow of a block of text, used to dim the symbols around it.
+  function shadeText(el) {
     var range = document.createRange();
-    var walker = document.createTreeWalker(heading, NodeFilter.SHOW_TEXT);
-    var toggle = heading.querySelector(".theme-switch");
+    var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    var toggle = el.querySelector(".theme-switch");
     var rects = [];
     while (walker.nextNode()) {
       range.selectNodeContents(walker.currentNode);
@@ -79,8 +82,8 @@
     }
     if (toggle) rects.push(toggle.getBoundingClientRect());
     rects = rects.filter(function (q) { return q.width > 1 && q.height > 1; });
-    shadeAt = null;
-    if (!rects.length) return;
+    if (!rects.length) return null;
+    var shade = document.createElement("canvas");
 
     var l = Infinity, t = Infinity, right = -Infinity, b = -Infinity;
     rects.forEach(function (q) {
@@ -104,7 +107,11 @@
       }
     }
     stx.putImageData(img, 0, 0);
-    shadeAt = { x: l + window.scrollX, y: t + window.scrollY, w: shade.width * SHADE_PX, h: shade.height * SHADE_PX };
+    return { canvas: shade, x: l + window.scrollX, y: t + window.scrollY, w: shade.width * SHADE_PX, h: shade.height * SHADE_PX };
+  }
+
+  function shadeAll() {
+    shades = SHADED.map(shadeText).filter(Boolean);
   }
 
   function build() {
@@ -125,7 +132,7 @@
     mtx.fillStyle = "#fff";
     for (var r = 0; r < rows; r++) for (var c = 0; c < cols; c++) drawGlyph(c, r);
 
-    shadeHeading();
+    shadeAll();
     paint();
     wake();
   }
@@ -146,10 +153,11 @@
       ctx.fillRect(orb.x - r, orb.y - r, r * 2, r * 2);
     });
 
-    if (shadeAt && shadeAt.y + shadeAt.h > window.scrollY) {
-      ctx.globalCompositeOperation = "destination-out";
-      ctx.drawImage(shade, shadeAt.x - window.scrollX, shadeAt.y - window.scrollY, shadeAt.w, shadeAt.h);
-    }
+    ctx.globalCompositeOperation = "destination-out";
+    shades.forEach(function (sh) {
+      var y = sh.y - window.scrollY;
+      if (y + sh.h > 0 && y < h) ctx.drawImage(sh.canvas, sh.x - window.scrollX, y, sh.w, sh.h);
+    });
 
     ctx.globalCompositeOperation = "destination-in";
     ctx.setTransform(1, 0, 0, 1, 0, 0);
@@ -189,6 +197,16 @@
   if (still) {
     window.addEventListener("scroll", function () { if (isDark() && w) paint(); }, { passive: true });
   }
+  // Content above the footer (images, the card stack) can change the page's
+  // height after load, which moves the footer's text: redo the shades.
+  var reshade;
+  if (window.ResizeObserver) {
+    new ResizeObserver(function () {
+      clearTimeout(reshade);
+      reshade = setTimeout(function () { if (isDark() && w) { shadeAll(); paint(); } }, 200);
+    }).observe(document.body);
+  }
+
   var timer;
   window.addEventListener("resize", function () {
     clearTimeout(timer);
