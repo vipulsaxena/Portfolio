@@ -215,7 +215,14 @@ html[data-theme="dark"] .more-work-card__link:focus-visible { outline-color: var
 
 /* Header, HUD, footer */
 html[data-theme="dark"] .shell-header { background: rgba(13, 14, 17, 0.86); }
-html[data-theme="dark"] .shell-footer { background: rgba(13, 14, 17, 0.55); }
+/* Light's frosted footer lets the glow bleed through; a blur would smear the
+   dark symbol blobs (js/glyph-field.js) away, so dark keeps only a light tint
+   and the blobs show behind the footer as they do in the hero. */
+html[data-theme="dark"] .shell-footer {
+  background: rgba(13, 14, 17, 0.2);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
 html[data-theme="dark"] :is(.shell-header, .shell-footer) {
   border-color: rgba(255, 255, 255, 0.1);
   color: var(--d-text);
