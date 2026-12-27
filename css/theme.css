@@ -213,6 +213,14 @@ html[data-theme="dark"] .adplist-embed iframe { color-scheme: light; }
 html[data-theme="dark"] .featured-stack__back { background: rgba(0, 0, 0, calc(var(--stack-depth, 0) * 0.14)); }
 html[data-theme="dark"] .more-work-card__link:focus-visible { outline-color: var(--d-text); }
 
+html[data-theme="dark"] .post-item.more-work-card figure.more-work-card__media--app {
+  background:
+    radial-gradient(60% 80% at 20% 20%, rgba(122, 162, 255, 0.22), transparent 70%),
+    radial-gradient(60% 80% at 85% 25%, rgba(255, 190, 150, 0.16), transparent 70%),
+    radial-gradient(70% 90% at 75% 95%, rgba(214, 90, 220, 0.22), transparent 70%),
+    var(--d-card);
+}
+
 /* Header, HUD, footer */
 html[data-theme="dark"] .shell-header { background: rgba(13, 14, 17, 0.86); }
 /* Light's frosted footer lets the glow bleed through; a blur would smear the

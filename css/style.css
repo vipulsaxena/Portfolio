@@ -1925,6 +1925,30 @@ html.is-plain-surface::before {
     vertical-align: top;
     border-radius: 0;
 }
+/* App tiles (Vibe coded experiments): the icon whole, never cropped, on a
+   soft wash of its own glow. */
+.post-item.more-work-card figure.more-work-card__media--app {
+    background:
+        radial-gradient(60% 80% at 20% 20%, rgba(122, 162, 255, 0.35), transparent 70%),
+        radial-gradient(60% 80% at 85% 25%, rgba(255, 190, 150, 0.35), transparent 70%),
+        radial-gradient(70% 90% at 75% 95%, rgba(214, 90, 220, 0.3), transparent 70%),
+        #f1eef8;
+}
+.post-item.more-work-card figure.more-work-card__media--app img {
+    /* Out of flow, so the file's own size can't stretch the frame. */
+    position: absolute;
+    top: 12%;
+    left: 50%;
+    width: auto;
+    height: 76%;
+    aspect-ratio: 1;
+    transform: translateX(-50%);
+    filter: drop-shadow(0 6px 14px rgba(70, 40, 140, 0.25));
+}
+.more-work-card__out {
+    font-weight: 400;
+    opacity: 0.5;
+}
 .more-work-card__title {
     font-family: "Inter", sans-serif;
     font-size: 1.6rem;
