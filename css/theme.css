@@ -213,6 +213,11 @@ html[data-theme="dark"] .adplist-embed iframe { color-scheme: light; }
 html[data-theme="dark"] .featured-stack__back { background: rgba(0, 0, 0, calc(var(--stack-depth, 0) * 0.14)); }
 html[data-theme="dark"] .more-work-card__link:focus-visible { outline-color: var(--d-text); }
 
+html[data-theme="dark"] .app-shelf__app { color: var(--d-text); }
+html[data-theme="dark"] .app-shelf__icon--placeholder { color: #5d626b; }
+html[data-theme="dark"] .app-shelf__grid-tile { fill: var(--d-card); }
+html[data-theme="dark"] .app-shelf__app--soon .app-shelf__name { color: var(--d-mute); }
+
 /* Header, HUD, footer */
 html[data-theme="dark"] .shell-header { background: rgba(13, 14, 17, 0.86); }
 /* Light's frosted footer lets the glow bleed through; a blur would smear the
