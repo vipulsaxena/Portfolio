@@ -1952,6 +1952,9 @@ html.is-plain-surface::before {
 }
 .app-shelf__icon {
     display: block;
+    /* The site's touch icons are full squares (iOS masks them), so round
+       them here, with the same corner as the placeholder tile. */
+    border-radius: 22.3%;
     width: 8.8rem;
     height: 8.8rem;
     transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
