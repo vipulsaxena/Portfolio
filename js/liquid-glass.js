@@ -5,7 +5,8 @@
  * The glass look is pure CSS (frosted backdrop + specular highlights). This
  * script only adds cheap touches:
  *   - a cursor-follow sheen by updating --mx/--my CSS variables (rAF-batched)
- *   - a cursor-position 3D tilt on .liquid and .lg-tilt cards (4deg max)
+ *   - a cursor-position 3D tilt on .liquid and .lg-tilt cards (4deg max), and on
+ *     bare .lg-tilt-icon images (app icons: no glass frame, a steeper tilt)
  *   - a press/touch ripple on any click (full-page surface layer, luminescence-tinted)
  *
  * Card sheen stays on .liquid only. Sound is handled by sonic.js.
@@ -24,7 +25,7 @@
   var PRESS_DELAY_MS = 90;    // a scroll gets this long to move before a card shows as pressed
   var LUMINANCE_INFLUENCE = 1;
   var rippleCore = "255,255,255";
-  var TILT_SEL = ".liquid, .lg-tilt";
+  var TILT_SEL = ".liquid, .lg-tilt, .lg-tilt-icon";
   var MAX_TILT = 4;
   var TILT_PERSPECTIVE = 1000;
   var TILT_FOLLOW = 0.16;
@@ -151,13 +152,13 @@
     document.addEventListener("pointercancel", function () { down = null; });
   }
 
-  function setTilt(card, rotateX, rotateY) {
+  function setTilt(card, rotateX, rotateY, perspective) {
     if (Math.abs(rotateX) < TILT_EPS && Math.abs(rotateY) < TILT_EPS) {
       card.style.removeProperty("transform");
       return;
     }
     card.style.transform =
-      "perspective(" + TILT_PERSPECTIVE + "px) rotateX(" +
+      "perspective(" + (perspective || TILT_PERSPECTIVE) + "px) rotateX(" +
       rotateX.toFixed(3) + "deg) rotateY(" + rotateY.toFixed(3) + "deg)";
   }
 
@@ -248,7 +249,7 @@
           if (!state.active) state.card.style.removeProperty("will-change");
         }
 
-        setTilt(state.card, state.curX, state.curY);
+        setTilt(state.card, state.curX, state.curY, state.perspective);
       });
 
       if (running) scheduleLoop();
@@ -262,8 +263,8 @@
       var my = clamp(clientY - r.top, 0, h);
       var nx = smoothAxis((mx / w) * 2 - 1);
       var ny = smoothAxis((my / h) * 2 - 1);
-      state.tgtX = -ny * MAX_TILT;
-      state.tgtY = nx * MAX_TILT;
+      state.tgtX = -ny * state.maxTilt;
+      state.tgtY = nx * state.maxTilt;
       if (state.isLiquid) {
         state.card.style.setProperty("--mx", mx + "px");
         state.card.style.setProperty("--my", my + "px");
@@ -355,8 +356,12 @@
     });
 
     cards.forEach(function (card) {
+      // A small element needs a steeper angle and a closer eye for the same
+      // tilt to read: data-tilt-max (deg) and data-tilt-perspective (px).
       states.push({
         card: card,
+        maxTilt: parseFloat(card.getAttribute("data-tilt-max")) || MAX_TILT,
+        perspective: parseFloat(card.getAttribute("data-tilt-perspective")) || TILT_PERSPECTIVE,
         isLiquid: card.classList.contains("liquid"),
         active: false,
         curX: 0,
