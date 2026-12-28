@@ -1957,14 +1957,18 @@ html.is-plain-surface::before {
     border-radius: 22.3%;
     width: 8.8rem;
     height: 8.8rem;
-    transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
-.app-shelf__app:hover .app-shelf__icon,
-.app-shelf__app:focus-visible .app-shelf__icon {
-    transform: translateY(-3px) scale(1.04);
+/* The cards' hover, on the icon itself (no frame): liquid-glass.js tilts
+   it toward the cursor and sets .lg-active, which lifts it on a shadow
+   that follows the icon's own corner. Same shadow and easing as the cards. */
+.lg-tilt-icon {
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0), 0 14px 40px rgba(0, 0, 0, 0);
+    transition: box-shadow 0.38s cubic-bezier(0.4, 0, 0.2, 1);
 }
-.app-shelf__app:active .app-shelf__icon {
-    transform: scale(0.96);
+.lg-tilt-icon.lg-active,
+.app-shelf__app:focus-visible .lg-tilt-icon {
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08), 0 14px 40px rgba(0, 0, 0, 0.10);
+    transition: box-shadow 1.45s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .app-shelf__app:focus-visible {
     outline: 2px solid currentColor;
@@ -1997,7 +2001,7 @@ html.is-plain-surface::before {
 .app-shelf__app--soon { cursor: default; }
 .app-shelf__app--soon .app-shelf__name { color: #8a8a8a; }
 @media (prefers-reduced-motion: reduce) {
-    .app-shelf__icon { transition: none; }
+    .lg-tilt-icon { transition: none; }
 }
 .more-work-card__title {
     font-family: "Inter", sans-serif;
