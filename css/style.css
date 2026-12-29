@@ -1998,6 +1998,9 @@ html.is-plain-surface::before {
     stroke: currentColor;
     stroke-width: 0.9;
 }
+/* An app whose brand turns its icon over with the theme (Xylo: a dark
+   plate vanishes on a dark page). theme.css swaps the two. */
+.app-shelf__icon--on-dark { display: none; }
 .app-shelf__app--soon { cursor: default; }
 .app-shelf__app--soon .app-shelf__name { color: #8a8a8a; }
 @media (prefers-reduced-motion: reduce) {
