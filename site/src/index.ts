@@ -34,16 +34,17 @@ const redirect = (location: string, status: number, cookies: string[] = []) => {
 };
 
 /** ?password= links: check it, then take it out of the address either way. */
-async function passwordLink(request: Request, env: Env, url: URL): Promise<Response> {
+async function passwordLink(request: Request, env: Env, url: URL, path: string): Promise<Response> {
   const password = url.searchParams.get("password");
   url.searchParams.delete("password");
   const ok = !(await overLimit(request, env.ATTEMPTS)) && (await checkPassword(password, env));
-  return redirect(url.pathname + url.search, 302, ok ? await signIn("all", env) : []);
+  // From the cleaned path: a raw one such as //other.site/ would leave this site.
+  return redirect(`/${path.replace(/(^|\/)index\.html$/, "$1")}${url.search}`, 302, ok ? await signIn("all", env) : []);
 }
 
 async function lockedFile(request: Request, env: Env, url: URL, path: string): Promise<Response | null> {
   const gate = gatePage(path);
-  if (gate && url.searchParams.has("password")) return passwordLink(request, env, url);
+  if (gate && url.searchParams.has("password")) return passwordLink(request, env, url, path);
   if (!opens(await readSession(request, env), path)) return gate ?? reply(401, { error: "locked" });
 
   const file = await fetchFile(env.VAULT, path, request);

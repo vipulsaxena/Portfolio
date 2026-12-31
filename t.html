@@ -802,36 +802,6 @@
 <!-- Lightbox overlay -->
 <div id="lightbox" aria-hidden="true"><img alt="Expanded view"></div>
 
-<!-- Password gate validation -->
-<script>
-  (function(){
-    var PASSWORD = "portfolio26";
-    var gate  = document.getElementById("olxGate");
-    var form  = document.getElementById("olxGateForm");
-    var input = document.getElementById("olxGateInput");
-    var error = document.getElementById("olxGateError");
-    if (!gate || !form) return;
-
-    if (window.__gateAllow) {
-      document.documentElement.classList.remove("olx-locked");
-      gate.remove();
-      return;
-    }
-
-    setTimeout(function(){ input && input.focus(); }, 80);
-    form.addEventListener("submit", function(e){
-      e.preventDefault();
-      if (input.value === PASSWORD) {
-        try { sessionStorage.setItem("olxAccessGranted", "1"); } catch(_){}
-        document.documentElement.classList.remove("olx-locked");
-        gate.remove();
-      } else {
-        error.hidden = false; input.focus(); input.select();
-      }
-    });
-  })();
-</script>
-
 <!-- Deck engine — chapters (Highlights / Case study), grouped dots, skip, lightbox -->
 <script>
 (function () {

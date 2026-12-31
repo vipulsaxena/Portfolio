@@ -125,7 +125,6 @@
 
   /** Asks the server to open the case studies to followers of this session. */
   function ensureAccess() {
-    if (/(?:^|;\s*)folio_ui=/.test(document.cookie)) return Promise.resolve();
     return fetch("/auth/follow", {
       method: "POST",
       headers: { "Content-Type": "application/json" },

@@ -6,7 +6,7 @@ export default defineConfig({
   outputDir: "./test-results",
   timeout: 45_000,
   fullyParallel: true,
-  workers: 4,
+  workers: process.env.SITE_URL ? 1 : 4,
   reporter: "line",
   use: { baseURL, launchOptions: process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {} },
   webServer: process.env.SITE_URL ? undefined : [

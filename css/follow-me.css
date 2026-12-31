@@ -116,7 +116,7 @@
 .present-form .pw-form label{ display:block; margin:16px 0 6px; font-weight:600; }
 .present-form .pw-input{ display:block; box-sizing:border-box; width:100%; padding:14px 16px; border:1px solid #e7e7e7; border-radius:8px; font:inherit; }
 .present-form .pw-input:focus-visible{ outline:none; border-color:#ffda08; box-shadow:0 0 0 3px rgba(255,218,8,.35); }
-.present-error{ color:#e0362f; font-size:.9rem; font-weight:600; }
+.present-form .present-error{ color:#e0362f; font-size:.9rem; font-weight:600; }
 .follow-nav-badge{
   display:inline-flex; align-items:center; gap:6px;
   margin-left:0; margin-right:8px; padding:6px 10px; border-radius:999px;

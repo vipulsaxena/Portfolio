@@ -1,7 +1,6 @@
-import { test, expect, unlock, rewriteApi, PASSWORD } from "./helpers.mjs";
+import { test, expect, unlock, rewriteApi, CHAT, PASSWORD } from "./helpers.mjs";
 
-test.skip(!!process.env.SITE_URL, "needs the local chat Worker");
-const CHAT = "http://localhost:8787";
+test.skip(!!process.env.SITE_URL && !process.env.CHAT_URL, "set CHAT_URL to the chat Worker behind SITE_URL");
 
 async function start(context) {
   const res = await context.request.post("/api/present/start");
@@ -22,6 +21,22 @@ test("a live link opens the case studies but not portfolio27", async ({ browser,
   expect((await audience.request.get("/portfolio27/portfolio27.js")).status()).toBe(401);
   // Followers cannot start sessions of their own to let others in.
   expect((await audience.request.post("/api/present/start")).status()).toBe(401);
+  await audience.close();
+});
+
+test("a leftover label from an old visit does not keep a follower out", async ({ browser, context, baseURL }) => {
+  await unlock(context);
+  const { sessionId } = await start(context);
+  const audience = await browser.newContext({ baseURL });
+  await audience.route((url) => ![baseURL, CHAT].includes(url.origin), (r) => r.abort());
+  await rewriteApi(audience);
+  await audience.addCookies([{ name: "folio_ui", value: "all", url: baseURL }]);
+  const viewer = await audience.newPage();
+  const asked = viewer.waitForResponse("**/auth/follow");
+  await viewer.goto(`/?f=${sessionId}`);
+  expect((await asked).status()).toBe(204);
+  await viewer.goto("/raisin.html");
+  await expect(viewer.locator("header.shell-header")).toBeVisible();
   await audience.close();
 });
 
@@ -46,7 +61,7 @@ test("the follower moves with the presenter, Raisin then OLX, until the end", as
   const link = await page.locator("#present-share-url").textContent();
 
   const audience = await browser.newContext({ baseURL });
-  await audience.route((url) => !["8790", "8787"].includes(url.port), (r) => r.abort());
+  await audience.route((url) => ![baseURL, CHAT].includes(url.origin), (r) => r.abort());
   await rewriteApi(audience);
   const viewer = await audience.newPage();
   await viewer.goto(link);

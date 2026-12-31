@@ -116,6 +116,15 @@ test("a wrong password link lands on the password page", async ({ page }) => {
   await expect(page.locator("#gateForm")).toBeVisible();
 });
 
+test("a password link cannot send people to another website", async ({ baseURL }) => {
+  test.skip(!!process.env.SITE_URL, "local server only");
+  for (const path of ["//evil.example/..%2f..%2fraisin.html", "/%2f/evil.example/..%2f..%2fraisin.html", "//raisin.html"]) {
+    const { status, headers } = await raw(baseURL, path + "?password=x");
+    if (status === 302) expect(headers.location, path).toBe("/raisin.html");
+    else expect(headers.location, path).toBeUndefined();
+  }
+});
+
 test("video can be fetched in parts, public and locked", async ({ context }) => {
   await unlock(context);
   for (const path of ["/assets/goplay/opt/details_page.mp4", "/portfolio27/media/web-dashboard.mp4", "/assets/n26/final.mov"]) {

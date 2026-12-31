@@ -54,3 +54,13 @@ test("the public chat file holds only teasers for the locked projects", () => {
   assert.deepEqual(about.sort(), ["n26_public", "olx_public", "raisin_public"]);
   assert.ok(scope.VipulChatKnowledge.CHUNKS.gomart_impact);
 });
+
+test("analytics never sees a password link: portfolio-gate.js cleans the address first", () => {
+  for (const file of list(PUB).filter((f) => f.endsWith(".html"))) {
+    const html = fs.readFileSync(path.join(PUB, file), "utf8");
+    const analytics = html.indexOf("js/gtag-init.js");
+    if (analytics < 0) continue;
+    const gate = html.search(/<script src="\/?js\/portfolio-gate\.js/);
+    assert.ok(gate >= 0 && gate < analytics, file);
+  }
+});

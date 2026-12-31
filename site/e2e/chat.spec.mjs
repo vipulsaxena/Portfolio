@@ -1,6 +1,6 @@
 import { test, expect, unlock, PASSWORD } from "./helpers.mjs";
 
-test.skip(!!process.env.SITE_URL, "needs the local chat Worker");
+test.skip(!!process.env.SITE_URL, "expects the fallback answers, which only show without the model");
 // The model does not run locally, so the page falls back to its own answers.
 const FULL = "Koto guidelines";
 
@@ -61,4 +61,29 @@ test("the locked answers need the cookie, not just the label", async ({ request,
   await openChat(page);
   await ask(page, "Tell me about Raisin");
   await expect(bot(page)).toContainText("password-gated");
+});
+
+test("phone numbers and mistyped emails are not taken for the password", async ({ page }) => {
+  let tries = 0;
+  page.on("request", (r) => r.url().endsWith("/auth/unlock") && tries++);
+  await page.goto("/");
+  await openChat(page);
+  await ask(page, "01761234567");
+  await expect(page.locator(".vipul-chat-msg--user").last()).toHaveText("01761234567");
+  await ask(page, "Request access");
+  await expect(bot(page)).toContainText("what's your email");
+  await ask(page, "john99@gmail");
+  await expect(bot(page)).toContainText("doesn't look like an email");
+  await expect(page.locator(".vipul-chat-msg--user").last()).toHaveText("john99@gmail");
+  expect(tries).toBe(0);
+});
+
+test("in the password step even a project name is treated as a password", async ({ page }) => {
+  await page.goto("/");
+  await openChat(page);
+  await ask(page, "Enter password");
+  await expect(bot(page)).toContainText("Enter the portfolio password here");
+  await ask(page, "raisin-2026");
+  await expect(bot(page)).toContainText("didn't match");
+  await expect(page.locator(".vipul-chat-msg--user", { hasText: "raisin-2026" })).toHaveCount(0);
 });

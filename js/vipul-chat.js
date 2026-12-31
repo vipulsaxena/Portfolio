@@ -844,6 +844,8 @@
     return (
       !/\?/.test(t) &&
       /\d/.test(t) &&
+      /[a-z]/i.test(t) && // a phone number is not a password
+      t.indexOf("@") === -1 && // nor is a mistyped email
       t.length >= 6 &&
       t.length <= 48 &&
       t.split(/\s+/).length === 1 &&
@@ -854,8 +856,9 @@
 
   /** Whether this message is meant as the password rather than as a question. */
   function isPasswordAttempt(text) {
-    if (isUnlocked() || isFlowControl(text) || isConversationalAsk(text)) return false;
-    if (currentState === STATE.COLLECT_INTENT) return false;
+    if (isUnlocked() || isFlowControl(text) || isEmail(text)) return false;
+    if (currentState === STATE.AWAIT_PASSWORD && !/[\s?]/.test(text)) return true;
+    if (currentState === STATE.COLLECT_INTENT || isConversationalAsk(text)) return false;
     return currentState === STATE.AWAIT_PASSWORD || looksLikePassword(text);
   }
 
@@ -955,6 +958,12 @@
     // Never show, store or send a password as chat text.
     var asPassword = isPasswordAttempt(text);
     addMessage("user", asPassword ? "••••••••" : text);
+    if (asPassword) {
+      accessRequestActive = false;
+      accessRequestCompany = null;
+      tryPassword(text);
+      return;
+    }
 
     if (/^request access$/i.test(text)) {
       if (isUnlocked()) {
@@ -1000,13 +1009,6 @@
         startPasswordFlow();
         return;
       }
-      if (currentState === STATE.COLLECT_EMAIL && looksLikePassword(text) && !isConversationalAsk(text)) {
-        accessRequestActive = false;
-        accessRequestCompany = null;
-        currentState = STATE.IDLE;
-        tryPassword(text);
-        return;
-      }
     }
 
     if (
@@ -1036,11 +1038,6 @@
 
     if (currentState === STATE.COLLECT_INTENT) {
       completeContactFlow(text);
-      return;
-    }
-
-    if (asPassword) {
-      tryPassword(text);
       return;
     }
 
