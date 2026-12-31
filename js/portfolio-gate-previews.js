@@ -1,5 +1,5 @@
 /**
- * Lazy-load password gate preview images (index modals + case-study page gates).
+ * Lazy-load password gate preview images in the home page pop-ups.
  */
 (function () {
   "use strict";
@@ -39,19 +39,7 @@
 
   window.loadCaseStudyPreviews = loadCaseStudyPreviews;
 
-  var pageGate = document.getElementById("raisinGate")
-    || document.getElementById("raisinPresentGate")
-    || document.getElementById("n26Gate")
-    || document.getElementById("n26PresentGate")
-    || document.getElementById("olxGate")
-    || document.getElementById("gomartGate");
-
-  if (pageGate || document.querySelector(".pw-card--preview .pw-preview")) {
-    loadCaseStudyPreviews();
-    return;
-  }
-
-  ["raisin", "olx", "n26", "gomart"].forEach(function (company) {
+  ["raisin", "olx", "n26"].forEach(function (company) {
     var card = document.querySelector('.trg_cnt[data-company="' + company + '"]');
     if (!card) return;
     card.addEventListener("mouseenter", loadCaseStudyPreviews, { once: true });

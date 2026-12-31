@@ -1,6 +1,5 @@
 /* Visual review harness: one PNG per slide per step.
-   Usage: node portfolio27/qa/shots.mjs [width] [height] [onlyIdRegex]
-   Unlocks by setting the session grant flag. It never needs or handles the password. */
+   Usage: node portfolio27/qa/shots.mjs [width] [height] [onlyIdRegex] */
 import { chromium } from "playwright";
 import { mkdirSync } from "node:fs";
 
@@ -12,11 +11,6 @@ mkdirSync(out, { recursive: true });
 
 const browser = await chromium.launch();
 const ctx = await browser.newContext({ viewport: { width: W, height: H }, reducedMotion: "reduce" });
-await ctx.addInitScript(() => {
-  /* A returning, already-authorised session: the grant for this gate plus the site's follow flag. */
-  sessionStorage.setItem("portfolio27AccessGranted", "1");
-  sessionStorage.setItem("vipulFollow", "1");
-});
 const page = await ctx.newPage();
 const problems = [];
 page.on("console", (m) => (m.type() === "error" || m.type() === "warning") && problems.push(`console ${m.type()}: ${m.text()}`));

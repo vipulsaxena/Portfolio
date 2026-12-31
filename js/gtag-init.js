@@ -1,6 +1,5 @@
 /**
  * Google Analytics + Microsoft Clarity — skipped on localhost so dev tab spinner can finish.
- * On password-gated case studies (window.__gateAllow), tags load only after unlock.
  */
 (function () {
   "use strict";
@@ -48,13 +47,5 @@
 
   window.loadPortfolioAnalytics = loadPortfolioAnalytics;
 
-  if (isLocal) return;
-
-  var gated = typeof window.__gateAllow === "boolean";
-  if (!gated || window.__gateAllow === true) {
-    loadPortfolioAnalytics();
-    return;
-  }
-
-  document.addEventListener("portfolio-unlocked", loadPortfolioAnalytics, { once: true });
+  loadPortfolioAnalytics();
 })();

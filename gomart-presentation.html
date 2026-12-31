@@ -35,7 +35,6 @@
     <link rel="stylesheet" href="css/shell.css">
     <link rel="stylesheet" href="css/hl.css">
     <link rel="stylesheet" href="css/custom-cursor.css">
-    <link rel="stylesheet" href="css/portfolio-gate-previews.css">
     <link rel="stylesheet" href="css/portfolio-deck-motion.css">
 
     <!-- Tailwind (Play CDN) + theme config (identical to template-2.html) -->
@@ -228,22 +227,6 @@
       #lightbox img{ max-width:100%; max-height:90vh; border-radius:.75rem; box-shadow:0 24px 60px -20px rgba(0,0,0,.35); }
 
       /* ===== Password gate (secure entry) ===== */
-      .pw-card{ position:relative; width:100%; max-width:520px; background:#fff; border:1px solid var(--line); border-radius:24px; padding:40px; box-shadow:0 30px 60px -20px rgba(0,0,0,.25); }
-      .pw-eyebrow{ font-size:.8rem; letter-spacing:.16em; text-transform:uppercase; font-weight:700; color:var(--muted); margin:0 0 10px; }
-      .pw-title{ font-size:2rem; font-weight:800; letter-spacing:-.02em; color:var(--ink); margin:0 0 8px; }
-      .pw-desc{ font-size:1.08rem; line-height:1.5; color:var(--muted); margin:0 0 20px; }
-      .pw-input{ box-sizing:border-box; width:100%; padding:16px 18px; border:1px solid var(--line); border-radius:14px; font-size:1.05rem; color:var(--ink); outline:none; transition:border-color .15s, box-shadow .15s; }
-      .pw-input:focus-visible{ border-color:var(--accent); box-shadow:0 0 0 3px rgba(255,218,8,.35); }
-      .pw-error{ color:#e0362f; font-size:.9rem; font-weight:600; margin:10px 0 0; }
-      .pw-actions{ display:flex; gap:10px; justify-content:flex-end; align-items:center; margin-top:20px; }
-      .pw-back{ margin-right:auto; font-size:.9rem; font-weight:600; color:var(--muted); text-decoration:none; }
-      .pw-back:hover{ color:var(--ink); }
-      .pw-back.is-disabled,
-      .pw-back[aria-disabled="true"]{ opacity:.35; cursor:default; pointer-events:none; }
-      .pw-back.is-disabled:hover,
-      .pw-back[aria-disabled="true"]:hover{ color:var(--muted); }
-      .pw-btn{ border:0; border-radius:999px; padding:14px 28px; font-size:1.02rem; font-weight:700; cursor:pointer; background:var(--accent); color:var(--ink); transition:filter .15s, transform .15s; }
-      .pw-btn:hover{ filter:brightness(1.05); transform:translateY(-1px); }
 
       .slide-scroll > .slide-inner{ justify-content:flex-start; }
       .slide-scroll.slide-center > .slide-inner,
@@ -451,7 +434,7 @@
     </style>
 
     <script src="js/follow-me-bootstrap.js"></script>
-    <script src="js/portfolio-gate.js"></script>
+    <script src="js/portfolio-gate.js?v=3"></script>
     <!-- Analytics (GA + Clarity) -->
     <script defer src="js/gtag-init.js"></script>
 </head>
@@ -1660,6 +1643,5 @@
 })();
 </script>
 <script defer src="js/custom-cursor.js"></script>
-<script defer src="js/portfolio-access-links.js"></script>
 </body>
 </html>

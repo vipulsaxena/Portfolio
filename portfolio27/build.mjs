@@ -8,7 +8,7 @@
  *   node portfolio27/build.mjs --allow-empty   allow zero slides (shell-only build)
  *
  * Inputs
- *   src/shell.html          head, gate, stage, chrome, presenter containers. <!--SLIDES--> marks the injection point
+ *   src/shell.html          head, stage, chrome, presenter containers. <!--SLIDES--> marks the injection point
  *                           inside <main id="deck">. {{V_CSS}} {{V_JS}} {{V_FACTS}} become ?v=<sha256 first 8>.
  *   src/slides/NN-*.html    one <section class="slide" ...> per file, sorted by filename. data-tone=lav|peach|mist|paper.
  *                           Visible placeholders use class="ph" ("To add: ..."); the build lists the slides that still have one.
@@ -112,10 +112,10 @@ function validateSlide(file, src) {
   if (!["30", "45", "60"].includes(a["data-depth"])) err(`${f}: data-depth must be 30, 45 or 60`);
   if (a["data-call"] !== undefined && !/^[0-6]$/.test(a["data-call"])) err(`${f}: data-call must be 0-6`);
 
-  // Pre-unlock media rule: nothing may fetch before the gate opens.
+  // Media loads slide by slide, never all at once with the page.
   for (const tag of bare.match(/<img\b[^>]*>/gi) || []) {
     const t2 = attrsOf(tag);
-    if ("src" in t2) err(`${f}: <img> uses src, use data-src (no media before unlock)`);
+    if ("src" in t2) err(`${f}: <img> uses src, use data-src (media loads per slide)`);
     if (!("data-src" in t2)) err(`${f}: <img> without data-src`);
     if (!("alt" in t2)) err(`${f}: <img> without alt`);
     if (!t2.width || !t2.height) err(`${f}: <img> needs width and height (no layout shift)`);

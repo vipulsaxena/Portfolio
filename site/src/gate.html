@@ -25,7 +25,7 @@
   .pw-btn { border: 0; border-radius: 999px; padding: 14px 28px; font: inherit; font-size: 1.02rem; font-weight: 700; cursor: pointer; background: #ffda08; color: #262626; transition: filter .15s, transform .15s; }
   .pw-btn:hover { filter: brightness(1.05); transform: translateY(-1px); }
   .pw-btn:focus-visible, .pw-back:focus-visible { outline: 2px solid #262626; outline-offset: 3px; }
-  @media (max-width: 640px) { .pw-card.pw-card--preview { padding: 28px 24px 32px; } .pw-card--preview .pw-preview { margin-right: -24px; width: calc(100% + 24px); } }
+  @media (max-width: 640px) { .pw-card, .pw-card.pw-card--preview { padding: 28px 24px 32px; } .pw-title { font-size: 1.75rem; } .pw-card--preview .pw-preview { margin-right: -24px; width: calc(100% + 24px); } }
 </style>
 </head>
 <body>
@@ -44,7 +44,7 @@
   </form>
   <noscript><p class="pw-desc">JavaScript is required to unlock this page.</p></noscript>
 </main>
-<script src="/js/portfolio-gate.js?v=2"></script>
+<script src="/js/portfolio-gate.js?v=3"></script>
 <script src="/js/password-feedback.js?v=2"></script>
 <script>
   PortfolioGate.handleForm(document.getElementById("gateForm"), function () { location.reload(); });

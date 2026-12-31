@@ -30,7 +30,7 @@
 
   /** For labels only: a readable note that the server signed this browser in. */
   function isUnlocked() {
-    return /(?:^|;\s*)folio_ui=all(?:;|$)/.test(document.cookie);
+    return /(?:^|;\s*)folio_ui=(?:all|follow)(?:;|$)/.test(document.cookie);
   }
 
   /** Wires a .pw-form: checks the password, shows the message, calls onOk. */
@@ -69,5 +69,15 @@
     });
   }
 
-  global.PortfolioGate = { unlock: unlock, isUnlocked: isUnlocked, handleForm: handleForm, syncCards: syncCards };
+  /** ?password= links: take it out of the address, then check it. */
+  function checkLink() {
+    var url = new URL(location.href);
+    var password = url.searchParams.get("password");
+    if (password === null) return Promise.resolve();
+    url.searchParams.delete("password");
+    history.replaceState(history.state, "", url.pathname + url.search + url.hash);
+    return unlock(password);
+  }
+
+  global.PortfolioGate = { unlock: unlock, isUnlocked: isUnlocked, handleForm: handleForm, syncCards: syncCards, fromLink: checkLink() };
 })(window);

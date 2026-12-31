@@ -30,9 +30,10 @@
   var YELLOW = "#ffda08";
 
   // Projects from the home page whose case studies are open to everyone. The
-  // password-gated ones (Raisin, OLX, N26, GoMart) are left out on purpose, so
+  // password-gated ones (Raisin, OLX, N26) are left out on purpose, so
   // the win never leads to a locked page.
   var WORKS = [
+    { id: "gomart", name: "GoMart", href: "/gomart.html" },
     { id: "goplay", name: "GoPlay", href: "/goplay.html" },
     { id: "instalively", name: "InstaLively", href: "/instalively.html" },
     { id: "silent-ninja", name: "Silent Ninja", href: "/silent-ninja-redesign.html" }

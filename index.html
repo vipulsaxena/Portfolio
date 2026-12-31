@@ -103,7 +103,7 @@
     <link rel="stylesheet" href="css/vipul-chat.css?v=16">
     <link rel="stylesheet" href="css/theme.css?v=9">
     <script src="js/follow-me-bootstrap.js"></script>
-    <script src="js/portfolio-gate.js?v=2"></script>
+    <script src="js/portfolio-gate.js?v=3"></script>
 </head>
 
 <body>
@@ -599,155 +599,7 @@
       </div>
     </div>
 
-    <script src="js/portfolio-gate-previews.js"></script>
-
-    <script>
-      window.portfolioNavTo = function (path) {
-        try {
-          var pw = new URLSearchParams(location.search).get("password");
-          if (pw) {
-            var u = new URL(path, location.href);
-            u.searchParams.set("password", pw);
-            return u.pathname + u.search + u.hash;
-          }
-        } catch (_) {}
-        return path;
-      };
-    </script>
-
-    <script>
-      (function(){
-        var PASSWORD = "portfolio26";
-        var card    = document.querySelector('.trg_cnt[data-company="raisin"]');
-        var modal   = document.getElementById("raisinPwModal");
-        var form    = document.getElementById("raisinPwForm");
-        var input   = document.getElementById("raisinPwInput");
-        var error   = document.getElementById("raisinPwError");
-        if (!modal || !form || !input) return;
-
-        function open(){
-          if (window.loadCaseStudyPreviews) window.loadCaseStudyPreviews();
-          modal.classList.add("open");
-          modal.setAttribute("aria-hidden", "false");
-          error.hidden = true; input.value = "";
-          setTimeout(function(){ input.focus(); }, 60);
-        }
-        function close(){
-          modal.classList.remove("open");
-          modal.setAttribute("aria-hidden", "true");
-        }
-        function tryOpen(e){
-          if (e) e.preventDefault();
-          open();
-        }
-
-        if (card) card.addEventListener("click", tryOpen);
-        modal.querySelectorAll("[data-pw-close]").forEach(function(el){ el.addEventListener("click", close); });
-        document.addEventListener("keydown", function(e){
-          if (e.key === "Escape" && modal.classList.contains("open")) close();
-        });
-
-        form.addEventListener("submit", function(e){
-          e.preventDefault();
-          if (input.value === PASSWORD) {
-            try { sessionStorage.setItem("raisinAccessGranted", "1"); } catch(_){}
-            window.location.href = window.portfolioNavTo("raisin.html");
-          } else {
-            error.hidden = false; input.focus(); input.select();
-          }
-        });
-      })();
-    </script>
-
-    <script>
-      (function(){
-        var PASSWORD = "portfolio26";
-        var card    = document.querySelector('.trg_cnt[data-company="olx"]');
-        var modal   = document.getElementById("olxPwModal");
-        var form    = document.getElementById("olxPwForm");
-        var input   = document.getElementById("olxPwInput");
-        var error   = document.getElementById("olxPwError");
-        if (!modal || !form || !input) return;
-
-        function open(){
-          if (window.loadCaseStudyPreviews) window.loadCaseStudyPreviews();
-          modal.classList.add("open");
-          modal.setAttribute("aria-hidden", "false");
-          error.hidden = true; input.value = "";
-          setTimeout(function(){ input.focus(); }, 60);
-        }
-        function close(){
-          modal.classList.remove("open");
-          modal.setAttribute("aria-hidden", "true");
-        }
-        function tryOpen(e){
-          if (e) e.preventDefault();
-          open();
-        }
-
-        if (card) card.addEventListener("click", tryOpen);
-        modal.querySelectorAll("[data-pw-close]").forEach(function(el){ el.addEventListener("click", close); });
-        document.addEventListener("keydown", function(e){
-          if (e.key === "Escape" && modal.classList.contains("open")) close();
-        });
-
-        form.addEventListener("submit", function(e){
-          e.preventDefault();
-          if (input.value === PASSWORD) {
-            try {
-              sessionStorage.setItem("olxAccessGranted", "1");
-            } catch(_){}
-            window.location.replace(window.portfolioNavTo("olx.html"));
-          } else {
-            error.hidden = false; input.focus(); input.select();
-          }
-        });
-      })();
-    </script>
-
-    <script>
-      (function(){
-        var PASSWORD = "portfolio26";
-        var card    = document.querySelector('.trg_cnt[data-company="n26"]');
-        var modal   = document.getElementById("n26PwModal");
-        var form    = document.getElementById("n26PwForm");
-        var input   = document.getElementById("n26PwInput");
-        var error   = document.getElementById("n26PwError");
-        if (!modal || !form || !input) return;
-
-        function open(){
-          if (window.loadCaseStudyPreviews) window.loadCaseStudyPreviews();
-          modal.classList.add("open");
-          modal.setAttribute("aria-hidden", "false");
-          error.hidden = true; input.value = "";
-          setTimeout(function(){ input.focus(); }, 60);
-        }
-        function close(){
-          modal.classList.remove("open");
-          modal.setAttribute("aria-hidden", "true");
-        }
-        function tryOpen(e){
-          if (e) e.preventDefault();
-          open();
-        }
-
-        if (card) card.addEventListener("click", tryOpen);
-        modal.querySelectorAll("[data-pw-close]").forEach(function(el){ el.addEventListener("click", close); });
-        document.addEventListener("keydown", function(e){
-          if (e.key === "Escape" && modal.classList.contains("open")) close();
-        });
-
-        form.addEventListener("submit", function(e){
-          e.preventDefault();
-          if (input.value === PASSWORD) {
-            try { sessionStorage.setItem("n26AccessGranted", "1"); } catch(_){}
-            window.location.href = window.portfolioNavTo("n26.html");
-          } else {
-            error.hidden = false; input.focus(); input.select();
-          }
-        });
-      })();
-    </script>
+    <script src="js/portfolio-gate-previews.js?v=2"></script>
 
     <script src="js/jquery-3.1.1.min.js"></script>
     <script src="js/zoom.js"></script>
@@ -767,12 +619,11 @@
     <script defer src="js/featured-stack.js?v=18"></script>
     <!-- Shared shell header interactions (mobile menu, scrollspy, share) -->
     <script defer src="js/custom-cursor.js?v=3"></script>
-    <script defer src="js/password-feedback.js"></script>
+    <script defer src="js/password-feedback.js?v=2"></script>
     <script defer src="template.js"></script>
 
     <script defer src="js/lazy-third-party.js"></script>
-    <script defer src="js/portfolio-access-index.js?v=2"></script>
-    <script defer src="js/portfolio-access-links.js"></script>
+    <script defer src="js/portfolio-access-index.js?v=3"></script>
     <script defer src="js/vipul-chat-config.js?v=16"></script>
     <script defer src="js/vipul-chat-knowledge.js?v=16"></script>
     <script defer src="js/vipul-chat.js?v=17"></script>

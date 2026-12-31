@@ -1,5 +1,5 @@
 /* Core: window.P27 namespace, events, module registry, small helpers.
-   Startup order is fixed: DOM ready -> facts apply -> gate -> (on unlock) nav.init ->
+   Startup order is fixed: DOM ready -> facts apply -> nav.init ->
    registered modules (in registration order) -> p27:unlocked -> nav.start (first p27:slidechange).
    Nothing below runs behaviour while the page is locked. */
 (function (w, d) {
@@ -79,7 +79,7 @@
     }
   }
 
-  /* Called by the gate once access is granted. Idempotent. */
+  /* The server only sends this page once the password is right (site/src/). Idempotent. */
   P.start = function () {
     if (started) return;
     started = true;
@@ -87,16 +87,13 @@
     if (P.nav) P.nav.init();
     mods.forEach(run);
     P.emit("p27:unlocked", {});
-    try {
-      w.dispatchEvent(new Event("portfolio-unlocked"));
-    } catch (e) {}
     if (P.nav) P.nav.start();
   };
 
   /* ---- boot: after the whole bundle has executed (later files register first) ---- */
   function boot() {
     if (P.facts) P.facts.apply();
-    if (P.initGate) P.initGate();
+    P.start();
   }
   if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", boot);
   else w.setTimeout(boot, 0);

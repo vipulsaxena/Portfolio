@@ -1,6 +1,5 @@
 /* Portfolio27 QA. Run: npx playwright test -c portfolio27/qa/playwright.config.mjs   (rebuild first: node portfolio27/build.mjs)
-   The gate password is never used here. Unlock = the session grant the gate itself writes (plus the site's follow flag).
-   Wrong-password and locked-state behaviour are tested for real. */
+   Served as plain files, so no password is involved. The lock itself is tested in site/e2e/. */
 import { test, expect } from "@playwright/test";
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
@@ -9,37 +8,17 @@ import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const URL = "/portfolio27/";
-const grant = () => {
-  sessionStorage.setItem("portfolio27AccessGranted", "1");
-  sessionStorage.setItem("vipulFollow", "1");
-};
 async function open(page, hash = "") {
-  await page.addInitScript(grant);
   await page.goto(URL + hash);
   await page.waitForFunction(() => window.P27 && window.P27.state().id);
 }
 const st = (page) => page.evaluate(() => window.P27.state());
 
-test.describe("gate and locked state", () => {
-  test("locked: gate shows, deck inert, zero media requests, wrong password rejected", async ({ page }) => {
-    const media = [];
-    page.on("request", (r) => /\/raisin-assets\/|\/portfolio27\/media\//.test(r.url()) && media.push(r.url()));
-    await page.goto(URL);
-    await expect(page.locator("#gate")).toBeVisible();
-    await expect(page.locator("html")).toHaveClass(/portfolio27-locked/);
-    expect(await page.locator(".slide.is-active").count()).toBe(0);
-    await page.fill("#gateInput", "definitely-not-the-password");
-    await page.click("#gateSubmit");
-    await expect(page.locator("#gateError")).not.toHaveText("");
-    await expect(page.locator("html")).toHaveClass(/portfolio27-locked/);
-    expect(media, "no media may load while locked").toEqual([]);
-    expect(await page.evaluate(() => sessionStorage.getItem("portfolio27AccessGranted"))).not.toBe("1");
-  });
-
-  test("unlocked via the session grant: deck starts, noindex, gate removed", async ({ page }) => {
+test.describe("start", () => {
+  test("starts on the first slide, noindex, with no browser-side password box", async ({ page }) => {
     await open(page);
     expect((await st(page)).id).toBe("hello");
-    await expect(page.locator("#gate")).toHaveCount(0);
+    await expect(page.locator("#gate, input[type=password]")).toHaveCount(0);
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
   });
 });
@@ -281,9 +260,8 @@ test.describe("budget, build and guardrails", () => {
     expect(css).not.toMatch(/font-size:\s*[\d.]+px/);
   });
 
-  test("robots.txt disallows /portfolio27/ and the gate key is registered", async () => {
+  test("robots.txt disallows /portfolio27/", async () => {
     expect(readFileSync(path.join(root, "robots.txt"), "utf8")).toMatch(/Disallow: \/portfolio27\//);
-    expect(readFileSync(path.join(root, "js/portfolio-gate.js"), "utf8")).toMatch(/"portfolio27AccessGranted"/);
   });
 
   test("forbidden files are untouched", async () => {

@@ -21,13 +21,10 @@
   <link rel="stylesheet" href="css/shell.css">
   <link rel="stylesheet" href="css/hl.css">
   <link rel="stylesheet" href="css/custom-cursor.css">
-  <link rel="stylesheet" href="css/portfolio-gate-previews.css">
   <link rel="stylesheet" href="css/portfolio-deck-motion.css">
 
   <script src="js/follow-me-bootstrap.js"></script>
-  <script src="js/portfolio-gate.js"></script>
-  <script src="js/portfolio-access-bootstrap.js"></script>
-  <script>PortfolioAccessBootstrap.run({ key: "raisinAccessGranted", lockedClass: "raisin-present-locked" });</script>
+  <script src="js/portfolio-gate.js?v=3"></script>
 
   <style>
     :root {
@@ -7361,27 +7358,6 @@
     .counter { font-variant-numeric: tabular-nums; font-weight: 700; font-size: 0.9rem; white-space: nowrap; }
     .counter .sep { color: #a3a3a3; }
     .ctrl-end { margin-left: auto; display: flex; align-items: center; gap: 0.75rem; }
-    #raisinPresentGate { display: none; }
-    html.raisin-present-locked { overflow: hidden; }
-    html.raisin-present-locked body > *:not(#raisinPresentGate) { display: none !important; }
-    html.raisin-present-locked #raisinPresentGate { display: flex; }
-    #raisinPresentGate {
-      position: fixed; inset: 0; z-index: 10000; align-items: center; justify-content: center;
-      padding: 5vw; background: #fff;
-    }
-    .pw-card {
-      position: relative;
-      width: 100%; max-width: 520px; background: #fff; border: 1px solid var(--line);
-      border-radius: 24px; padding: 40px; box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.25);
-    }
-    .pw-eyebrow { font-size: 0.8rem; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 700; color: var(--muted); margin: 0 0 10px; }
-    .pw-title { font-size: 2rem; font-weight: 800; color: var(--ink); margin: 0 0 8px; }
-    .pw-desc { font-size: 1.08rem; line-height: 1.5; color: var(--muted); margin: 0 0 20px; }
-    .pw-input { box-sizing: border-box; width: 100%; padding: 16px 18px; border: 1px solid var(--line); border-radius: 14px; font-size: 1.05rem; }
-    .pw-error { color: #e0362f; font-size: 0.9rem; font-weight: 600; margin: 10px 0 0; }
-    .pw-actions { display: flex; gap: 10px; justify-content: flex-end; align-items: center; margin-top: 20px; }
-    .pw-back { margin-right: auto; font-size: 0.9rem; font-weight: 600; color: var(--muted); text-decoration: none; }
-    .pw-btn { border: 0; border-radius: 999px; padding: 14px 28px; font-size: 1.02rem; font-weight: 700; cursor: pointer; background: var(--accent); color: var(--ink); }
     @media (max-width: 640px) {
       .chapter-tab:not([aria-current="true"]) {
         width: 2.35rem;
@@ -7392,49 +7368,11 @@
       }
     }
   </style>
-  <!-- Analytics (GA + Clarity) — after gate; deferred until unlock on protected pages -->
+  <!-- Analytics (GA + Clarity) -->
   <script defer src="js/gtag-init.js"></script>
 </head>
 
 <body class="summary-v2">
-
-<div id="raisinPresentGate" role="dialog" aria-modal="true" aria-labelledby="raisinPresentGateTitle">
-  <div class="pw-card pw-card--preview" role="document">
-    <div class="pw-preview" aria-hidden="true">
-      <div class="pw-preview__track">
-        <div class="pw-preview__slide">
-          <picture>
-            <source type="image/webp" data-srcset="images/previews/R1.webp">
-            <img data-preview-img data-src="images/previews/R1.jpg" alt="" width="640" height="356" decoding="async" draggable="false">
-          </picture>
-        </div>
-        <div class="pw-preview__slide">
-          <picture>
-            <source type="image/webp" data-srcset="images/previews/R2.webp">
-            <img data-preview-img data-src="images/previews/R2.jpg" alt="" width="640" height="356" decoding="async" draggable="false">
-          </picture>
-        </div>
-        <div class="pw-preview__slide">
-          <picture>
-            <source type="image/webp" data-srcset="images/previews/R3.webp">
-            <img data-preview-img data-src="images/previews/R3.jpg" alt="" width="640" height="356" decoding="async" draggable="false">
-          </picture>
-        </div>
-      </div>
-    </div>
-    <p class="pw-eyebrow">Protected presentation</p>
-    <h2 class="pw-title" id="raisinPresentGateTitle">Enter password to view</h2>
-    <p class="pw-desc">The Raisin presentation is password-protected when opened directly. Use the same password as the case study.</p>
-    <form id="raisinPresentGateForm" novalidate>
-      <input type="password" id="raisinPresentGateInput" class="pw-input" placeholder="Password" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Password">
-      <p class="pw-error" id="raisinPresentGateError" role="alert" hidden>Incorrect password. Please try again.</p>
-      <div class="pw-actions">
-        <a class="pw-back" href="raisin.html">&larr; Web mode</a>
-        <button type="submit" class="pw-btn">Unlock</button>
-      </div>
-    </form>
-  </div>
-</div>
 
 <header class="shell-header" style="height:var(--deck-top);">
   <div class="shell-inner shell-bar" style="height:var(--deck-top);">
@@ -9370,38 +9308,6 @@
 <script src="js/portfolio-lightbox.js?v=8"></script>
 <script src="raisin-assets/assets/js/summary2.js?v=3"></script>
 <script src="js/raisin-present.js?v=20261116"></script>
-<script src="js/portfolio-gate-previews.js"></script>
-<script>
-  (function () {
-    var PASSWORD = "portfolio26";
-    var KEY = "raisinAccessGranted";
-    var gate = document.getElementById("raisinPresentGate");
-    var form = document.getElementById("raisinPresentGateForm");
-    var input = document.getElementById("raisinPresentGateInput");
-    var error = document.getElementById("raisinPresentGateError");
-    if (!gate || !form) return;
-    if (window.__gateAllow) {
-      document.documentElement.classList.remove("raisin-present-locked");
-      gate.remove();
-    } else {
-      setTimeout(function () { if (input) input.focus(); }, 80);
-    }
-    form.addEventListener("submit", function (e) {
-      e.preventDefault();
-      if (input.value === PASSWORD) {
-        try { sessionStorage.setItem(KEY, "1"); } catch (_) {}
-        document.documentElement.classList.remove("raisin-present-locked");
-        gate.remove();
-        try { window.dispatchEvent(new Event("portfolio-unlocked")); } catch (_) {}
-      } else {
-        error.hidden = false;
-        input.focus();
-        input.select();
-      }
-    });
-  })();
-</script>
-<script defer src="js/portfolio-access-links.js"></script>
 <script defer src="js/custom-cursor.js"></script>
 <script defer src="js/vipul-chat.js"></script>
 </body>

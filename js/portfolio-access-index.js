@@ -1,95 +1,68 @@
 /**
- * Homepage: grant from ?password=, optional ?open=company, direct navigation when unlocked.
+ * Home page: opens the case studies, or their password pop-up while locked.
+ * Also handles links such as /?password=…&open=olx.
  */
 (function () {
   "use strict";
 
-  var COMPANY_PAGES = {
-    raisin: "raisin.html",
-    olx: "olx.html",
-    n26: "n26.html",
-    gomart: "gomart.html",
-  };
+  var PAGES = { raisin: "raisin.html", olx: "olx.html", n26: "n26.html" };
+  var Gate = window.PortfolioGate;
+  if (!Gate) return;
 
-  function gate() {
-    return window.PortfolioGate;
+  function close(modal) {
+    modal.classList.remove("open");
+    modal.setAttribute("aria-hidden", "true");
   }
 
-  function hasGateSession(G) {
-    try {
-      return G.GATE_KEYS.some(function (k) {
-        return sessionStorage.getItem(k) === "1";
-      });
-    } catch (_) {
-      return false;
-    }
+  function closeAll() {
+    document.querySelectorAll(".pw-modal.open").forEach(close);
   }
 
-  function portfolioUnlocked(G) {
-    if (G && G.hasUrlAccess && G.hasUrlAccess()) return true;
-    return G && hasGateSession(G);
+  function open(modal) {
+    var input = modal.querySelector(".pw-input");
+    if (window.loadCaseStudyPreviews) window.loadCaseStudyPreviews();
+    modal.classList.add("open");
+    modal.setAttribute("aria-hidden", "false");
+    modal.querySelector(".pw-error").hidden = true;
+    input.value = "";
+    setTimeout(function () {
+      input.focus();
+    }, 60);
   }
 
-  function onReady(fn) {
-    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", fn);
-    else fn();
-  }
+  document.querySelectorAll(".trg_cnt[data-company]").forEach(function (card) {
+    var company = card.getAttribute("data-company");
+    var modal = document.querySelector('.pw-modal[data-company="' + company + '"]');
+    if (!PAGES[company] || !modal) return;
 
-  function navigateToCaseStudy(company) {
-    var G = gate();
-    var dest = COMPANY_PAGES[company];
-    if (!dest) return;
-    var href = G && G.appendAccessParam ? G.appendAccessParam(dest) : dest;
-    location.assign(href);
-  }
-
-  onReady(function () {
-    document.addEventListener(
-      "click",
-      function (e) {
-        var a = e.target.closest(".trg_cnt[data-company] a");
-        if (a && (a.getAttribute("href") === "#" || a.getAttribute("href") === "")) {
-          e.preventDefault();
-        }
-      },
-      true
-    );
-
-    var G = gate();
-    if (!G) return;
-
-    G.applyUrlAccessGrant();
-
-    var params = new URLSearchParams(location.search);
-    var open = (params.get("open") || "").toLowerCase();
-    if (open && COMPANY_PAGES[open] && portfolioUnlocked(G)) {
-      location.replace(G.appendAccessParam(COMPANY_PAGES[open]));
-      return;
-    }
-
-    G.syncCards();
-    // Coming back with the browser's Back button can restore this page as it was.
-    window.addEventListener("pageshow", function () {
-      G.syncCards();
+    card.addEventListener("click", function (e) {
+      e.preventDefault();
+      if (Gate.isUnlocked()) location.assign(PAGES[company]);
+      else open(modal);
     });
+    modal.querySelectorAll("[data-pw-close]").forEach(function (el) {
+      el.addEventListener("click", function () {
+        close(modal);
+      });
+    });
+    Gate.handleForm(modal.querySelector("form"), function () {
+      location.assign(PAGES[company]);
+    });
+  });
 
-    // Always bound: the restored page may have been unlocked since it loaded.
-    document.addEventListener(
-      "click",
-      function (e) {
-        if (e.button !== 0) return;
-        var card = e.target.closest(".trg_cnt[data-company]");
-        if (!card) return;
-        var company = card.getAttribute("data-company");
-        if (!company || !COMPANY_PAGES[company]) return;
-        if (!portfolioUnlocked(gate())) return;
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") closeAll();
+  });
 
-        e.preventDefault();
-        e.stopPropagation();
-        e.stopImmediatePropagation();
-        navigateToCaseStudy(company);
-      },
-      true
-    );
+  // Coming back with the browser's Back button can restore this page as it was.
+  window.addEventListener("pageshow", function (e) {
+    if (e.persisted) closeAll();
+    Gate.syncCards();
+  });
+
+  Gate.fromLink.then(function () {
+    Gate.syncCards();
+    var company = (new URLSearchParams(location.search).get("open") || "").toLowerCase();
+    if (PAGES[company] && Gate.isUnlocked()) location.replace(PAGES[company]);
   });
 })();
