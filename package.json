@@ -4,7 +4,9 @@
   "description": "Personal portfolio site localhost server",
   "main": "index.js",
   "scripts": {
-    "start": "http-server"
+    "start": "http-server",
+    "build:site": "node site/build.mjs",
+    "test:site": "node --test \"site/test/*.test.ts\""
   },
   "repository": {
     "type": "git",

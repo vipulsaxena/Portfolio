@@ -37,3 +37,8 @@ raisin-assets/assets/video/**/*.mov
 # local scratch (screenshots, OCR venv)
 .tmp-shots/
 .tmp-ocr/
+
+# Built site (npm run build:site)
+.site/
+.superpowers/
+site/test-results/
