@@ -30,6 +30,15 @@ for (const file of files) {
   fs.linkSync(from, to);
 }
 
+// The password page keeps each locked page's own title and link-preview tags.
+const heads = {};
+for (const file of files.filter((f) => /^(\w+(-presentation)?|portfolio27\/index)\.html$/.test(f) && classify(f) === "locked")) {
+  const head = fs.readFileSync(path.join(ROOT, file), "utf8").split("</head>")[0].replace(/<(script|style)\b[\s\S]*?<\/\1>/g, "");
+  heads[file] = head.match(/<title>[^<]*<\/title>|<link rel="canonical"[^>]*>|<meta\s+(?:name|property)=["'](?:description|robots|og:[^"']+|twitter:[^"']+)["'][^>]*>/g).join("\n");
+}
+fs.writeFileSync(path.join(OUT, "gate-heads.json"), JSON.stringify(heads, null, 1));
+fs.copyFileSync(path.join(ROOT, "site/_headers"), path.join(OUT, "public/_headers"));
+
 for (const [kind, [count, bytes]] of Object.entries(totals)) {
   console.log(`${kind.padEnd(9)}${String(count).padStart(5)} files ${(bytes / 1e6).toFixed(1).padStart(7)} MB`);
 }

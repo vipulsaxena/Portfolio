@@ -14,8 +14,12 @@ const RULES = [
     // Unused originals over Cloudflare's 25 MiB limit; pages use assets/goplay/opt/.
     /^assets\/goplay\/(goplay_vid1|details_page)\.mp4$/,
   ]],
-  // GoMart is public and shares these two folders with Raisin.
-  ["public", [/^raisin-assets\/assets\/(css|js)\//]],
+  ["public", [
+    // GoMart is public and shares these two folders with Raisin.
+    /^raisin-assets\/assets\/(css|js)\//,
+    // The picture LinkedIn, Slack and others show for an OLX link.
+    /^assets\/olx\/olx_cover\.png$/,
+  ]],
   ["locked", [
     /^(raisin|olx|n26)(-presentation)?\.html$/,
     /^(portfolio27|raisin-assets|admin\/prototypes)\//,

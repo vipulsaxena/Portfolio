@@ -38,8 +38,7 @@
     );
   }
 
-  // The page's own handler shows the message when the password is wrong, so
-  // clear it first and read the result afterwards.
+  // Clear the last message while js/portfolio-gate.js checks with the server.
   window.addEventListener(
     "submit",
     function (e) {
@@ -51,10 +50,10 @@
     true
   );
 
-  window.addEventListener("submit", function (e) {
+  window.addEventListener("password-checked", function (e) {
     var p = parts(e.target);
     if (!p) return;
-    var ok = p.error.hidden;
+    var ok = e.detail.ok;
     if (ok) {
       p.input.removeAttribute("aria-invalid");
     } else {

@@ -6,7 +6,10 @@
   "scripts": {
     "start": "http-server",
     "build:site": "node site/build.mjs",
-    "test:site": "node --test \"site/test/*.test.ts\""
+    "test:site": "node --test \"site/test/*.test.ts\"",
+    "dev:site": "npm run build:site && site/node_modules/.bin/wrangler dev -c site/wrangler.jsonc -c site/vault/wrangler.jsonc --port 8790 --var SESSION_SECRET:test-secret --var PORTFOLIO_PASSWORD:test-password",
+    "e2e:site": "playwright test -c site/playwright.config.mjs --trace off",
+    "check:site": "site/node_modules/.bin/tsc -p site"
   },
   "repository": {
     "type": "git",

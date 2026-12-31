@@ -12,6 +12,7 @@ const cases: Record<string, string[]> = {
   public: [
     "index.html", "gomart.html", "gomart-presentation.html", "raisin-assets/assets/css/base.css",
     "raisin-assets/assets/js/main.js", "images/previews/R1.webp", "admin/index.html", "template.js",
+    "assets/olx/olx_cover.png",
   ],
   excluded: [
     "t.html", "worker/src/index.ts", "portfolio27/src/shell.html", "portfolio27/build.mjs",

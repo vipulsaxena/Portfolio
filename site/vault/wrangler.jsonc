@@ -1,0 +1,16 @@
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "portfolio-vault",
+  "main": "index.ts",
+  "compatibility_date": "2026-12-01",
+  // Never give this Worker an address: it holds the locked case studies.
+  "workers_dev": false,
+  "preview_urls": false,
+  "assets": {
+    "directory": "../../.site/locked",
+    "binding": "ASSETS",
+    "html_handling": "none",
+    "not_found_handling": "none",
+    "run_worker_first": true
+  }
+}

@@ -1,0 +1,8 @@
+/images/*
+  Cache-Control: public, max-age=86400
+/fonts/*
+  Cache-Control: public, max-age=86400
+/assets/*
+  Cache-Control: public, max-age=86400
+https://portfolio-site.:account.workers.dev/*
+  X-Robots-Tag: noindex
