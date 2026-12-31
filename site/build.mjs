@@ -39,6 +39,20 @@ for (const file of files.filter((f) => /^(\w+(-presentation)?|portfolio27\/index
 fs.writeFileSync(path.join(OUT, "gate-heads.json"), JSON.stringify(heads, null, 1));
 fs.copyFileSync(path.join(ROOT, "site/_headers"), path.join(OUT, "public/_headers"));
 
+// The test site must not write to the live chat. Written as new files: the ones
+// above are links to the originals, and editing those would change the repo.
+const LIVE_CHAT = "https://portfolio-chat.vipul-saxena01.workers.dev";
+if (process.env.CHAT_URL) {
+  for (const file of files.filter((f) => /\.(js|html)$/.test(f) && classify(f) !== "excluded")) {
+    const to = path.join(OUT, classify(file), file);
+    const text = fs.readFileSync(to, "utf8");
+    if (!text.includes(LIVE_CHAT)) continue;
+    fs.rmSync(to);
+    fs.writeFileSync(to, text.replaceAll(LIVE_CHAT, process.env.CHAT_URL));
+    console.log(`chat address changed in ${file}`);
+  }
+}
+
 for (const [kind, [count, bytes]] of Object.entries(totals)) {
   console.log(`${kind.padEnd(9)}${String(count).padStart(5)} files ${(bytes / 1e6).toFixed(1).padStart(7)} MB`);
 }

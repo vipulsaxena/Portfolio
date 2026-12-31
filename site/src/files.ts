@@ -62,3 +62,8 @@ export function withHeaders(response: Response, extra: Record<string, string>): 
   for (const [name, value] of Object.entries(extra)) headers.set(name, value);
   return new Response(response.body, { status: response.status, headers });
 }
+
+/** Keeps the test address (workers.dev) out of search results. */
+export function hideTestSite(request: Request, response: Response): Response {
+  return new URL(request.url).hostname.endsWith(".workers.dev") ? withHeaders(response, { "X-Robots-Tag": "noindex" }) : response;
+}

@@ -10,7 +10,8 @@
     "dev:site": "npm run build:site && site/node_modules/.bin/wrangler dev -c site/wrangler.jsonc -c site/vault/wrangler.jsonc --port 8790 --var SESSION_SECRET:test-secret --var PORTFOLIO_PASSWORD:test-password",
     "e2e:site": "playwright test -c site/playwright.config.mjs --trace off",
     "check:site": "site/node_modules/.bin/tsc -p site",
-    "dev:chat": "cd worker && npx wrangler d1 execute portfolio-chat --local --file=schema.sql && npx wrangler dev --local --port 8787 --var ALLOWED_ORIGINS:http://localhost:8790 --var SESSION_SECRET:test-secret --var PORTFOLIO_PASSWORD:test-password --var ADMIN_PASSWORD:test-admin"
+    "dev:chat": "cd worker && npx wrangler d1 execute portfolio-chat --local --file=schema.sql && npx wrangler dev --local --port 8787 --var ALLOWED_ORIGINS:http://localhost:8790 --var SESSION_SECRET:test-secret --var PORTFOLIO_PASSWORD:test-password --var ADMIN_PASSWORD:test-admin",
+    "deploy:staging": "CHAT_URL=https://portfolio-chat-staging.vipul-saxena01.workers.dev npm run build:site && site/node_modules/.bin/wrangler deploy -c site/vault/wrangler.jsonc && (cd worker && npx wrangler deploy --env staging) && site/node_modules/.bin/wrangler deploy -c site/wrangler.jsonc --env staging"
   },
   "repository": {
     "type": "git",

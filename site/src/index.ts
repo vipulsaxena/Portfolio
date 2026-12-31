@@ -5,7 +5,7 @@
  */
 import { classify } from "../files.mjs";
 import { checkPassword, follow, handleAuth, overLimit, reply, signIn, type AuthEnv } from "./auth.ts";
-import { candidates, cleanPath, fetchFile, withHeaders, withRange } from "./files.ts";
+import { candidates, cleanPath, fetchFile, hideTestSite, withHeaders, withRange } from "./files.ts";
 import { gatePage } from "./gate.ts";
 import { readSession, type Scope } from "./session.ts";
 
@@ -71,31 +71,35 @@ async function followLink(request: Request, env: Env, code: string): Promise<Res
 
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
-    const auth = await handleAuth(request, env);
-    if (auth) return auth;
-    const url = new URL(request.url);
-    const chat = await chatApi(request, env, url.pathname);
-    if (chat) return chat;
-    if (request.method !== "GET" && request.method !== "HEAD") return reply(405, { error: "method_not_allowed" });
-
-    const code = url.pathname.match(/^\/f\/([a-z0-9]{6,16})\/?$/i)?.[1];
-    if (code) return followLink(request, env, code);
-    const path = cleanPath(url.pathname);
-    if (path !== null) {
-      for (const candidate of candidates(path)) {
-        const file = isLocked(candidate)
-          ? await lockedFile(request, env, url, candidate)
-          : await withRange(request, await fetchFile(env.ASSETS, candidate, request));
-        if (file && file.status !== 404) return file;
-      }
-      const folder = path + "/index.html";
-      if (isLocked(folder) ? gatePage(folder) : path && (await fetchFile(env.ASSETS, folder, request)).ok) {
-        return redirect(`/${path.split("/").map(encodeURIComponent).join("/")}/${url.search}`, 301);
-      }
-    }
-    return notFound(env, request);
+    return hideTestSite(request, await respond(request, env));
   },
 };
+
+async function respond(request: Request, env: Env): Promise<Response> {
+  const auth = await handleAuth(request, env);
+  if (auth) return auth;
+  const url = new URL(request.url);
+  const chat = await chatApi(request, env, url.pathname);
+  if (chat) return chat;
+  if (request.method !== "GET" && request.method !== "HEAD") return reply(405, { error: "method_not_allowed" });
+
+  const code = url.pathname.match(/^\/f\/([a-z0-9]{6,16})\/?$/i)?.[1];
+  if (code) return followLink(request, env, code);
+  const path = cleanPath(url.pathname);
+  if (path !== null) {
+    for (const candidate of candidates(path)) {
+      const file = isLocked(candidate)
+        ? await lockedFile(request, env, url, candidate)
+        : await withRange(request, await fetchFile(env.ASSETS, candidate, request));
+      if (file && file.status !== 404) return file;
+    }
+    const folder = path + "/index.html";
+    if (isLocked(folder) ? gatePage(folder) : path && (await fetchFile(env.ASSETS, folder, request)).ok) {
+      return redirect(`/${path.split("/").map(encodeURIComponent).join("/")}/${url.search}`, 301);
+    }
+  }
+  return notFound(env, request);
+}
 
 async function notFound(env: Env, request: Request): Promise<Response> {
   const page = await fetchFile(env.ASSETS, "404.html", new Request(request.url));

@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { withRange } from "../src/files.ts";
+import { hideTestSite, withRange } from "../src/files.ts";
 
 const body = Uint8Array.from({ length: 1000 }, (_, i) => i % 251);
 const full = (etag = '"v1"') => new Response(body.slice(), { headers: { "Content-Type": "video/mp4", ETag: etag } });
@@ -40,4 +40,13 @@ test("not-modified and missing pass through", async () => {
   const r = new Request("https://x.test/v.mp4", { headers: { Range: "bytes=0-1" } });
   assert.equal((await withRange(r, new Response(null, { status: 304 }))).status, 304);
   assert.equal((await withRange(r, new Response("no", { status: 404 }))).status, 404);
+});
+
+test("the workers.dev address stays out of search results, the real domain does not", async () => {
+  const on = (host: string) => hideTestSite(new Request(`https://${host}/raisin.html`), new Response("gate", { status: 404 }));
+  const hidden = on("portfolio-site.vipul-saxena01.workers.dev");
+  assert.equal(hidden.headers.get("X-Robots-Tag"), "noindex");
+  assert.equal(hidden.status, 404);
+  assert.equal(await hidden.text(), "gate");
+  for (const host of ["vipulsaxena.com", "workers.dev.example.com"]) assert.equal(on(host).headers.get("X-Robots-Tag"), null);
 });

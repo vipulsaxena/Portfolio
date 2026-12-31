@@ -1,0 +1,48 @@
+# Tests every push to main, then deploys it.
+# For now this is the test site; it moves to the live setup at the switch
+# (docs/superpowers/plans/2026-12-31-server-side-case-study-lock.md, Task 8).
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+env:
+  WRANGLER_SEND_METRICS: "false"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci && npm ci --prefix site && npm ci --prefix worker
+      - run: npm run build:site && npm run test:site && npm run check:site
+      - run: npx tsc -p . && npm run test:knowledge
+        working-directory: worker
+      - run: npx playwright install --with-deps chromium
+      - run: npm run e2e:site
+
+  deploy:
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+    steps:
+      - name: Check that the Cloudflare token is set
+        run: test -n "$CLOUDFLARE_API_TOKEN" || { echo "::error::Add CLOUDFLARE_API_TOKEN under Settings > Secrets and variables > Actions"; exit 1; }
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci --prefix site && npm ci --prefix worker
+      - run: npm run deploy:staging

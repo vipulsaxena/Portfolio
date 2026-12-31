@@ -20,3 +20,22 @@ bindings = [{ name = "PRESENTATION", class_name = "PresentationRoom" }]
 [[migrations]]
 tag = "v1-presentation"
 new_sqlite_classes = ["PresentationRoom"]
+
+# The test site's own chat: separate log and presentations. Remove it after the switch.
+[env.staging]
+name = "portfolio-chat-staging"
+workers_dev = true
+
+[env.staging.vars]
+ALLOWED_ORIGINS = "https://portfolio-site.vipul-saxena01.workers.dev"
+
+[[env.staging.d1_databases]]
+binding = "DB"
+database_name = "portfolio-chat-staging"
+database_id = "f59bf8ad-18a6-44ac-9130-036d26338cd4"
+
+[env.staging.ai]
+binding = "AI"
+
+[env.staging.durable_objects]
+bindings = [{ name = "PRESENTATION", class_name = "PresentationRoom" }]
