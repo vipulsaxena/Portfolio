@@ -187,11 +187,11 @@ Other rules:
 
 **Files:** Modify `README.md`, `worker/README.md`, `portfolio27/README.md`, `sitemap.xml`. Create `.github/workflows/deploy.yml` (test, then deploy vault → chat → site on push to `main`).
 
-Steps marked **Owner** need Vipul. Each step from 3 on changes something live and needs their go-ahead.
+Steps marked **Owner** need Vipul. Step 2 creates new Workers and updates the live chat Worker, and steps 3–5 change the live site, so each needs their go-ahead.
 
 - [ ] **Step 1 (Owner):** Set secrets `PORTFOLIO_PASSWORD` and `SESSION_SECRET` (`openssl rand -base64 32`) on both `portfolio-site` and `portfolio-chat`, and add a Cloudflare deploy token to the repo's Actions secrets.
-- [ ] **Step 2: Deploy to staging** at a `workers.dev` address with `noindex`. Run the e2e suite against it, and confirm the vault has no public address. The live site is untouched.
+- [ ] **Step 2: Create `main` from this branch and deploy to staging from it.** `main` is Cloudflare's publishing branch from the first deploy on. Staging is a `workers.dev` address with `noindex`. Run the e2e suite against it, and confirm the vault has no public address. The live site's pages are untouched; the chat Worker update must keep working with them.
 - [ ] **Step 3 (Owner): Move DNS.** Add `vipulsaxena.com` to Cloudflare, compare every imported record with the current provider (email records above all), turn off DNSSEC at the registrar if it is on, then change nameservers. Records still point at GitHub Pages, so visitors see no change.
 - [ ] **Step 4: Switch over.** Attach `vipulsaxena.com` to the site Worker in place of the GitHub records, redirect `www`, turn off its `workers.dev` address, and run the e2e suite on the live domain. **Rollback (until step 5):** detach the domain and restore the GitHub records; `gh-pages` is unchanged.
-- [ ] **Step 5 (Owner): Close the old doors.** Once the live domain checks pass, unpublish GitHub Pages, make the repo private, create `main` from this branch and make it the default. Delete `gh-pages` after a week without needing the rollback.
+- [ ] **Step 5 (Owner): Close the old doors.** Once the live domain checks pass, unpublish GitHub Pages, make the repo private, and make `main` the default branch. Delete `gh-pages` after a week without needing the rollback.
 - [ ] **Step 6: Check from outside:** the old GitHub Pages address, raw GitHub links and direct media links no longer return locked files. Request removal of cached copies from Google where they exist.
