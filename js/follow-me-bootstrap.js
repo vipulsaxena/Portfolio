@@ -6,20 +6,6 @@
   "use strict";
   var FOLLOW = "vipulFollow";
   var PRESENT = "vipulPresent";
-  var GATES = [
-    "raisinAccessGranted",
-    "olxAccessGranted",
-    "n26AccessGranted",
-    "gomartAccessGranted",
-  ];
-
-  function grant() {
-    try {
-      GATES.forEach(function (k) {
-        sessionStorage.setItem(k, "1");
-      });
-    } catch (e) {}
-  }
 
   function capture() {
     try {
@@ -37,7 +23,6 @@
           paused: false,
         })
       );
-      grant();
       return true;
     } catch (e) {
       return false;
@@ -63,7 +48,6 @@
     /\/admin\/presentation(\/|$)/.test(path) ||
     (/\/present(\/|$|\.html)/.test(path) && path.indexOf("/admin") === -1);
   capture();
-  if (hasSession()) grant();
   if (!presentPage && !hasSession()) return;
 
   if (!window.PortfolioLightbox) {
@@ -72,6 +56,6 @@
     (document.body || document.head).appendChild(lb);
   }
   var s = document.createElement("script");
-  s.src = "/js/follow-me.js?v=34";
+  s.src = "/js/follow-me.js?v=35";
   (document.body || document.head).appendChild(s);
 })();

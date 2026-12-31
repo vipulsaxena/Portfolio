@@ -9,7 +9,8 @@
     "test:site": "node --test \"site/test/*.test.ts\"",
     "dev:site": "npm run build:site && site/node_modules/.bin/wrangler dev -c site/wrangler.jsonc -c site/vault/wrangler.jsonc --port 8790 --var SESSION_SECRET:test-secret --var PORTFOLIO_PASSWORD:test-password",
     "e2e:site": "playwright test -c site/playwright.config.mjs --trace off",
-    "check:site": "site/node_modules/.bin/tsc -p site"
+    "check:site": "site/node_modules/.bin/tsc -p site",
+    "dev:chat": "cd worker && npx wrangler d1 execute portfolio-chat --local --file=schema.sql && npx wrangler dev --local --port 8787 --var ALLOWED_ORIGINS:http://localhost:8790 --var SESSION_SECRET:test-secret --var PORTFOLIO_PASSWORD:test-password --var ADMIN_PASSWORD:test-admin"
   },
   "repository": {
     "type": "git",

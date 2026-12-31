@@ -45,3 +45,12 @@ test("public files only load files that exist and are public", () => {
   }
   assert.deepEqual([...new Set(bad)], []);
 });
+
+test("the public chat file holds only teasers for the locked projects", () => {
+  const text = fs.readFileSync(path.join(PUB, "js/vipul-chat-knowledge.js"), "utf8");
+  const scope: any = {};
+  new Function("window", text)(scope);
+  const about = Object.keys(scope.VipulChatKnowledge.CHUNKS).filter((id) => /^(raisin|olx|n26)/.test(id));
+  assert.deepEqual(about.sort(), ["n26_public", "olx_public", "raisin_public"]);
+  assert.ok(scope.VipulChatKnowledge.CHUNKS.gomart_impact);
+});

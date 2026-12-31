@@ -56,3 +56,40 @@ test("lock clears the cookies", async () => {
 test("other paths are not handled", async () => {
   assert.equal(await handleAuth(new Request("https://x.test/index.html"), env()), null);
 });
+
+function followEnv(live: boolean | "down", allow = true) {
+  const asked: string[] = [];
+  return {
+    ...env(), asked,
+    FOLLOWS: { limit: async () => ({ success: allow }) },
+    CHAT: { fetch: async (url: string) => {
+      asked.push(url);
+      if (live === "down") throw new Error("down");
+      return Response.json({ live });
+    } },
+  } as any;
+}
+const follow = async (session: unknown, e: any, headers = {}) => (await handleAuth(post("/auth/follow", { session }, headers), e))!;
+
+test("following a live session signs in as a follower for 2 hours", async () => {
+  const e = followEnv(true);
+  const res = await follow("abcd2345", e);
+  assert.equal(res.status, 204);
+  const [session] = res.headers.getSetCookie();
+  assert.match(session, /^folio_session=v1\.follow\..*Max-Age=7200/);
+  assert.match(e.asked[0], /session=ABCD2345$/);
+});
+for (const [name, session, live] of [["ended or unknown", "ABCD2345", false], ["chat down", "ABCD2345", "down"], ["not a code", "x&y=1", true], ["missing", undefined, true]] as const) {
+  test(`following is refused: ${name}`, async () => {
+    const res = await follow(session, followEnv(live));
+    assert.equal(res.status, 403);
+    assert.deepEqual(res.headers.getSetCookie(), []);
+  });
+}
+test("too many follow tries", async () => assert.equal((await follow("ABCD2345", followEnv(true, false))).status, 429));
+test("following does not downgrade someone who has the password", async () => {
+  const signedIn = (await unlock("test-password"))!.headers.getSetCookie()[0].split(";")[0];
+  const res = await follow("ABCD2345", followEnv(true), { Cookie: signedIn });
+  assert.equal(res.status, 204);
+  assert.deepEqual(res.headers.getSetCookie(), []);
+});

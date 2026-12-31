@@ -15,7 +15,13 @@
     // Video goes through the Worker for byte ranges (Safari).
     "run_worker_first": ["/*.mp4", "/*.mov", "/*.webm"]
   },
-  "services": [{ "binding": "VAULT", "service": "portfolio-vault" }],
-  "ratelimits": [{ "name": "ATTEMPTS", "namespace_id": "2701", "simple": { "limit": 5, "period": 60 } }],
+  "services": [
+    { "binding": "VAULT", "service": "portfolio-vault" },
+    { "binding": "CHAT", "service": "portfolio-chat" }
+  ],
+  "ratelimits": [
+    { "name": "ATTEMPTS", "namespace_id": "2701", "simple": { "limit": 5, "period": 60 } },
+    { "name": "FOLLOWS", "namespace_id": "2702", "simple": { "limit": 100, "period": 60 } }
+  ],
   "secrets": { "required": ["PORTFOLIO_PASSWORD", "SESSION_SECRET"] }
 }

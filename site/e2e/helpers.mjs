@@ -13,6 +13,7 @@ export const test = base.extend({
   // Nothing outside this site is needed, and this container cannot reach it.
   context: async ({ context, baseURL }, use) => {
     await context.route((url) => url.origin !== new URL(baseURL).origin && url.port !== "8787", (r) => r.abort());
+    if (!process.env.SITE_URL) await rewriteApi(context);
     await use(context);
   },
 });
@@ -21,4 +22,13 @@ export { expect };
 export async function unlock(context) {
   const res = await context.request.post("/auth/unlock", { data: { password: PASSWORD } });
   expect(res.status()).toBe(204);
+}
+
+/** Points the pages at the local chat Worker instead of the live one. */
+export async function rewriteApi(context) {
+  await context.route(/\/(js\/(vipul-chat-config|follow-me)|admin\/admin-config)\.js/, async (route) => {
+    const res = await route.fetch();
+    const body = (await res.text()).replaceAll("https://portfolio-chat.vipul-saxena01.workers.dev", "http://localhost:8787");
+    await route.fulfill({ response: res, body });
+  });
 }

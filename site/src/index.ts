@@ -4,7 +4,7 @@
  * portfolio-vault, which only this Worker can reach.
  */
 import { classify } from "../files.mjs";
-import { checkPassword, handleAuth, overLimit, reply, signIn, type AuthEnv } from "./auth.ts";
+import { checkPassword, follow, handleAuth, overLimit, reply, signIn, type AuthEnv } from "./auth.ts";
 import { candidates, cleanPath, fetchFile, withHeaders, withRange } from "./files.ts";
 import { gatePage } from "./gate.ts";
 import { readSession, type Scope } from "./session.ts";
@@ -12,6 +12,7 @@ import { readSession, type Scope } from "./session.ts";
 interface Env extends AuthEnv {
   ASSETS: Fetcher;
   VAULT: Fetcher;
+  CHAT: Fetcher;
 }
 
 function isLocked(path: string): boolean {
@@ -36,7 +37,7 @@ const redirect = (location: string, status: number, cookies: string[] = []) => {
 async function passwordLink(request: Request, env: Env, url: URL): Promise<Response> {
   const password = url.searchParams.get("password");
   url.searchParams.delete("password");
-  const ok = !(await overLimit(request, env)) && (await checkPassword(password, env));
+  const ok = !(await overLimit(request, env.ATTEMPTS)) && (await checkPassword(password, env));
   return redirect(url.pathname + url.search, 302, ok ? await signIn("all", env) : []);
 }
 
@@ -51,13 +52,33 @@ async function lockedFile(request: Request, env: Env, url: URL, path: string): P
   return withRange(request, withHeaders(file, { "Cache-Control": cache }));
 }
 
+/** Calls that depend on the cookie, which only this address receives. */
+async function chatApi(request: Request, env: Env, path: string): Promise<Response | null> {
+  if (request.method !== "POST") return null;
+  // Followers may not start sessions: that would let them pass access on.
+  if (path === "/api/present/start") {
+    return (await readSession(request, env)) === "all" ? env.CHAT.fetch(request) : reply(401, { error: "locked" });
+  }
+  return path === "/api/chat/complete" ? env.CHAT.fetch(request) : null;
+}
+
+/** /f/CODE, the link the presenter shares. */
+async function followLink(request: Request, env: Env, code: string): Promise<Response> {
+  const access = await follow(request, env, code);
+  return redirect(`/?f=${code.toUpperCase()}`, 302, access.headers.getSetCookie());
+}
+
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const auth = await handleAuth(request, env);
     if (auth) return auth;
+    const url = new URL(request.url);
+    const chat = await chatApi(request, env, url.pathname);
+    if (chat) return chat;
     if (request.method !== "GET" && request.method !== "HEAD") return reply(405, { error: "method_not_allowed" });
 
-    const url = new URL(request.url);
+    const code = url.pathname.match(/^\/f\/([a-z0-9]{6,16})\/?$/i)?.[1];
+    if (code) return followLink(request, env, code);
     const path = cleanPath(url.pathname);
     if (path !== null) {
       for (const candidate of candidates(path)) {

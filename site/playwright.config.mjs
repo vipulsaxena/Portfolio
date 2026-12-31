@@ -9,11 +9,8 @@ export default defineConfig({
   workers: 4,
   reporter: "line",
   use: { baseURL, launchOptions: process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {} },
-  webServer: process.env.SITE_URL ? undefined : {
-    command: "npm run dev:site",
-    cwd: "..",
-    url: baseURL + "/about.html",
-    timeout: 60_000,
-    reuseExistingServer: true,
-  },
+  webServer: process.env.SITE_URL ? undefined : [
+    { command: "npm run dev:chat", cwd: "..", url: "http://localhost:8787/api/present/live", timeout: 60_000, reuseExistingServer: true },
+    { command: "npm run dev:site", cwd: "..", url: baseURL + "/about.html", timeout: 60_000, reuseExistingServer: true },
+  ],
 });

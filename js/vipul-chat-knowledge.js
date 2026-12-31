@@ -24,8 +24,8 @@
     return COMPANY_LABELS[companyId] || companyId;
   }
 
-  var LOCKED_PROJECTS = ["raisin", "olx", "n26", "gomart"];
-  var PUBLIC_PROJECTS = ["goplay", "instalively", "ninja", "hike"];
+  var LOCKED_PROJECTS = ["raisin", "olx", "n26"];
+  var PUBLIC_PROJECTS = ["gomart", "goplay", "instalively", "ninja", "hike"];
   var COMPANIES = LOCKED_PROJECTS.concat(PUBLIC_PROJECTS);
 
   var STOPWORDS = {
@@ -264,8 +264,8 @@
     { id: "raisin", patterns: [/\braisin\b/i], chunkId: "raisin", locked: true },
     { id: "olx", patterns: [/\bolx\b/i], chunkId: "olx", locked: true },
     { id: "n26", patterns: [/\bn26\b/i], chunkId: "n26", locked: true },
-    { id: "gomart", patterns: [/\bgomart\b/i, /\bgojek.*grocery\b/i], chunkId: "gomart", locked: true },
     // Public Projects
+    { id: "gomart", patterns: [/\bgomart\b/i, /\bgojek.*grocery\b/i], chunkId: "gomart", locked: false },
     { id: "goplay", patterns: [/\bgoplay\b/i, /\bott\b/i], chunkId: "goplay", locked: false },
     { id: "instalively", patterns: [/\binstalively\b/i], chunkId: "instalively", locked: false },
     { id: "ninja", patterns: [/\bsilent ninja\b/i, /\bninja redesign\b/i], chunkId: "ninja", locked: false },
@@ -302,7 +302,7 @@
     personal_gaming:
       "Outside work I love stories that are deeply earned — especially Dark Souls (17 PlayStation platinums). Same patience and curiosity I bring to products. Also playing Baldur's Gate 3 and watching Jujutsu Kaisen.",
     list_projects:
-      "Recent locked case studies (password-gated for depth): Raisin, OLX, N26, and GoMart. Public work I can discuss fully here: GoPlay, InstaLively, Silent Ninja Redesign, and Hike's camera-first messaging case study. Earlier: GrownOut and mobile game UI at inoXapps.",
+      "Recent locked case studies (password-gated for depth): Raisin, OLX, and N26. Public work I can discuss fully here: GoMart, GoPlay, InstaLively, Silent Ninja Redesign, and Hike's camera-first messaging case study. Earlier: GrownOut and mobile game UI at inoXapps.",
     using_ai:
       "This chat uses AI to help me answer from my portfolio knowledge — I still review leads myself. In my work I also use AI-native prototyping (Cursor and similar) alongside research and Figma. If you'd rather talk to me directly, leave your email here.",
     
@@ -316,40 +316,22 @@
     hike:
       "At Hike I redesigned the AR camera and content experiences for a 100M+ user base with 8M actives, and filed my first patent on a media recommendation engine. I also authored a two-part UX case study on the camera-first messaging overhaul — Hikemoji avatars, LiveDraw, and Hike Discover.",
 
-    // LOCKED CASE STUDIES - TEASERS & FULL CONTENT
-    raisin_public:
-      "At Raisin I lead Growth and Engagement design for a platform holding €80bn in assets from over a million investors across the EU, UK, and US. My focus is the Wealth Hub — bringing savings, investments and retirement into one place, live across 12 markets.",
-    raisin:
-      "I led Raisin's brand evolution across dashboard, mobile app, email, and marketing — translating a global brand refresh into cohesive experiences. I ran two parallel tracks: shipping the Wealth Hub MVP across 12 markets, and building design enablement — research practice, AI workflows, governed email system, mobile alignment, and team rituals. Customers had faced fragmented surfaces; we turned static Koto guidelines into a living product system.",
-    raisin_impact:
-      "At Raisin the measurable wins sit in two tracks: shipping the Wealth Hub MVP across 12 markets with a coherent dashboard, mobile, and email experience — and standing up design enablement so the team could ship the rebrand without one-off reskins. Research practice, a governed email system, and mobile alignment reduced fragmentation customers felt across touchpoints.",
-    raisin_problem:
-      "At Raisin the customer problem was fragmented surfaces — dashboard, mobile, email, and marketing didn't feel like one product after the brand refresh. Static Koto guidelines weren't enough; savers needed a coherent wealth experience, so we ran Wealth Hub MVP across 12 markets in parallel with design enablement so the team could ship without one-off reskins.",
-    
-    olx_public:
-      "At OLX I led Engagement & Monetisation design in Pay & Ship — payments, seller monetisation, and checkout across 17 countries on a platform used by 317M+ people.",
-    olx:
-      "At OLX I led Engagement & Monetisation design in Pay & Ship across 17 countries — Ad Package drop-off via research and A/B tests, Seller Take Rate AutoExtend, payment gateway, and DesignOps workshops. Platform serves 317M+ C2C and B2C users. Winning patterns rolled out to more markets.",
-    olx_impact:
-      "At OLX, impact came from tightening monetisation flows at scale: reducing Ad Package drop-off through research and A/B tests, shipping Seller Take Rate AutoExtend, and improving the payment gateway experience — then rolling winning patterns across more of the 17-country footprint.",
-
-    n26_public:
-      "At N26 I evolved the home feed and transaction experience across 24 European markets — the first screen for 8M customers, making multi-account activity easier to scan and act on.",
-    n26:
-      "At N26 I evolved the home feed into a multi-activity view across 24 European markets — the first screen for 8M customers, surfacing activity across Spaces, IBANs, and cards. Research-led: customer interviews, cross-functional workshops, usability tests, launch-to-learn. Also shipped MoneyBeam reactions, feed↔crypto connections, and transaction search improvements.",
-    n26_impact:
-      "At N26 the home feed work made multi-activity banking legible across 24 markets for 8M customers — fewer dead ends between Spaces, IBANs, and cards. Research, workshops, and launch-to-learn cycles informed MoneyBeam reactions, feed↔crypto connections, and transaction search improvements.",
-    n26_problem:
-      "At N26 the user problem was a home feed that didn't make multi-account activity easy to scan or act on across Spaces, IBANs, and cards. We used customer interviews, cross-functional workshops, usability tests, and launch-to-learn — I don't list the 24 European market names here.",
-
-    gomart_public:
-      "On Gojek I led grocery design at Indonesia scale — GoMart, GoFresh, and the operational tools behind reliable nationwide fulfillment — within a super-app with 38M monthly active users in Southeast Asia.",
     gomart:
       "On Gojek I led grocery design at Indonesia scale — GoMart (B2C), GoFresh (B2B), plus shopper and driver tools — within a super-app with 38M monthly active users in Southeast Asia. Studio Accelerator design sprints for fast, reliable fulfillment nationwide. Part of a broader on-demand and entertainment portfolio where I led a team of six.",
     gomart_impact:
       "GoMart impact was about reliable fulfillment at Indonesia scale — Studio Accelerator sprints across GoMart, GoFresh, and shopper/driver tools so discovery, trust, and operations held up under real-world load.",
     gomart_problem:
       "On GoMart the problem was grocery fulfillment at Indonesia scale — discovery, trust, and operations for GoMart (B2C) and GoFresh (B2B), plus the shopper and driver tools behind nationwide delivery. Studio Accelerator sprints were how we moved fast without dropping reliability.",
+
+    // LOCKED CASE STUDIES: teasers only. js/locked/chat-knowledge.js adds the rest after unlocking.
+    raisin_public:
+      "At Raisin I lead Growth and Engagement design for a platform holding €80bn in assets from over a million investors across the EU, UK, and US. My focus is the Wealth Hub — bringing savings, investments and retirement into one place, live across 12 markets.",
+    
+    olx_public:
+      "At OLX I led Engagement & Monetisation design in Pay & Ship — payments, seller monetisation, and checkout across 17 countries on a platform used by 317M+ people.",
+
+    n26_public:
+      "At N26 I evolved the home feed and transaction experience across 24 European markets — the first screen for 8M customers, making multi-account activity easier to scan and act on."
   };
 
   function tokenizeQuery(query) {
@@ -471,7 +453,6 @@
     var results = [];
     Object.keys(CHUNKS).forEach(function (id) {
       if (excludeId && id === excludeId) return;
-      if (/_impact$|_problem$/.test(id) && !unlocked) return;
 
       var isLocked = isLockedProject(id);
       if (isLocked && !unlocked && !/_public$/.test(id)) return;

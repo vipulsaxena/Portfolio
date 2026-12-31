@@ -65,20 +65,26 @@
     storageSet(CONFIG.SESSION_KEY, id, true);
   }
 
+  /** True once the server has sent the locked answers, so it cannot be faked. */
   function isUnlocked() {
-    var gate = global.PortfolioGate;
-    if (gate && gate.hasUrlAccess && gate.hasUrlAccess()) return true;
-    return (
-      storageGet(CONFIG.UNLOCK_KEY, false) === "1" ||
-      storageGet(CONFIG.UNLOCK_KEY, true) === "1"
-    );
+    return !!KNOWLEDGE.CHUNKS.raisin;
   }
 
-  function grantUnlock() {
-    storageSet(CONFIG.UNLOCK_KEY, "1", false);
-    storageSet(CONFIG.UNLOCK_KEY, "1", true);
-    currentState = STATE.UNLOCKED;
-    syncPatchSession({ unlocked_at: new Date().toISOString() });
+  /** Resolves to true when this visitor may have the locked answers. */
+  function loadLockedAnswers() {
+    if (isUnlocked()) return Promise.resolve(true);
+    if (!global.PortfolioGate || !global.PortfolioGate.isUnlocked()) return Promise.resolve(false);
+    return new Promise(function (resolve) {
+      var script = document.createElement("script");
+      script.src = "/js/locked/chat-knowledge.js?v=1";
+      script.onload = function () {
+        resolve(isUnlocked());
+      };
+      script.onerror = function () {
+        resolve(false);
+      };
+      document.head.appendChild(script);
+    });
   }
 
   function getCapturedEmail() {
@@ -422,12 +428,12 @@
   }
 
   function fetchAIComplete(query) {
-    return apiFetch("/api/chat/complete", {
+    // On this site's own address, so the server can see whether the visitor is unlocked.
+    return fetch("/api/chat/complete", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         message: query,
-        unlocked: isUnlocked() || currentState === STATE.UNLOCKED,
         history: historyForModel(query),
         topicCompany: topicCompany,
       }),
@@ -502,7 +508,7 @@
     clearActiveChips();
     if (isUnlocked()) {
       botSay(
-        "You're already unlocked in this browser session — ask me anything about Raisin, OLX, N26, or GoMart.",
+        "You're already unlocked in this browser session — ask me anything about Raisin, OLX, or N26.",
         ["Tell me about Raisin", "OLX monetisation work"]
       );
       return;
@@ -575,7 +581,7 @@
     if (intent.action === "request_access") {
       if (unlocked) {
         botSay(
-          "You already have portfolio access in this browser session — ask me about Raisin, OLX, N26, or GoMart anytime.",
+          "You already have portfolio access in this browser session — ask me about Raisin, OLX, or N26 anytime.",
           ["Tell me about Raisin"]
         );
         return;
@@ -597,7 +603,6 @@
     if (intent.id === "work_impact") {
       var impactCompany = KNOWLEDGE.getCompanyFromQuery(query) || topicCompany;
       if (impactCompany && KNOWLEDGE.isLockedProject(impactCompany)) {
-        var impactChunkId = KNOWLEDGE.getImpactChunkId(impactCompany);
         if (!unlocked) {
           botSay(
             getPublicTeaser(impactCompany) +
@@ -607,10 +612,11 @@
           );
           return;
         }
-        if (KNOWLEDGE.CHUNKS[impactChunkId]) {
-          botSay(KNOWLEDGE.CHUNKS[impactChunkId], null, impactChunkId);
-          return;
-        }
+      }
+      var impactId = impactCompany && KNOWLEDGE.getImpactChunkId(impactCompany);
+      if (KNOWLEDGE.CHUNKS[impactId]) {
+        botSay(KNOWLEDGE.CHUNKS[impactId], null, impactId);
+        return;
       }
       fallbackAnswer(query);
       return;
@@ -743,7 +749,6 @@
       if (intent.id === "work_impact") {
         var impactCompany = KNOWLEDGE.getCompanyFromQuery(query) || topicCompany;
         if (impactCompany && KNOWLEDGE.isLockedProject(impactCompany)) {
-          var impactChunkId = KNOWLEDGE.getImpactChunkId(impactCompany);
           if (!unlocked) {
             return {
               text:
@@ -753,9 +758,10 @@
               chunkId: KNOWLEDGE.getPublicChunkId(impactCompany),
             };
           }
-          if (KNOWLEDGE.CHUNKS[impactChunkId]) {
-            return { text: KNOWLEDGE.CHUNKS[impactChunkId], chunkId: impactChunkId };
-          }
+        }
+        var impactId = impactCompany && KNOWLEDGE.getImpactChunkId(impactCompany);
+        if (KNOWLEDGE.CHUNKS[impactId]) {
+          return { text: KNOWLEDGE.CHUNKS[impactId], chunkId: impactId };
         }
       } else if (intent.locked || (intent.chunkId && KNOWLEDGE.COMPANIES.indexOf(intent.chunkId) !== -1)) {
         var companyId = intent.chunkId;
@@ -837,7 +843,8 @@
     var t = text.trim();
     return (
       !/\?/.test(t) &&
-      t.length >= 8 &&
+      /\d/.test(t) &&
+      t.length >= 6 &&
       t.length <= 48 &&
       t.split(/\s+/).length === 1 &&
       !isEmail(t) &&
@@ -845,47 +852,35 @@
     );
   }
 
-  function attemptPasswordIfApplicable(text) {
-    if (isUnlocked()) return false;
-    if (isConversationalAsk(text)) return false;
-    if (currentState === STATE.COLLECT_EMAIL || currentState === STATE.COLLECT_INTENT) {
-      return false;
-    }
-    if (/^(request access|enter password|yes, get in touch)$/i.test(text)) return false;
-
-    var inAwait = currentState === STATE.AWAIT_PASSWORD;
-    if (!inAwait && !looksLikePassword(text)) return false;
-
-    tryPassword(text);
-    return true;
+  /** Whether this message is meant as the password rather than as a question. */
+  function isPasswordAttempt(text) {
+    if (isUnlocked() || isFlowControl(text) || isConversationalAsk(text)) return false;
+    if (currentState === STATE.COLLECT_INTENT) return false;
+    return currentState === STATE.AWAIT_PASSWORD || looksLikePassword(text);
   }
 
   function tryPassword(input) {
     deliverBotResponse(function () {
-      var gate = global.PortfolioGate;
-      if (!gate || !gate.verify) {
-        return {
-          text: "Password check isn't available in this browser context. Open the case study page to enter it there.",
-        };
-      }
-      return gate.verify(input.trim()).then(function (ok) {
-        if (ok) {
-          grantUnlock();
-          return {
-            text:
-              "You're in — ask me anything about Raisin, OLX, N26, or GoMart. The case study pages stay password-gated — use Unlock on the card to open them.",
-            chips: ["Tell me about Raisin", "OLX monetisation work"],
-          };
+      return global.PortfolioGate.unlock(input).then(function (result) {
+        if (result === "ok") {
+          return loadLockedAnswers().then(function () {
+            currentState = isUnlocked() ? STATE.UNLOCKED : STATE.IDLE;
+            global.PortfolioGate.syncCards();
+            syncPatchSession({ unlocked_at: new Date().toISOString() });
+            return {
+              text:
+                "You're in — the case studies are open now, and you can ask me anything about Raisin, OLX, or N26.",
+              chips: ["Tell me about Raisin", "OLX monetisation work"],
+            };
+          });
         }
         currentState = STATE.AWAIT_PASSWORD;
         return {
-          text: "That didn't match. Try again, or request access and I'll follow up.",
-          chips: ["Request access"],
-        };
-      }).catch(function () {
-        currentState = STATE.AWAIT_PASSWORD;
-        return {
-          text: "I couldn't verify that here — try again, or request access and I'll follow up.",
+          text: {
+            wrong: "That didn't match. Try again, or request access and I'll follow up.",
+            limited: "Too many tries. Wait a minute, or request access and I'll follow up.",
+            error: "I couldn't verify that here — try again, or request access and I'll follow up.",
+          }[result],
           chips: ["Request access"],
         };
       });
@@ -957,12 +952,14 @@
     if (!text || isResponding) return;
 
     hideChips();
-    addMessage("user", text);
+    // Never show, store or send a password as chat text.
+    var asPassword = isPasswordAttempt(text);
+    addMessage("user", asPassword ? "••••••••" : text);
 
     if (/^request access$/i.test(text)) {
       if (isUnlocked()) {
         botSay(
-          "You already have portfolio access in this browser session — ask me about Raisin, OLX, N26, or GoMart.",
+          "You already have portfolio access in this browser session — ask me about Raisin, OLX, or N26.",
           ["Tell me about Raisin"]
         );
         return;
@@ -1042,7 +1039,10 @@
       return;
     }
 
-    if (attemptPasswordIfApplicable(text)) return;
+    if (asPassword) {
+      tryPassword(text);
+      return;
+    }
 
     if (isUnlocked()) currentState = STATE.UNLOCKED;
 
@@ -1222,6 +1222,7 @@
     if (!KNOWLEDGE) return;
 
     loadTopicState();
+    if (global.PortfolioGate) global.PortfolioGate.fromLink.then(loadLockedAnswers);
 
     var wraps = document.querySelectorAll(".gfq-wrap");
     if (!wraps.length) return;

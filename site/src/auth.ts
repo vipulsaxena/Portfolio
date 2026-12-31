@@ -1,8 +1,16 @@
-/** /auth/*: the password check. */
-import { clearCookies, createSession, sessionCookies, type Scope, type Secrets } from "./session.ts";
+/** /auth/*: the password check, and access for people following a live presentation. */
+import { isValidSessionId } from "../../worker/src/presentation-protocol.ts";
+import { clearCookies, createSession, readSession, sessionCookies, type Scope, type Secrets } from "./session.ts";
+
+interface Limiter {
+  limit(options: { key: string }): Promise<{ success: boolean }>;
+}
 
 export interface AuthEnv extends Secrets {
-  ATTEMPTS: { limit(options: { key: string }): Promise<{ success: boolean }> };
+  ATTEMPTS: Limiter;
+  /** Looser than ATTEMPTS: a whole audience can share one office address. */
+  FOLLOWS: Limiter;
+  CHAT: { fetch(input: string | Request): Promise<Response> };
 }
 
 const TTL: Record<Scope, number> = { all: 7 * 24 * 60 * 60, follow: 2 * 60 * 60 };
@@ -19,9 +27,27 @@ export async function signIn(scope: Scope, env: Secrets): Promise<string[]> {
   return sessionCookies(await createSession(scope, TTL[scope], env), TTL[scope], scope);
 }
 
-export async function overLimit(request: Request, env: AuthEnv): Promise<boolean> {
+export async function overLimit(request: Request, limiter: Limiter): Promise<boolean> {
   const key = request.headers.get("CF-Connecting-IP") || "unknown";
-  return !(await env.ATTEMPTS.limit({ key })).success;
+  return !(await limiter.limit({ key })).success;
+}
+
+async function isLive(session: string, env: AuthEnv): Promise<boolean> {
+  try {
+    const res = await env.CHAT.fetch(`https://chat.local/api/present/live?session=${session}`);
+    return ((await res.json()) as { live?: boolean }).live === true;
+  } catch {
+    return false;
+  }
+}
+
+/** Opens the case studies to someone with the code of a live presentation. */
+export async function follow(request: Request, env: AuthEnv, code: unknown): Promise<Response> {
+  if ((await readSession(request, env)) === "all") return reply(204);
+  if (await overLimit(request, env.FOLLOWS)) return reply(429, { error: "too_many_attempts" });
+  const session = typeof code === "string" ? code.toUpperCase() : "";
+  if (!isValidSessionId(session) || !(await isLive(session, env))) return reply(403, { error: "not_live" });
+  return reply(204, null, await signIn("follow", env));
 }
 
 async function sameText(a: string, b: string): Promise<boolean> {
@@ -48,9 +74,10 @@ export async function handleAuth(request: Request, env: AuthEnv): Promise<Respon
   if (origin && origin !== url.origin) return reply(403, { error: "forbidden" });
 
   if (url.pathname === "/auth/lock") return reply(204, null, clearCookies());
+  const body = (await request.json().catch(() => null)) as { password?: unknown; session?: unknown } | null;
+  if (url.pathname === "/auth/follow") return follow(request, env, body?.session);
   if (url.pathname === "/auth/unlock") {
-    if (await overLimit(request, env)) return reply(429, { error: "too_many_attempts" });
-    const body = (await request.json().catch(() => null)) as { password?: unknown } | null;
+    if (await overLimit(request, env.ATTEMPTS)) return reply(429, { error: "too_many_attempts" });
     if (!(await checkPassword(body?.password, env))) return reply(401, { error: "wrong_password" });
     return reply(204, null, await signIn("all", env));
   }

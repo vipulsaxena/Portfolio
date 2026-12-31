@@ -5,30 +5,6 @@
   <title>Page not found · Vipul Saxena</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
-  <script>
-    // Follow Vipul links (/f/CODE) have no file of their own, so GitHub Pages
-    // serves this page for them. Send those straight to the presentation;
-    // every other address stays here and sees the 404.
-    (function () {
-      var m = location.pathname.match(/\/f\/([23456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz]{6,16})/i);
-      var id = m && m[1];
-      if (id) {
-        document.documentElement.style.visibility = "hidden"; // no flash of the 404
-        try {
-          sessionStorage.setItem("vipulFollow", JSON.stringify({
-            sessionId: id.toUpperCase(),
-            participantId: null,
-            following: false,
-            paused: false
-          }));
-          ["raisinAccessGranted","olxAccessGranted","n26AccessGranted","gomartAccessGranted"].forEach(function (k) {
-            sessionStorage.setItem(k, "1");
-          });
-        } catch (e) {}
-        location.replace("/?f=" + encodeURIComponent(id.toUpperCase()));
-      }
-    })();
-  </script>
   <!-- Root-absolute URLs throughout: this page is served at any depth. -->
   <link rel="icon" href="/fav.png" sizes="32x32" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">

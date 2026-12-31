@@ -19,7 +19,6 @@ async function main() {
     },
     body: JSON.stringify({
       message: "What is your design approach? Answer in 2 sentences.",
-      unlocked: false,
       history: [],
     }),
   });

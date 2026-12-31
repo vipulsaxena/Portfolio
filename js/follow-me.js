@@ -59,12 +59,6 @@
   var PRESENT_KEY = "vipulPresent";
   var PENDING_NAV_KEY = "vipulFmPending";
   var LOG_KEY = "vipulPresentLog";
-  var GATES = [
-    "raisinAccessGranted",
-    "olxAccessGranted",
-    "n26AccessGranted",
-    "gomartAccessGranted",
-  ];
 
   var apiBase =
     (global.VIPUL_CHAT_CONFIG && global.VIPUL_CHAT_CONFIG.API_BASE_URL) ||
@@ -129,12 +123,19 @@
     } catch (e) {}
   }
 
-  function grantGates() {
-    GATES.forEach(function (k) {
-      try {
-        sessionStorage.setItem(k, "1");
-      } catch (e) {}
-    });
+  /** Asks the server to open the case studies to followers of this session. */
+  function ensureAccess() {
+    if (/(?:^|;\s*)folio_ui=/.test(document.cookie)) return Promise.resolve();
+    return fetch("/auth/follow", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ session: sessionId }),
+    }).then(
+      function () {
+        if (global.PortfolioGate) global.PortfolioGate.syncCards();
+      },
+      function () {}
+    );
   }
 
   function currentPageId() {
@@ -799,12 +800,13 @@
     var wantDeck = wantDeckMode(state);
     var onDeck = isDeckPage();
     if (state.page !== here || wantDeck !== onDeck) {
-      grantGates();
       applyingRemote = true;
       lastSection = null;
       lastHighlight = null;
       persistPendingNav(state);
-      location.assign(hrefFor(state.page, state.slide, wantDeck));
+      ensureAccess().then(function () {
+        location.assign(hrefFor(state.page, state.slide, wantDeck));
+      });
       return;
     }
 
@@ -1662,7 +1664,6 @@
     role = "presenter";
     sessionId = id;
     presenterToken = token;
-    grantGates();
     persistPresenter();
     renderChip();
     connect();
@@ -1678,7 +1679,7 @@
     participantId = opts.participantId || null;
     following = !!opts.following;
     paused = !!opts.paused;
-    grantGates();
+    ensureAccess();
     persistAudience();
     renderChip();
     connect();
@@ -1759,36 +1760,54 @@
       renderSessionLog();
     bindSessionLog(root);
     document.getElementById("present-start").addEventListener("click", function () {
-      var btn = document.getElementById("present-start");
-      var err = document.getElementById("present-error");
-      err.hidden = true;
-      btn.disabled = true;
-      fetch(apiBase.replace(/\/+$/, "") + "/api/present/start", {
-        method: "POST",
-      })
-        .then(function (r) {
-          return r.json().then(function (j) {
-            return { ok: r.ok, j: j };
-          });
-        })
-        .then(function (res) {
-          if (!res.ok) {
-            btn.disabled = false;
-            err.textContent = res.j.error === "rate_limited" ? "Too many sessions from this network. Try again later." : "Could not start. Try again.";
-            err.hidden = false;
-            return;
-          }
-          sessionId = res.j.sessionId;
-          presenterToken = res.j.presenterToken;
+      startPresentation(root);
+    });
+  }
+
+  function startPresentation(root) {
+    var btn = document.getElementById("present-start");
+    var err = document.getElementById("present-error");
+    function fail(message) {
+      btn.disabled = false;
+      err.textContent = message;
+      err.hidden = false;
+    }
+    err.hidden = true;
+    btn.disabled = true;
+    fetch("/api/present/start", { method: "POST" })
+      .then(function (r) {
+        if (r.status === 401) return askPassword(root);
+        if (r.status === 429) return fail("Too many sessions from this network. Try again later.");
+        if (!r.ok) return fail("Could not start. Try again.");
+        return r.json().then(function (session) {
+          sessionId = session.sessionId;
+          presenterToken = session.presenterToken;
           persistPresenter();
-          showLobby(root, res.j.sessionId);
-          startPresenterSession(res.j.sessionId, res.j.presenterToken);
-        })
-        .catch(function () {
-          btn.disabled = false;
-          err.textContent = "Could not reach the presentation service.";
-          err.hidden = false;
+          showLobby(root, sessionId);
+          startPresenterSession(sessionId, presenterToken);
         });
+      })
+      .catch(function () {
+        fail("Could not reach the presentation service.");
+      });
+  }
+
+  /* Followers get into the locked case studies, so only someone with the password may start. */
+  function askPassword(root) {
+    var form = document.createElement("form");
+    form.className = "pw-form";
+    form.noValidate = true;
+    form.innerHTML =
+      '<label for="present-password">Portfolio password</label>' +
+      '<input type="password" id="present-password" class="pw-input" autocomplete="current-password">' +
+      '<p class="pw-error present-error" id="present-password-error" role="alert" hidden></p>' +
+      '<button type="submit" class="follow-chip__btn">Unlock</button>' +
+      "<p>People who follow you can open the locked case studies, so starting needs the password.</p>";
+    document.getElementById("present-start").replaceWith(form);
+    form.querySelector(".pw-input").focus();
+    global.PortfolioGate.handleForm(form, function () {
+      renderPresentPage();
+      startPresentation(root);
     });
   }
 

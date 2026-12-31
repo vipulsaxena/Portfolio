@@ -15,12 +15,13 @@ import {
   TTL_MS,
 } from "./auth";
 
-import { SYSTEM_PROMPT } from "./knowledge";
-import { handlePresentStart, handlePresentWs } from "./presentation";
+import { buildSystemPrompt } from "./knowledge";
+import { handlePresentLive, handlePresentStart, handlePresentWs } from "./presentation";
+import { visitorScope, type VisitorEnv } from "./visitor";
 
 export { PresentationRoom } from "./presentation";
 
-export interface Env {
+export interface Env extends VisitorEnv {
   DB: D1Database;
   AI: Ai;
   ADMIN_PASSWORD: string;
@@ -610,7 +611,6 @@ async function handleChatComplete(
 ): Promise<Response> {
   const body = (await request.json()) as {
     message?: string;
-    unlocked?: boolean;
     history?: { role: string; content: string }[];
     topicCompany?: string;
   };
@@ -634,11 +634,7 @@ async function handleChatComplete(
       !new RegExp("\\b" + body.topicCompany + "\\b", "i").test(message));
 
   const systemContent =
-    SYSTEM_PROMPT +
-    (body.unlocked
-      ? "\nUser has unlocked password-gated case studies."
-      : "\nUser has NOT unlocked password-gated case studies yet.") +
-    topicNote;
+    buildSystemPrompt((await visitorScope(request, env)) !== null) + topicNote;
 
   const messages: { role: "system" | "user" | "assistant"; content: string }[] =
     [{ role: "system", content: systemContent }];
@@ -696,6 +692,11 @@ export default {
     try {
       if (url.pathname === "/api/present/start" && request.method === "POST") {
         return handlePresentStart(request, env, (data, status) =>
+          json(data, status, request, env)
+        );
+      }
+      if (url.pathname === "/api/present/live" && request.method === "GET") {
+        return handlePresentLive(request, env, (data, status) =>
           json(data, status, request, env)
         );
       }

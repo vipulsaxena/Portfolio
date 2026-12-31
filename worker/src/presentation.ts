@@ -8,8 +8,9 @@ import {
   type ServerMessage,
   type SessionStats,
 } from "./presentation-protocol";
+import { visitorScope, type VisitorEnv } from "./visitor";
 
-export interface PresentationEnv {
+export interface PresentationEnv extends VisitorEnv {
   PRESENTATION: DurableObjectNamespace;
 }
 
@@ -31,6 +32,8 @@ interface SocketMeta {
 
 interface RoomData {
   initialized: boolean;
+  /** Started by someone who has the portfolio password, so followers may see the case studies. */
+  opensCaseStudies: boolean;
   presenterToken: string;
   state: PresentationState | null;
   ended: boolean;
@@ -44,6 +47,7 @@ interface RoomData {
 function emptyRoom(): RoomData {
   return {
     initialized: false,
+    opensCaseStudies: false,
     presenterToken: "",
     state: null,
     ended: false,
@@ -178,12 +182,13 @@ export class PresentationRoom {
     const url = new URL(request.url);
 
     if (url.pathname === "/init" && request.method === "POST") {
-      const body = (await request.json()) as { presenterToken?: string };
+      const body = (await request.json()) as { presenterToken?: string; opensCaseStudies?: boolean };
       if (!body.presenterToken) {
         return Response.json({ error: "missing_token" }, { status: 400 });
       }
       this.room = {
         initialized: true,
+        opensCaseStudies: body.opensCaseStudies === true,
         presenterToken: body.presenterToken,
         state: null,
         ended: false,
@@ -196,6 +201,11 @@ export class PresentationRoom {
       await this.persist();
       this.scheduleAlarm();
       return Response.json({ ok: true });
+    }
+
+    if (url.pathname === "/live") {
+      const live = this.room.initialized && !this.room.ended && this.room.opensCaseStudies === true;
+      return Response.json({ live });
     }
 
     if (url.pathname === "/ws" && request.headers.get("Upgrade") === "websocket") {
@@ -410,12 +420,23 @@ export async function handlePresentStart(
   const initRes = await stub.fetch("https://presentation/init", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ presenterToken }),
+    body: JSON.stringify({ presenterToken, opensCaseStudies: (await visitorScope(request, env)) === "all" }),
   });
   if (!initRes.ok) {
     return json({ error: "init_failed" }, 500);
   }
   return json({ sessionId, presenterToken }, 200);
+}
+
+export async function handlePresentLive(
+  request: Request,
+  env: PresentationEnv,
+  json: (data: unknown, status: number) => Response
+): Promise<Response> {
+  const sessionId = (new URL(request.url).searchParams.get("session") || "").toUpperCase();
+  if (!isValidSessionId(sessionId)) return json({ live: false }, 200);
+  const stub = env.PRESENTATION.get(env.PRESENTATION.idFromName(sessionId));
+  return json(await (await stub.fetch("https://presentation/live")).json(), 200);
 }
 
 export async function handlePresentWs(
