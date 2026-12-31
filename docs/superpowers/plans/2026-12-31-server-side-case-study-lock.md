@@ -14,6 +14,8 @@
 
 | Topic | Decision |
 |---|---|
+| Hosting | The whole site, public and locked, is served by Cloudflare. GitHub only stores the code |
+| Branches | New default branch `main` deploys to Cloudflare. `gh-pages` stays frozen as the current live site until the switch, then is retired |
 | Locked | Raisin, OLX, N26 (page + presentation each), `portfolio27/`, their media, both Raisin prototypes |
 | Public | GoMart (page + presentation) and everything else on the site today |
 | Password | One for everything, stored only as the secret `PORTFOLIO_PASSWORD` |
@@ -26,7 +28,7 @@
 ## Global Constraints
 
 - Never write the password, old or new, in source, tests, docs, commits or logs. Tests use `test-password`.
-- **Do not merge to `gh-pages` before Task 8 step 5.** Task 5 removes the in-page gates, so GitHub Pages would serve the case studies unlocked.
+- **Never merge this work into `gh-pages`.** Task 5 removes the in-page gates, so GitHub Pages would serve the case studies unlocked. It goes to `main`.
 - Existing URLs keep working, including `.html`, extensionless and `/f/CODE`.
 - No visual change except one shared password page, built from the current gate design.
 - No file over 25 MiB in either Worker.
@@ -183,13 +185,13 @@ Other rules:
 
 ### Task 8: Staging, then go live
 
-**Files:** Modify `README.md`, `worker/README.md`, `portfolio27/README.md`, `sitemap.xml`. Create `.github/workflows/deploy.yml` (test, then deploy vault → chat → site on push to `gh-pages`).
+**Files:** Modify `README.md`, `worker/README.md`, `portfolio27/README.md`, `sitemap.xml`. Create `.github/workflows/deploy.yml` (test, then deploy vault → chat → site on push to `main`).
 
 Steps marked **Owner** need Vipul. Each step from 3 on changes something live and needs their go-ahead.
 
 - [ ] **Step 1 (Owner):** Set secrets `PORTFOLIO_PASSWORD` and `SESSION_SECRET` (`openssl rand -base64 32`) on both `portfolio-site` and `portfolio-chat`, and add a Cloudflare deploy token to the repo's Actions secrets.
 - [ ] **Step 2: Deploy to staging** at a `workers.dev` address with `noindex`. Run the e2e suite against it, and confirm the vault has no public address. The live site is untouched.
 - [ ] **Step 3 (Owner): Move DNS.** Add `vipulsaxena.com` to Cloudflare, compare every imported record with the current provider (email records above all), turn off DNSSEC at the registrar if it is on, then change nameservers. Records still point at GitHub Pages, so visitors see no change.
-- [ ] **Step 4: Switch over.** Attach `vipulsaxena.com` to the site Worker in place of the GitHub records, redirect `www`, turn off its `workers.dev` address, and run the e2e suite on the live domain. **Rollback:** detach the domain and restore the GitHub records.
-- [ ] **Step 5 (Owner): Close the old doors.** Unpublish GitHub Pages, make the repo private, and only then merge this branch to `gh-pages`.
+- [ ] **Step 4: Switch over.** Attach `vipulsaxena.com` to the site Worker in place of the GitHub records, redirect `www`, turn off its `workers.dev` address, and run the e2e suite on the live domain. **Rollback (until step 5):** detach the domain and restore the GitHub records; `gh-pages` is unchanged.
+- [ ] **Step 5 (Owner): Close the old doors.** Once the live domain checks pass, unpublish GitHub Pages, make the repo private, create `main` from this branch and make it the default. Delete `gh-pages` after a week without needing the rollback.
 - [ ] **Step 6: Check from outside:** the old GitHub Pages address, raw GitHub links and direct media links no longer return locked files. Request removal of cached copies from Google where they exist.
